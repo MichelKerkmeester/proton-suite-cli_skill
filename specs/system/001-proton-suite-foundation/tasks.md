@@ -54,7 +54,7 @@ contextType: "general"
 
 - [x] T008 Run the hub, vocabulary, playbook, changelog and document checks. Verify: each exits 0.
 - [x] T009 Replay the six routing prompts (`manual-testing-playbook/`). Verify: each prompt scores the expected mode.
-- [ ] T010 Publish the repository and read every setting back. Verify: the CI run on `main` succeeds.
+- [x] T010 Publish the repository and read every setting back. Verify: the CI run on `main` succeeds.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -62,7 +62,7 @@ contextType: "general"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
+- [x] All tasks marked `[x]`
 - [x] No `[B]` blocked tasks remaining
 - [x] Manual verification passed
 <!-- /ANCHOR:completion -->
@@ -113,7 +113,7 @@ contextType: "general"
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met [EVIDENCE: `acceptance-criteria.md` section 2]
+- [x] CHK-020 [P0] All acceptance criteria met [EVIDENCE: `acceptance-criteria.md` section 2]
 - [x] CHK-021 [P0] Routing prompts replayed [EVIDENCE: six of six score the expected outcome in `hub-router.json`]
 <!-- /ANCHOR:testing -->
 
@@ -150,7 +150,7 @@ contextType: "general"
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 8 | 7/8 |
+| P0 Items | 8 | 8/8 |
 | P1 Items | 2 | 2/2 |
 | P2 Items | 1 | 1/1 |
 

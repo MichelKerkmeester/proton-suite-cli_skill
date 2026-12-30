@@ -33,7 +33,7 @@
       "summary"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -47,7 +47,7 @@
     "entities": [],
     "causal_summary": "Proton publishes five command line tools, each with its own commands, sign-in and risks",
     "created_at": "2026-12-30T11:59:25Z",
-    "last_save_at": "2026-12-30T12:19:20.904Z",
+    "last_save_at": "2026-12-30T12:21:12.104Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -57,13 +57,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c531c266db3b12c047c326e024ad287760cad5874f9c5802e860fe89eb4a7592",
+    "source_fingerprint": "sha256:b6f54927d1b0b7a98fddf1d076ea04ac036a1a248286a24fe30eabc8b9b404eb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "eda31efc8521f53955983fdad9fb93df3b1f65f841b2d06344980dce77487274",
-      "plan.md": "f1664e1227c869d222a794b19b95c43179eb7769c22c5b17d1aa0322a7da82fe",
-      "tasks.md": "7432a7bdf64325585bfb3cc1a2dcb4deef047ce277133e0818fc97db95900324",
-      "implementation-summary.md": "9667b71f9b83945c6aa25fed50470e3aa3c9e953a0de247f2e6cfd1ac8666046"
+      "spec.md": "4289956f537ec4955816d6a5f15c49d8d50349329c956fecd715da270aa609d6",
+      "plan.md": "fe3170845ce469f8cb6d114560b01d5853007b36f397a599f079be11f1e3c690",
+      "tasks.md": "b237d9e7c7825e2f13baffa344d8d842428728b8231146e85b8cc384ecb24a7a",
+      "implementation-summary.md": "315ca91e21ebbf2fbd6d65fe3eafcf12ae6c830e22a6753fc958df210fefa81f"
     },
     "last_active_child_id": null,
     "last_active_at": null

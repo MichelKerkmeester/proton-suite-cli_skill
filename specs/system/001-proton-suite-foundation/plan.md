@@ -40,7 +40,7 @@ The hub routes by product name and holds no tool commands. Each packet carries t
 - [x] Dependencies identified
 
 ### Definition of Done
-- [ ] All acceptance criteria met
+- [x] All acceptance criteria met
 - [x] `python3 -I scripts/check-structure.py` prints `5 packets agree`
 - [x] Docs updated (spec/plan/tasks)
 <!-- /ANCHOR:quality-gates -->
