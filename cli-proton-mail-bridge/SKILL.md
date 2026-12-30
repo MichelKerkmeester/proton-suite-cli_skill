@@ -2,7 +2,7 @@
 name: cli-proton-mail-bridge
 description: "Controls Proton Mail Bridge: local IMAP and SMTP setup, sign-in, ports and troubleshooting."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 <!-- Keywords: proton mail bridge, protonmail-bridge, proton bridge, bridge cli, proton imap, proton smtp, bridge imap port -->
@@ -35,13 +35,11 @@ Keyword triggers: proton mail bridge, proton bridge, protonmail-bridge, bridge c
 
 ## 2. SMART ROUTING
 
-Use this packet for Proton Mail Bridge work: local IMAP and SMTP access, sign-in, ports, certificates and updates.
-The request selects one intent: command lookup, install and sign-in, a task workflow or a fix.
-Load `references/command-reference.md` first on every run. It holds every command, flag and risk class.
-Then load the file the router selects: `references/install-and-auth.md`, `references/bridge-workflows.md` or `references/troubleshooting.md`.
-Keep every path inside this packet and read a file only when it exists.
-When nothing matches, report `UNKNOWN_FALLBACK` with the checklist in the machine router instead of guessing.
-The machine router lives in [`ROUTER.md`](./ROUTER.md). Read it before selecting a resource.
+Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+
+- One intent loads its own pages only. Two intents that fit equally well load both.
+- When no keyword fits, choose the row in the router table that fits by meaning.
+- When no row fits either, ask the questions of its fallback checklist instead of guessing.
 
 ---
 
@@ -117,6 +115,8 @@ The machine router lives in [`ROUTER.md`](./ROUTER.md). Read it before selecting
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and approvals.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): Proton products with and without a CLI.
 - [Proton Mail Bridge download page](https://proton.me/mail/bridge): official download.
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---
 

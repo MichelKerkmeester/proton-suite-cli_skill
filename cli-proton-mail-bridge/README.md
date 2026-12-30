@@ -9,7 +9,7 @@ trigger_phrases:
   - "proton mail bridge setup"
 importance_tier: normal
 contextType: general
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton Mail Bridge CLI
@@ -44,6 +44,8 @@ The agent runs Read commands when asked. It shows the exact command and target a
 
 ## 4. RELATED LINKS
 
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 - [`SKILL.md`](./SKILL.md): the agent contract for this packet.
 - [`ROUTER.md`](./ROUTER.md): routing to the right reference.
 - [`references/command-reference.md`](./references/command-reference.md): every flag, shell command and risk class.

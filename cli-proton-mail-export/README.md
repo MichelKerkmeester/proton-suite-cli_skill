@@ -7,7 +7,7 @@ trigger_phrases:
   - "backup proton mail"
   - "restore proton mail backup"
   - "export mailbox to eml"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton Mail Export
@@ -55,6 +55,8 @@ The agent never asks for or types a password, mailbox password or TOTP code. The
 
 ## 5. RELATED RESOURCES
 
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 - [SKILL.md](./SKILL.md): packet contract and rules.
 - [ROUTER.md](./ROUTER.md): intent routing.
 - [command-reference.md](./references/command-reference.md)

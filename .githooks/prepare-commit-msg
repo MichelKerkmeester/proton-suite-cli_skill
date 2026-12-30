@@ -1,2 +1,8 @@
 #!/usr/bin/env bash
+# ───────────────────────────────────────────────────────────────
+# COMPONENT: prepare-commit-msg hook
+# ───────────────────────────────────────────────────────────────
+# Hands this hook to the shared runner.
+set -euo pipefail
+
 exec "$(dirname "$0")/run" prepare-commit-msg "$@"

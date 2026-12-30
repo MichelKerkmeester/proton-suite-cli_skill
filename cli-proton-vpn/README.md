@@ -7,7 +7,7 @@ trigger_phrases:
   - "proton vpn on linux"
   - "connect proton vpn"
   - "proton vpn kill switch"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton VPN CLI Packet
@@ -40,6 +40,8 @@ The agent asks for a yes on the exact command before any Change or Access comman
 
 ## 4. LINKS
 
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 - [Packet skill](./SKILL.md)
 - [Router](./ROUTER.md)
 - [Command reference](./references/command-reference.md)

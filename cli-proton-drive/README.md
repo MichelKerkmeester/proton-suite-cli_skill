@@ -8,7 +8,7 @@ trigger_phrases:
   - "proton drive takeout"
 importance_tier: normal
 contextType: general
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton Drive CLI Packet
@@ -55,6 +55,8 @@ Open [`references/troubleshooting.md`](./references/troubleshooting.md) for comm
 
 ## 5. RELATED RESOURCES
 
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 - [`SKILL.md`](./SKILL.md): the packet contract.
 - [`ROUTER.md`](./ROUTER.md): intent routing.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes and secret rules.

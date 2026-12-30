@@ -32,5 +32,7 @@ jobs:
         run: python3 -I scripts/privacy-check.py --history
       - name: Hub, packets and links agree
         run: python3 -I scripts/check-structure.py
-      - name: Shell syntax
-        run: bash -n scripts/install-hooks.sh shared/scripts/doctor.sh .githooks/run
+      - name: Every playbook prompt reaches the right route
+        run: python3 -I scripts/check-routing.py
+      - name: Shell scripts are clean
+        run: shellcheck scripts/install-hooks.sh shared/scripts/doctor.sh .githooks/*

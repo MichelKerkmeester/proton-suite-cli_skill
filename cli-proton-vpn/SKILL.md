@@ -2,7 +2,7 @@
 name: cli-proton-vpn
 description: "Runs the official Proton VPN CLI on Linux for connecting, server choice and VPN settings."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 <!-- Keywords: proton vpn, protonvpn, vpn cli, connect vpn, vpn kill switch, netshield, secure core server, vpn port forwarding -->
@@ -41,7 +41,11 @@ Keyword triggers: proton vpn, protonvpn, vpn cli, vpn connection, vpn kill switc
 
 ## 2. SMART ROUTING
 
-Use this packet for Proton VPN CLI work on Linux. The request names a command group, a location, a setting or a failure. Read [safety-and-privacy.md](../shared/references/safety-and-privacy.md) first for the shared risk classes and approval rules. Then read the packet router [`ROUTER.md`](./ROUTER.md) and load only the reference it selects. Read [cli-landscape.md](../shared/references/cli-landscape.md) when the request names a Proton product without a CLI. If no intent matches, report `UNKNOWN_FALLBACK` with the checklist in the router instead of guessing.
+Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+
+- One intent loads its own pages only. Two intents that fit equally well load both.
+- When no keyword fits, choose the row in the router table that fits by meaning.
+- When no row fits either, ask the questions of its fallback checklist instead of guessing.
 
 ---
 
@@ -113,6 +117,8 @@ No command in this CLI deletes data for good or gives access to another person. 
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and documentation differences.
 - [`../shared/references/safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and approvals.
 - [`../shared/references/cli-landscape.md`](../shared/references/cli-landscape.md): which Proton products have a CLI.
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---
 

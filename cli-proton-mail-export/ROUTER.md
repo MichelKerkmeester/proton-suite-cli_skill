@@ -1,21 +1,20 @@
 ---
 title: "Proton Mail Export Router"
-description: "Sibling router for cli-proton-mail-export: the intent signals, the resource map and the no-match checklist a reader parses first."
+description: "Router of cli-proton-mail-export: the intents, the pages each one loads and the question when nothing matches."
 trigger_phrases:
   - "cli-proton-mail-export router"
   - "cli-proton-mail-export routing"
   - "proton mail export resource map"
 importance_tier: normal
 contextType: general
-version: 1.0.0.0
+version: 1.0.1.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
-# Proton Mail Export Router
+# Proton Mail Export CLI Router
 
-The machine router for [`SKILL.md`](./SKILL.md). `SKILL.md` keeps the short routing prose and the
-link that points here. This file holds the declaration a reader parses to decide what loads.
+Open this page after [`SKILL.md`](SKILL.md) and before any page in `references/`. It says which pages a request needs.
 
 ---
 
@@ -23,71 +22,96 @@ link that points here. This file holds the declaration a reader parses to decide
 
 ### Purpose
 
-Requests about Proton Mail Export reach this skill through backup and restore phrases, install and sign-in phrases, failure phrases and command lookup phrases. The router selects from the operation workflows, the command reference, the install and sign-in guide and the troubleshooting guide.
-
-The router answers one question: given a request, which skill-local resources load, in what order, and
-what happens when nothing matches. Every path below stays inside this skill folder, and no resource
-other than `DEFAULT_RESOURCE` loads before an intent selects it.
+One request leads to one intent, and one intent loads only its own pages. The default page, `references/export-workflows.md`, loads with every intent.
 
 ### Usage
 
-- Scaffolding the sibling router that `SKILL.md` links to.
-- Deciding which skill-local resources a request loads, and in what order.
-- Checking what happens when no intent matches.
+1. Find the intent in the table below.
+2. Load the pages of that row in the order they are listed.
+3. No keyword fits? Read the first column and pick the row that fits by meaning.
+4. Ask the fallback questions when no row fits either. Do not guess.
 
 ---
 
 ## 2. INTENT MODEL
 
-A skill may name its intent map `INTENT_MODEL` instead of `INTENT_SIGNALS`, the name this template and the replay
-reader both accept. Declaring both is legal only when they mirror each other exactly, in keys and in keywords.
-Otherwise keep one. A router may also route by pseudocode alone with no map at all, which suits a skill that loads
-its whole reference set on any match, because a hub's map is the one thing this flexibility never relaxes.
+| The request is about | Intent | Loads |
+|---|---|---|
+| Making a copy of a mailbox | `BACKUP` | [export-workflows](references/export-workflows.md), [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md) |
+| Putting a backup back into a mailbox | `RESTORE` | [export-workflows](references/export-workflows.md), [command-reference](references/command-reference.md), [troubleshooting](references/troubleshooting.md) |
+| Installing, signing in and the mailbox password | `INSTALL_AUTH` | [export-workflows](references/export-workflows.md), [install-and-auth](references/install-and-auth.md), [command-reference](references/command-reference.md) |
+| An error, a stopped run or missing mail | `TROUBLESHOOT` | [export-workflows](references/export-workflows.md), [troubleshooting](references/troubleshooting.md), [command-reference](references/command-reference.md) |
+| One flag or environment variable | `COMMAND_LOOKUP` | [export-workflows](references/export-workflows.md), [command-reference](references/command-reference.md) |
 
-- `BACKUP`: fires on "proton mail export", "backup proton mail", "export mailbox to eml" and "backup mailbox". Loads `references/export-workflows.md`, `references/command-reference.md` and `references/install-and-auth.md`.
-- `RESTORE`: fires on "restore proton mail backup", "restore proton mail", "restore backup" and "import eml". Loads `references/export-workflows.md`, `references/command-reference.md` and `references/troubleshooting.md`.
-- `INSTALL_AUTH`: fires on "install proton mail export", "proton mail export login", "proton mail export sign in" and "proton mail export password". Loads `references/install-and-auth.md` and `references/command-reference.md`.
-- `TROUBLESHOOT`: fires on "proton mail export error", "proton mail export not working", "proton mail export flags" and "proton mail export exit code". Loads `references/troubleshooting.md` and `references/command-reference.md`.
-- `COMMAND_LOOKUP`: fires on "proton mail export command", "proton-mail-export-cli flags", "proton mail export options" and "et_operation". Loads `references/command-reference.md`.
+### How It Decides
 
-Keep this section and the machine block below in sync. When a row changes here, change the matching map entry.
+- A keyword counts when all its words are in the request, in any order. "upload folder" also finds "uploading this folder".
+- The longest keyword decides, so "ssh agent" says more than "agent".
+- The weight settles a close call. A request with an error in it goes to troubleshooting first.
+- A quoted sentence is left out. It is what a mail, a file or a note says, so it never picks the route.
+- Two intents with the same score load both sets of pages.
 
 ---
 
 ## 3. MACHINE ROUTER
 
-The one machine-readable projection of the intent model above, written as `## MACHINE ROUTER` so every
-reader finds it. This section is the last in the file, and it holds the only pseudocode.
+The same model for a reader that parses it. `scripts/check-routing.py` in the repository root runs this code against every playbook prompt.
 
 ```python
+import re
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
 
-# The document every run loads before intent scoring.
+# The page every matched request loads first.
 DEFAULT_RESOURCE = "references/export-workflows.md"
 
 INTENT_SIGNALS = {
     "BACKUP": {
         "weight": 4,
-        "keywords": ["proton mail export", "backup proton mail", "export mailbox to eml", "backup mailbox"],
+        "keywords": [
+            "backup", "back up", "export", "copy", "save", "archive", "eml", "download", "keep my mail",
+            "before i delete", "all my mail",
+        ],
     },
     "RESTORE": {
-        "weight": 4,
-        "keywords": ["restore proton mail backup", "restore proton mail", "restore backup", "import eml"],
+        "weight": 5,
+        "keywords": [
+            "restore", "import", "into account", "new account", "other account", "put back", "bring back",
+            "load back", "back to proton", "from the backup", "move to another account",
+        ],
     },
     "INSTALL_AUTH": {
-        "weight": 3,
-        "keywords": ["install proton mail export", "proton mail export login", "proton mail export sign in", "proton mail export password"],
+        "weight": 6,
+        "keywords": [
+            "get on machine", "remove from this mac", "remove from this computer", "get rid of",
+            "add to machine", "new laptop", "new computer", "new machine", "package", "ubuntu", "debian",
+            "fedora", "install", "uninstall", "update the cli", "upgrade", "sign in", "sign out", "signed in",
+            "signed out", "signing in", "log in", "log out", "logged in", "logout", "login", "2fa",
+            "two factor", "security key", "newest version", "update", "checksum", "verify the download",
+            "where stored", "keychain", "keyring", "mailbox password", "credentials",
+        ],
     },
     "TROUBLESHOOT": {
-        "weight": 3,
-        "keywords": ["proton mail export error", "proton mail export not working", "proton mail export flags", "proton mail export exit code"],
+        "weight": 12,
+        "keywords": [
+            "error", "wrong", "wrong password", "no new mail", "not show", "denied", "another user", "stopped",
+            "stops", "goes wrong", "went wrong", "what is wrong", "broke", "breaks", "hangs", "complains",
+            "problem", "strange message", "not found", "fail", "failed", "failing", "crash", "broken", "stuck",
+            "refuse", "timeout", "warning", "not working", "does not work", "doesn't work", "will not start",
+            "won't start", "cannot", "what went wrong", "keeps asking", "stopped halfway", "incomplete",
+            "missing", "skipped",
+        ],
     },
     "COMMAND_LOOKUP": {
-        "weight": 2,
-        "keywords": ["proton mail export command", "proton-mail-export-cli flags", "proton mail export options", "et_operation"],
+        "weight": 5,
+        "keywords": [
+            "command", "flag", "option", "syntax", "exit code", "which command", "list of commands",
+            "help page", "arguments", "environment variable", "every night", "every week", "automatic",
+            "automatically", "schedule", "without me", "telemetry", "et_operation", "run unattended",
+            "scheduled",
+        ],
     },
 }
 
@@ -99,12 +123,12 @@ RESOURCE_MAP = {
     "COMMAND_LOOKUP": ["references/command-reference.md"],
 }
 
-# Every key above must appear in both maps, and every path must resolve inside this folder.
-# An intent that deliberately loads nothing may be listed in NO_LOAD_INTENTS, which is the only way a key may sit
-# outside RESOURCE_MAP or map to an empty list. That list is checked, so an intent that loses its resources by
-# accident still fails. A markdown file at this router's own root, which no leaf manifest lists, may be routed by
-# declaring it in ROOT_RESOURCES and referencing it from a RESOURCE_MAP entry.
-# None of these three patterns is available to a hub router.
+# Names of the tool itself say nothing about the task, so they are left out before scoring.
+TOOL_NAMES = ["proton mail export tool", "proton mail export", "proton-mail-export-cli", "export tool", "proton mail", "proton"]
+
+# A quoted sentence is what a mail, file or note says. It is data and never picks the route.
+QUOTED = re.compile(r"(?<!\w)(['\"])(?:(?!\1(?!\w)).){20,}\1(?!\w)", re.S)
+
 UNKNOWN_FALLBACK_CHECKLIST = [
     "Confirm the task intent",
     "Provide one concrete input or expected output",
@@ -125,32 +149,42 @@ def _guard_in_skill(relative_path: str) -> str:
         raise ValueError(f"Only skill-local markdown resources are routable: {relative_path}")
     return resolved.relative_to(SKILL_ROOT).as_posix()
 
-def select_resources_for_request(request, inventory):
-    text = request.lower()
-    selected = []
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9_]+(?:[-'][a-z0-9_]+)*", text.lower())
+
+def _present(word: str, tokens: set[str]) -> bool:
+    """A word also counts in a longer form, such as "servers" or "uploading"."""
+    if word in tokens or word + "s" in tokens:
+        return True
+    return len(word) > 4 and any(token.startswith(word) for token in tokens)
+
+def select_intents(request: str) -> list[str]:
+    """Return the best intent, or every intent that shares the best score."""
+    text = QUOTED.sub(" ", request.lower())
+    for name in TOOL_NAMES:
+        text = re.sub(rf"(?<![\w-]){re.escape(name)}(?![\w-])", " ", text)
+    tokens = set(_words(text))
+    scores = {}
     for intent, signal in INTENT_SIGNALS.items():
-        if any(keyword in text for keyword in signal["keywords"]):
-            selected.extend(RESOURCE_MAP[intent])
-    if not selected:
-        return []
-    ordered = [DEFAULT_RESOURCE] + selected
-    return [path for index, path in enumerate(ordered) if path not in ordered[:index]]
+        # A keyword counts when all its words are in the request, in any order.
+        sizes = [len(words) for words in map(_words, signal["keywords"])
+                 if all(_present(word, tokens) for word in words)]
+        if sizes:
+            scores[intent] = signal["weight"] * max(sizes) + len(sizes)
+    best = max(scores.values(), default=0)
+    return [intent for intent in INTENT_SIGNALS if scores.get(intent) == best]
 
-def route_resources(request):
+def route_resources(request: str) -> dict:
+    intents = select_intents(request)
+    if not intents:
+        return {"load_level": "UNKNOWN_FALLBACK", "needs_disambiguation": True, "resources": [],
+                "checklist": UNKNOWN_FALLBACK_CHECKLIST}
     inventory = discover_markdown_resources()
-    selected = select_resources_for_request(request, inventory)
-    if not selected:
-        return {"load_level": "UNKNOWN_FALLBACK", "needs_disambiguation": True, "resources": [], "checklist": UNKNOWN_FALLBACK_CHECKLIST}
-
     loaded = []
-    for relative_path in selected:
+    for relative_path in [DEFAULT_RESOURCE, *(path for intent in intents for path in RESOURCE_MAP[intent])]:
         guarded = _guard_in_skill(relative_path)
         if guarded in inventory and guarded not in loaded:
             load(guarded)
             loaded.append(guarded)
-    return {"resources": loaded}
+    return {"intents": intents, "resources": loaded}
 ```
-
-A request that matches no intent returns `UNKNOWN_FALLBACK` with that checklist, never a silent default
-and never an empty result. Replace `select_resources_for_request` with the domain-specific selection
-logic, and keep the guarded load: the guard is what keeps a path inside this skill folder.

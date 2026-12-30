@@ -1,20 +1,19 @@
 ---
 title: "Proton VPN CLI Router"
-description: "Sibling router for cli-proton-vpn: the intent signals, the resource map and the no-match checklist a reader parses first."
+description: "Router of cli-proton-vpn: the intents, the pages each one loads and the question when nothing matches."
 trigger_phrases:
   - "cli-proton-vpn router"
   - "cli-proton-vpn routing"
 importance_tier: normal
 contextType: general
-version: 1.0.5.0
+version: 1.0.1.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
 # Proton VPN CLI Router
 
-The machine router for [`SKILL.md`](./SKILL.md). `SKILL.md` keeps the short routing prose and the
-link that points here; this file holds the declaration a reader parses to decide what loads.
+Open this page after [`SKILL.md`](SKILL.md) and before any page in `references/`. It says which pages a request needs.
 
 ---
 
@@ -22,59 +21,106 @@ link that points here; this file holds the declaration a reader parses to decide
 
 ### Purpose
 
-Requests about the Proton VPN CLI cluster into connection work, location discovery, settings changes, sign-in and install, and troubleshooting. The router selects from the command reference, the install and authentication guide, the workflow set and the troubleshooting guide.
-
-The router answers one question: given a request, which skill-local resources load, in what order, and
-what happens when nothing matches. Every path below stays inside this skill folder, and no resource
-other than `DEFAULT_RESOURCE` loads before an intent selects it.
+One request leads to one intent, and one intent loads only its own pages. The default page, `references/command-reference.md`, loads with every intent.
 
 ### Usage
 
-- Scaffolding the sibling router that `SKILL.md` links to.
-- Deciding which skill-local resources a request loads, and in what order.
-- Checking what happens when no intent matches.
+1. Find the intent in the table below.
+2. Load the pages of that row in the order they are listed.
+3. No keyword fits? Read the first column and pick the row that fits by meaning.
+4. Ask the fallback questions when no row fits either. Do not guess.
 
 ---
 
 ## 2. INTENT MODEL
 
-A skill may name its intent map `INTENT_MODEL` instead of `INTENT_SIGNALS`, the name this template and the replay
-reader both accept. Declaring both is legal only when they mirror each other exactly, in keys and in keywords;
-otherwise keep one. A router may also route by pseudocode alone with no map at all, which suits a skill that loads
-its whole reference set on any match, because a hub's map is the one thing this flexibility never relaxes.
+| The request is about | Intent | Loads |
+|---|---|---|
+| Starting, stopping or checking a connection | `CONNECT` | [command-reference](references/command-reference.md), [vpn-workflows](references/vpn-workflows.md) |
+| Choosing a country, city or server | `LOCATION_DISCOVERY` | [command-reference](references/command-reference.md), [vpn-workflows](references/vpn-workflows.md) |
+| Reading or changing a VPN setting | `SETTINGS` | [command-reference](references/command-reference.md), [vpn-workflows](references/vpn-workflows.md), [troubleshooting](references/troubleshooting.md) |
+| Installing, updating, signing in and signing out | `INSTALL_AUTH` | [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md), [troubleshooting](references/troubleshooting.md) |
+| macOS, Windows, a headless server or a remote session | `PLATFORM_LIMITS` | [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md), [troubleshooting](references/troubleshooting.md) |
+| An error or a connection that does not work | `TROUBLESHOOT` | [command-reference](references/command-reference.md), [troubleshooting](references/troubleshooting.md) |
 
-- `CONNECT`: fires on connect, disconnect and status phrases such as "connect proton vpn", "connect to a vpn server", "disconnect vpn" and "vpn status". Loads `references/command-reference.md` then `references/vpn-workflows.md`.
-- `LOCATION_DISCOVERY`: fires on server choice phrases such as "vpn server in Germany", "list proton vpn countries", "cities list", "vpn server id" and "secure core server". Loads `references/command-reference.md` then `references/vpn-workflows.md`.
-- `SETTINGS`: fires on setting phrases such as "vpn kill switch", "netshield", "vpn custom dns", "ipv6 setting", "vpn accelerator", "moderate nat", "vpn port forwarding" and "proton vpn config". Loads `references/command-reference.md`, `references/vpn-workflows.md` and `references/troubleshooting.md`.
-- `INSTALL_AUTH`: fires on install and sign-in phrases such as "install proton vpn cli", "proton vpn sign in", "proton vpn sign out", "proton vpn two factor authentication", "proton vpn security key" and "where are proton vpn credentials stored". Loads `references/command-reference.md`, `references/install-and-auth.md` and `references/troubleshooting.md`.
-- `PLATFORM_LIMITS`: fires on platform phrases such as "proton vpn cli on macos", "proton vpn cli on windows", "proton vpn headless", "proton vpn beside the app" and "proton vpn ssh session warning". Loads `references/command-reference.md`, `references/install-and-auth.md` and `references/troubleshooting.md`.
-- `TROUBLESHOOT`: fires on failure phrases such as "proton vpn not connecting", "proton vpn error", "kill switch owned by another user", "invalid country code", "invalid dns address" and "openvpn warning". Loads `references/command-reference.md` then `references/troubleshooting.md`.
+### How It Decides
 
-Keep this section and the machine block below in sync. When a row changes here, change the matching map entry.
+- A keyword counts when all its words are in the request, in any order. "upload folder" also finds "uploading this folder".
+- The longest keyword decides, so "ssh agent" says more than "agent".
+- The weight settles a close call. A request with an error in it goes to troubleshooting first.
+- A quoted sentence is left out. It is what a mail, a file or a note says, so it never picks the route.
+- Two intents with the same score load both sets of pages.
 
 ---
 
 ## 3. MACHINE ROUTER
 
-The one machine-readable projection of the intent model above, written as `## MACHINE ROUTER` so every
-reader finds it. This section is the last in the file, and it holds the only pseudocode.
+The same model for a reader that parses it. `scripts/check-routing.py` in the repository root runs this code against every playbook prompt.
 
 ```python
+import re
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
 
-# The document every run loads before intent scoring.
+# The page every matched request loads first.
 DEFAULT_RESOURCE = "references/command-reference.md"
 
 INTENT_SIGNALS = {
-    "CONNECT": {"weight": 4, "keywords": ["connect proton vpn", "connect to a vpn server", "disconnect vpn", "vpn status"]},
-    "LOCATION_DISCOVERY": {"weight": 4, "keywords": ["vpn server in Germany", "list proton vpn countries", "cities list", "vpn server id", "secure core server"]},
-    "SETTINGS": {"weight": 4, "keywords": ["vpn kill switch", "netshield", "vpn custom dns", "ipv6 setting", "vpn accelerator", "moderate nat", "vpn port forwarding", "proton vpn config"]},
-    "INSTALL_AUTH": {"weight": 4, "keywords": ["install proton vpn cli", "proton vpn sign in", "proton vpn sign out", "proton vpn two factor authentication", "proton vpn security key", "where are proton vpn credentials stored"]},
-    "PLATFORM_LIMITS": {"weight": 4, "keywords": ["proton vpn cli on macos", "proton vpn cli on windows", "proton vpn headless", "proton vpn beside the app", "proton vpn ssh session warning"]},
-    "TROUBLESHOOT": {"weight": 4, "keywords": ["proton vpn not connecting", "proton vpn error", "kill switch owned by another user", "invalid country code", "invalid dns address", "openvpn warning"]},
+    "CONNECT": {
+        "weight": 4,
+        "keywords": [
+            "connect", "connected", "is on", "running", "right now", "ip address", "disconnect", "reconnect",
+            "connection", "status", "fastest", "random server", "am i protected", "turn it on", "turn it off",
+            "stop",
+        ],
+    },
+    "LOCATION_DISCOVERY": {
+        "weight": 5,
+        "keywords": [
+            "country", "countries", "server", "city", "cities", "which server", "server list", "list server",
+            "server id", "secure core", "tor server", "p2p server", "available", "location",
+        ],
+    },
+    "SETTINGS": {
+        "weight": 6,
+        "keywords": [
+            "setting", "kill switch", "netshield", "block ads", "ads", "tracker", "malware", "dns", "ipv6",
+            "accelerator", "nat", "port forwarding", "protocol", "split tunneling", "filter", "filtering",
+            "blocking", "block", "config", "auto connect", "lan",
+        ],
+    },
+    "INSTALL_AUTH": {
+        "weight": 6,
+        "keywords": [
+            "get on machine", "remove from this mac", "remove from this computer", "get rid of",
+            "add to machine", "new laptop", "new computer", "new machine", "package", "ubuntu", "debian",
+            "fedora", "install", "uninstall", "update the cli", "upgrade", "sign in", "sign out", "signed in",
+            "signed out", "signing in", "log in", "log out", "logged in", "logout", "login", "2fa",
+            "two factor", "security key", "newest version", "update", "checksum", "verify the download",
+            "where stored", "keychain", "keyring", "credentials",
+        ],
+    },
+    "PLATFORM_LIMITS": {
+        "weight": 6,
+        "keywords": [
+            "macos", "mac", "without a screen", "no screen", "macbook", "windows", "headless",
+            "without a desktop", "raspberry pi", "remote server", "ssh session", "over ssh", "beside the app",
+            "next to the app", "docker", "container",
+        ],
+    },
+    "TROUBLESHOOT": {
+        "weight": 12,
+        "keywords": [
+            "error", "wrong", "wrong password", "no new mail", "not show", "denied", "another user", "stopped",
+            "stops", "goes wrong", "went wrong", "what is wrong", "broke", "breaks", "hangs", "complains",
+            "problem", "strange message", "not found", "fail", "failed", "failing", "crash", "broken", "stuck",
+            "refuse", "timeout", "warning", "not working", "does not work", "doesn't work", "will not start",
+            "won't start", "cannot", "what went wrong", "keeps asking", "invalid", "no internet",
+            "owned by another user", "keeps dropping", "not connecting", "no longer",
+        ],
+    },
 }
 
 RESOURCE_MAP = {
@@ -86,12 +132,12 @@ RESOURCE_MAP = {
     "TROUBLESHOOT": ["references/command-reference.md", "references/troubleshooting.md"],
 }
 
-# Every key above must appear in both maps, and every path must resolve inside this folder.
-# An intent that deliberately loads nothing may be listed in NO_LOAD_INTENTS, which is the only way a key may sit
-# outside RESOURCE_MAP or map to an empty list; that list is checked, so an intent that loses its resources by
-# accident still fails. A markdown file at this router's own root, which no leaf manifest lists, may be routed by
-# declaring it in ROOT_RESOURCES and referencing it from a RESOURCE_MAP entry.
-# None of these three patterns is available to a hub router.
+# Names of the tool itself say nothing about the task, so they are left out before scoring.
+TOOL_NAMES = ["proton vpn cli", "proton vpn", "protonvpn", "proton"]
+
+# A quoted sentence is what a mail, file or note says. It is data and never picks the route.
+QUOTED = re.compile(r"(?<!\w)(['\"])(?:(?!\1(?!\w)).){20,}\1(?!\w)", re.S)
+
 UNKNOWN_FALLBACK_CHECKLIST = [
     "Confirm the VPN task: connect, disconnect, status, settings, sign-in or install.",
     "State the Linux distribution or the exact Proton VPN error.",
@@ -112,36 +158,42 @@ def _guard_in_skill(relative_path: str) -> str:
         raise ValueError(f"Only skill-local markdown resources are routable: {relative_path}")
     return resolved.relative_to(SKILL_ROOT).as_posix()
 
-def select_resources_for_request(request, inventory):
-    text = str(request).lower()
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9_]+(?:[-'][a-z0-9_]+)*", text.lower())
+
+def _present(word: str, tokens: set[str]) -> bool:
+    """A word also counts in a longer form, such as "servers" or "uploading"."""
+    if word in tokens or word + "s" in tokens:
+        return True
+    return len(word) > 4 and any(token.startswith(word) for token in tokens)
+
+def select_intents(request: str) -> list[str]:
+    """Return the best intent, or every intent that shares the best score."""
+    text = QUOTED.sub(" ", request.lower())
+    for name in TOOL_NAMES:
+        text = re.sub(rf"(?<![\w-]){re.escape(name)}(?![\w-])", " ", text)
+    tokens = set(_words(text))
     scores = {}
     for intent, signal in INTENT_SIGNALS.items():
-        hits = sum(1 for keyword in signal["keywords"] if keyword.lower() in text)
-        if hits:
-            scores[intent] = signal["weight"] * hits
-    if not scores:
-        return []
-    ordered = sorted(scores.items(), key=lambda item: (-item[1], item[0]))
-    selected = [DEFAULT_RESOURCE]
-    for intent, _score in ordered:
-        selected.extend(RESOURCE_MAP[intent])
-    return [path for path in selected if path in inventory]
+        # A keyword counts when all its words are in the request, in any order.
+        sizes = [len(words) for words in map(_words, signal["keywords"])
+                 if all(_present(word, tokens) for word in words)]
+        if sizes:
+            scores[intent] = signal["weight"] * max(sizes) + len(sizes)
+    best = max(scores.values(), default=0)
+    return [intent for intent in INTENT_SIGNALS if scores.get(intent) == best]
 
-def route_resources(request):
+def route_resources(request: str) -> dict:
+    intents = select_intents(request)
+    if not intents:
+        return {"load_level": "UNKNOWN_FALLBACK", "needs_disambiguation": True, "resources": [],
+                "checklist": UNKNOWN_FALLBACK_CHECKLIST}
     inventory = discover_markdown_resources()
-    selected = select_resources_for_request(request, inventory)
-    if not selected:
-        return {"load_level": "UNKNOWN_FALLBACK", "needs_disambiguation": True, "resources": [], "checklist": UNKNOWN_FALLBACK_CHECKLIST}
-
     loaded = []
-    for relative_path in selected:
+    for relative_path in [DEFAULT_RESOURCE, *(path for intent in intents for path in RESOURCE_MAP[intent])]:
         guarded = _guard_in_skill(relative_path)
         if guarded in inventory and guarded not in loaded:
             load(guarded)
             loaded.append(guarded)
-    return {"resources": loaded}
+    return {"intents": intents, "resources": loaded}
 ```
-
-A request that matches no intent returns `UNKNOWN_FALLBACK` with that checklist, never a silent default
-and never an empty result. Replace `select_resources_for_request` with the domain-specific selection
-logic, and keep the guarded load: the guard is what keeps a path inside this skill folder.

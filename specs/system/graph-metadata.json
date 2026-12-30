@@ -4,7 +4,8 @@
   "spec_folder": "system",
   "parent_id": null,
   "children_ids": [
-    "system/001-proton-suite-foundation"
+    "system/001-proton-suite-foundation",
+    "system/002-catalogs-playbooks-and-routing"
   ],
   "manual": {
     "depends_on": [],
@@ -28,7 +29,7 @@
     "source_docs": [],
     "source_fingerprint": null,
     "source_doc_hashes": {},
-    "last_active_child_id": "system/001-proton-suite-foundation",
+    "last_active_child_id": "system/002-catalogs-playbooks-and-routing",
     "last_active_at": "2026-12-30T12:30:00.000Z"
   }
 }

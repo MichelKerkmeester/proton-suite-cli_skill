@@ -1,21 +1,20 @@
 ---
 title: "Proton Pass Router"
-description: "Sibling router for cli-proton-pass: the intent signals, the resource map and the no-match checklist a reader parses first."
+description: "Router of cli-proton-pass: the intents, the pages each one loads and the question when nothing matches."
 trigger_phrases:
   - "cli-proton-pass router"
   - "cli-proton-pass routing"
   - "proton pass resource map"
 importance_tier: normal
 contextType: general
-version: 1.0.0.0
+version: 1.0.1.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
-# Proton Pass Router
+# Proton Pass CLI Router
 
-The machine router for [`SKILL.md`](./SKILL.md). `SKILL.md` keeps the short routing prose and the
-link that points here; this file holds the declaration a reader parses to decide what loads.
+Open this page after [`SKILL.md`](SKILL.md) and before any page in `references/`. It says which pages a request needs.
 
 ---
 
@@ -23,158 +22,133 @@ link that points here; this file holds the declaration a reader parses to decide
 
 ### Purpose
 
-Requests about Proton Pass reach this skill through agent token phrases, secret injection phrases, vault and item phrases, sharing phrases, SSH key phrases, export phrases, install and sign-in phrases, failure phrases and command lookup phrases. The router selects from the task workflows, the command reference, the install and sign-in guide and the troubleshooting guide.
-
-The router answers one question: given a request, which skill-local resources load, in what order, and
-what happens when nothing matches. Every path below stays inside this skill folder, and no resource
-other than `DEFAULT_RESOURCE` loads before an intent selects it.
+One request leads to one intent, and one intent loads only its own pages. The default page, `references/pass-workflows.md`, loads with every intent.
 
 ### Usage
 
-- Scaffolding the sibling router that `SKILL.md` links to.
-- Deciding which skill-local resources a request loads, and in what order.
-- Checking what happens when no intent matches.
+1. Find the intent in the table below.
+2. Load the pages of that row in the order they are listed.
+3. No keyword fits? Read the first column and pick the row that fits by meaning.
+4. Ask the fallback questions when no row fits either. Do not guess.
 
 ---
 
 ## 2. INTENT MODEL
 
-A skill may name its intent map `INTENT_MODEL` instead of `INTENT_SIGNALS`, the name this template and the replay
-reader both accept. Declaring both is legal only when they mirror each other exactly, in keys and in keywords;
-otherwise keep one. A router may also route by pseudocode alone with no map at all, which suits a skill that loads
-its whole reference set on any match, because a hub's map is the one thing this flexibility never relaxes.
+| The request is about | Intent | Loads |
+|---|---|---|
+| An agent, bot or script gets its own limited access | `AGENT_ACCESS` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md) |
+| A secret goes into a script, file or program without being shown | `SECRET_USE` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
+| Finding, making, changing, moving or removing vaults and items | `VAULT_ITEMS` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
+| Another person gets or loses access | `SHARE_ACCESS` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
+| SSH keys and the SSH agent | `SSH_KEYS` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
+| A copy of all vaults outside Proton Pass | `EXPORT_BACKUP` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
+| Installing, updating, signing in and signing out | `INSTALL_AUTH` | [pass-workflows](references/pass-workflows.md), [install-and-auth](references/install-and-auth.md), [command-reference](references/command-reference.md) |
+| An error or a difference from the documentation | `TROUBLESHOOT` | [pass-workflows](references/pass-workflows.md), [troubleshooting](references/troubleshooting.md), [command-reference](references/command-reference.md) |
+| One command, flag or small tool | `COMMAND_LOOKUP` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
 
-- `AGENT_ACCESS`: fires on "proton pass agent token", "create agent token", "grant agent access", "proton pass agent monitor", "proton pass agent reason" and "pass-cli agent". Loads `references/pass-workflows.md`, `references/command-reference.md` and `references/install-and-auth.md`.
-- `SECRET_USE`: fires on "proton pass inject", "inject secrets into template", "proton pass run", "pass secret to script", "use proton pass secret in script" and "pass-cli run". Loads `references/pass-workflows.md` and `references/command-reference.md`.
-- `VAULT_ITEMS`: fires on "proton pass vault", "proton pass item", "store a password in proton pass", "create login item", "move item to folder" and "proton pass folder". Loads `references/pass-workflows.md` and `references/command-reference.md`.
-- `SHARE_ACCESS`: fires on "share vault", "share item", "proton pass share", "proton pass invite", "personal access token" and "proton pass pat". Loads `references/pass-workflows.md` and `references/command-reference.md`.
-- `SSH_KEYS`: fires on "proton pass ssh agent", "ssh-agent", "store ssh key in proton pass", "import ssh key" and "ssh-agent daemon". Loads `references/pass-workflows.md` and `references/command-reference.md`.
-- `EXPORT_BACKUP`: fires on "export proton pass", "proton pass archive", "backup proton pass vaults" and "pass-cli export". Loads `references/pass-workflows.md` and `references/command-reference.md`.
-- `INSTALL_AUTH`: fires on "install proton pass cli", "proton pass login", "proton pass sign in", "proton pass logout", "pass-cli login" and "checksum". Loads `references/install-and-auth.md` and `references/command-reference.md`.
-- `TROUBLESHOOT`: fires on "proton pass error", "pass-cli error", "proton pass not working", "proton pass docs differ" and "proton pass keyring". Loads `references/troubleshooting.md` and `references/command-reference.md`.
-- `COMMAND_LOOKUP`: fires on "proton pass command", "pass-cli flags", "pass-cli help", "proton pass options" and "proton pass totp". Loads `references/command-reference.md`.
+### How It Decides
 
-Keep this section and the machine block below in sync. When a row changes here, change the matching map entry.
+- A keyword counts when all its words are in the request, in any order. "upload folder" also finds "uploading this folder".
+- The longest keyword decides, so "ssh agent" says more than "agent".
+- The weight settles a close call. A request with an error in it goes to troubleshooting first.
+- A quoted sentence is left out. It is what a mail, a file or a note says, so it never picks the route.
+- Two intents with the same score load both sets of pages.
 
 ---
 
 ## 3. MACHINE ROUTER
 
-The one machine-readable projection of the intent model above, written as `## MACHINE ROUTER` so every
-reader finds it. This section is the last in the file, and it holds the only pseudocode.
+The same model for a reader that parses it. `scripts/check-routing.py` in the repository root runs this code against every playbook prompt.
 
 ```python
+import re
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
 
-# The document every run loads before intent scoring.
+# The page every matched request loads first.
 DEFAULT_RESOURCE = "references/pass-workflows.md"
 
 INTENT_SIGNALS = {
     "AGENT_ACCESS": {
-        "weight": 4,
+        "weight": 5,
         "keywords": [
-            "proton pass agent token",
-            "create agent token",
-            "grant agent access",
-            "proton pass agent monitor",
-            "proton pass agent reason",
-            "pass-cli agent",
+            "agent", "assistant", "bot", "claude", "codex", "ai", "token", "agent token", "access token",
+            "personal access token", "limited access", "expire", "for a week", "for a day",
         ],
     },
     "SECRET_USE": {
-        "weight": 4,
+        "weight": 5,
         "keywords": [
-            "proton pass inject",
-            "inject secrets into template",
-            "proton pass run",
-            "pass secret to script",
-            "use proton pass secret in script",
-            "pass-cli run",
+            "inject", "secret", "secret reference", "without showing", "without printing", "without seeing",
+            "unseen", "password script", "password into", "key into", "api key", "env file",
+            "environment variable", "template", "config file", "deploy",
         ],
     },
     "VAULT_ITEMS": {
-        "weight": 3,
+        "weight": 4,
         "keywords": [
-            "proton pass vault",
-            "proton pass item",
-            "store a password in proton pass",
-            "create login item",
-            "move item to folder",
-            "proton pass folder",
+            "vault", "item", "rename", "delete", "remove", "password", "note", "login", "entry", "username",
+            "account for", "wifi", "credit card", "alias", "folder", "find", "look up", "new login",
+            "create login", "save login", "store password", "trash", "move item", "attachment",
         ],
     },
     "SHARE_ACCESS": {
-        "weight": 3,
+        "weight": 5,
         "keywords": [
-            "share vault",
-            "share item",
-            "proton pass share",
-            "proton pass invite",
-            "personal access token",
-            "proton pass pat",
+            "share", "sharing", "invite", "invitation", "member", "can read", "can see", "let see",
+            "give read", "read-only", "accountant", "partner", "family", "role", "viewer", "editor",
+            "colleague", "transfer ownership", "new owner", "revoke", "remove access", "give access",
         ],
     },
     "SSH_KEYS": {
-        "weight": 3,
+        "weight": 6,
         "keywords": [
-            "proton pass ssh agent",
-            "ssh-agent",
-            "store ssh key in proton pass",
-            "import ssh key",
-            "ssh-agent daemon",
+            "ssh", "ssh key", "ssh agent", "ssh-agent", "git push", "private key",
         ],
     },
     "EXPORT_BACKUP": {
-        "weight": 3,
+        "weight": 6,
         "keywords": [
-            "export proton pass",
-            "proton pass archive",
-            "backup proton pass vaults",
-            "pass-cli export",
+            "export", "backup", "back up", "archive", "dump", "everything", "copy of everything",
+            "copy of all",
         ],
     },
     "INSTALL_AUTH": {
-        "weight": 3,
+        "weight": 6,
         "keywords": [
-            "install proton pass cli",
-            "proton pass login",
-            "proton pass sign in",
-            "proton pass logout",
-            "pass-cli login",
-            "checksum",
+            "get on machine", "remove from this mac", "remove from this computer", "get rid of",
+            "add to machine", "new laptop", "new computer", "new machine", "package", "ubuntu", "debian",
+            "fedora", "install", "uninstall", "update the cli", "upgrade", "sign in", "sign out", "signed in",
+            "signed out", "signing in", "log in", "log out", "logged in", "logout", "2fa", "two factor",
+            "security key", "newest version", "update", "checksum", "verify the download", "where stored",
+            "keychain", "cli login",
         ],
     },
     "TROUBLESHOOT": {
-        "weight": 3,
+        "weight": 12,
         "keywords": [
-            "proton pass error",
-            "pass-cli error",
-            "proton pass not working",
-            "proton pass docs differ",
-            "proton pass keyring",
+            "error", "wrong", "wrong password", "no new mail", "not show", "denied", "another user", "stopped",
+            "stops", "goes wrong", "went wrong", "what is wrong", "broke", "breaks", "hangs", "complains",
+            "problem", "strange message", "not found", "fail", "failed", "failing", "crash", "broken", "stuck",
+            "refuse", "timeout", "warning", "not working", "does not work", "doesn't work", "will not start",
+            "won't start", "cannot", "what went wrong", "keeps asking", "keyring", "docs differ",
         ],
     },
     "COMMAND_LOOKUP": {
-        "weight": 2,
+        "weight": 4,
         "keywords": [
-            "proton pass command",
-            "pass-cli flags",
-            "pass-cli help",
-            "proton pass options",
-            "proton pass totp",
+            "command", "flag", "option", "syntax", "exit code", "which command", "list of commands",
+            "help page", "arguments", "totp", "one-time code", "generate password", "random password",
+            "passphrase", "password strength",
         ],
     },
 }
 
 RESOURCE_MAP = {
-    "AGENT_ACCESS": [
-        "references/pass-workflows.md",
-        "references/command-reference.md",
-        "references/install-and-auth.md",
-    ],
+    "AGENT_ACCESS": ["references/pass-workflows.md", "references/command-reference.md", "references/install-and-auth.md"],
     "SECRET_USE": ["references/pass-workflows.md", "references/command-reference.md"],
     "VAULT_ITEMS": ["references/pass-workflows.md", "references/command-reference.md"],
     "SHARE_ACCESS": ["references/pass-workflows.md", "references/command-reference.md"],
@@ -185,12 +159,12 @@ RESOURCE_MAP = {
     "COMMAND_LOOKUP": ["references/command-reference.md"],
 }
 
-# Every key above must appear in both maps, and every path must resolve inside this folder.
-# An intent that deliberately loads nothing may be listed in NO_LOAD_INTENTS, which is the only way a key may sit
-# outside RESOURCE_MAP or map to an empty list; that list is checked, so an intent that loses its resources by
-# accident still fails. A markdown file at this router's own root, which no leaf manifest lists, may be routed by
-# declaring it in ROOT_RESOURCES and referencing it from a RESOURCE_MAP entry.
-# None of these three patterns is available to a hub router.
+# Names of the tool itself say nothing about the task, so they are left out before scoring.
+TOOL_NAMES = ["proton pass cli", "proton pass", "pass-cli", "proton"]
+
+# A quoted sentence is what a mail, file or note says. It is data and never picks the route.
+QUOTED = re.compile(r"(?<!\w)(['\"])(?:(?!\1(?!\w)).){20,}\1(?!\w)", re.S)
+
 UNKNOWN_FALLBACK_CHECKLIST = [
     "Confirm the task intent",
     "Provide one concrete input or expected output",
@@ -211,32 +185,42 @@ def _guard_in_skill(relative_path: str) -> str:
         raise ValueError(f"Only skill-local markdown resources are routable: {relative_path}")
     return resolved.relative_to(SKILL_ROOT).as_posix()
 
-def select_resources_for_request(request, inventory):
-    text = request.lower()
-    selected = []
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9_]+(?:[-'][a-z0-9_]+)*", text.lower())
+
+def _present(word: str, tokens: set[str]) -> bool:
+    """A word also counts in a longer form, such as "servers" or "uploading"."""
+    if word in tokens or word + "s" in tokens:
+        return True
+    return len(word) > 4 and any(token.startswith(word) for token in tokens)
+
+def select_intents(request: str) -> list[str]:
+    """Return the best intent, or every intent that shares the best score."""
+    text = QUOTED.sub(" ", request.lower())
+    for name in TOOL_NAMES:
+        text = re.sub(rf"(?<![\w-]){re.escape(name)}(?![\w-])", " ", text)
+    tokens = set(_words(text))
+    scores = {}
     for intent, signal in INTENT_SIGNALS.items():
-        if any(keyword in text for keyword in signal["keywords"]):
-            selected.extend(RESOURCE_MAP[intent])
-    if not selected:
-        return []
-    ordered = [DEFAULT_RESOURCE] + selected
-    return [path for index, path in enumerate(ordered) if path not in ordered[:index]]
+        # A keyword counts when all its words are in the request, in any order.
+        sizes = [len(words) for words in map(_words, signal["keywords"])
+                 if all(_present(word, tokens) for word in words)]
+        if sizes:
+            scores[intent] = signal["weight"] * max(sizes) + len(sizes)
+    best = max(scores.values(), default=0)
+    return [intent for intent in INTENT_SIGNALS if scores.get(intent) == best]
 
-def route_resources(request):
+def route_resources(request: str) -> dict:
+    intents = select_intents(request)
+    if not intents:
+        return {"load_level": "UNKNOWN_FALLBACK", "needs_disambiguation": True, "resources": [],
+                "checklist": UNKNOWN_FALLBACK_CHECKLIST}
     inventory = discover_markdown_resources()
-    selected = select_resources_for_request(request, inventory)
-    if not selected:
-        return {"load_level": "UNKNOWN_FALLBACK", "needs_disambiguation": True, "resources": [], "checklist": UNKNOWN_FALLBACK_CHECKLIST}
-
     loaded = []
-    for relative_path in selected:
+    for relative_path in [DEFAULT_RESOURCE, *(path for intent in intents for path in RESOURCE_MAP[intent])]:
         guarded = _guard_in_skill(relative_path)
         if guarded in inventory and guarded not in loaded:
             load(guarded)
             loaded.append(guarded)
-    return {"resources": loaded}
+    return {"intents": intents, "resources": loaded}
 ```
-
-A request that matches no intent returns `UNKNOWN_FALLBACK` with that checklist, never a silent default
-and never an empty result. Replace `select_resources_for_request` with the domain-specific selection
-logic, and keep the guarded load: the guard is what keeps a path inside this skill folder.

@@ -1,2 +1,8 @@
 #!/usr/bin/env bash
+# ───────────────────────────────────────────────────────────────
+# COMPONENT: post-rewrite hook
+# ───────────────────────────────────────────────────────────────
+# Hands this hook to the shared runner.
+set -euo pipefail
+
 exec "$(dirname "$0")/run" post-rewrite "$@"

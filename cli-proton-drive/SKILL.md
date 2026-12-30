@@ -2,7 +2,7 @@
 name: cli-proton-drive
 description: "Operates the Proton Drive CLI: files, folders, sharing, photos, albums and takeout with exact flags and risk classes."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 <!-- Keywords: proton drive, proton-drive, proton drive cli, upload to proton drive, download from proton drive, proton drive share link, proton drive takeout, proton photos -->
@@ -37,7 +37,11 @@ Keyword triggers: proton drive, proton-drive, proton drive cli, upload to proton
 
 ## 2. SMART ROUTING
 
-Use this packet for Proton Drive command line work. Start with the request type: command and flag lookup, install and sign-in, a complete workflow, or a fault to diagnose. The matched reference loads after [`references/command-reference.md`](./references/command-reference.md), the baseline for syntax and risk classes. When two intents fit, follow both in rank order. When nothing matches, report `UNKNOWN_FALLBACK` with the checklist in [`ROUTER.md`](./ROUTER.md) instead of guessing. The machine router lives in [`ROUTER.md`](./ROUTER.md). Read it before selecting any reference file.
+Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+
+- One intent loads its own pages only. Two intents that fit equally well load both.
+- When no keyword fits, choose the row in the router table that fits by meaning.
+- When no row fits either, ask the questions of its fallback checklist instead of guessing.
 
 ---
 
@@ -103,6 +107,8 @@ Always set conflict strategies in scripts because the tool prompts without them.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and source differences.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and content rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and its CLI status.
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---
 

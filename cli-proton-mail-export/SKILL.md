@@ -2,7 +2,7 @@
 name: cli-proton-mail-export
 description: "Back up a Proton mailbox to EML and restore its own backups with proton-mail-export-cli, safely at the prompt."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 <!-- Keywords: proton mail export, proton-mail-export-cli, mailbox backup, export mailbox to eml, restore proton mail backup, proton mail export flags, proton mail export sign in -->
@@ -36,11 +36,11 @@ Keyword triggers: proton mail export, proton-mail-export-cli, backup proton mail
 
 ## 2. SMART ROUTING
 
-Use this packet for Proton Mail Export work: backup, restore, install, sign-in and troubleshooting.
-The first signal is the operation, backup or restore.
-Read [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md) before the first command.
-Load `references/export-workflows.md` first for an operation task. Match the intent in [`ROUTER.md`](./ROUTER.md) to select the details to load. Keep every path inside this skill folder.
-When nothing matches, report `UNKNOWN_FALLBACK` with the checklist from the machine router.
+Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+
+- One intent loads its own pages only. Two intents that fit equally well load both.
+- When no keyword fits, choose the row in the router table that fits by meaning.
+- When no row fits either, ask the questions of its fallback checklist instead of guessing.
 
 ---
 
@@ -114,6 +114,8 @@ The agent never types, asks for or stores a secret. The operator types every sec
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and file rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
 - [Proton Mail Export support page](https://proton.me/support/proton-mail-export-tool): official product facts and downloads.
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---
 

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# ───────────────────────────────────────────────────────────────
+# COMPONENT: Privacy Check
+# ───────────────────────────────────────────────────────────────
 """Block personal data and secrets from entering this public repository.
 
 Modes:
@@ -11,16 +14,26 @@ Modes:
 Exit codes: 0 clean, 1 findings, 2 usage or git error.
 A finding names the rule, the file and the line. It never prints the value.
 """
+from __future__ import annotations
+
 import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import List, Tuple
+
+# ───────────────────────────────────────────────────────────────
+# 1. RULES
+# ───────────────────────────────────────────────────────────────
+
+Finding = Tuple[str, int, str]
 
 ALLOWED_EMAIL = re.compile(
     r"(@(users\.noreply\.github\.com|([\w-]+\.)*example\.(com|org|net))|^git@github\.com)$", re.I)
 EMAIL = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![\w-])", re.I)
 RULES = [
-    ("home folder path", re.compile(r"(?:/Users/|/home/|[A-Z]:\\Users\\)(?!<|you\b|user\b|alex\b|\$|\*|\.\.\.)[A-Za-z0-9._-]{2,}")),
+    ("home folder path", re.compile(r"(?:/Users/|/home/|[A-Z]:\\Users\\)(?!<|you\b|user\b|alex\b|\$|\*|\.\.\.)"
+                                    r"[A-Za-z0-9._-]{2,}")),
     ("Proton Pass token", re.compile(r"\bpst_(?!x{3})[A-Za-z0-9_-]{16,}")),
     ("one-time password secret", re.compile(r"otpauth://[^\s\"'`]*secret=(?!SECRET|YOUR|EXAMPLE|JBSWY3DPEHPK3PXP)[A-Z2-7]{16,}", re.I)),
     ("private key", re.compile(r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY(?: BLOCK)?-----")),
@@ -35,7 +48,13 @@ BLOCKED_PATH = re.compile(
     r"(^|/)(\.env(\..+)?|\.privacy-denylist|local\.key|proton-pass-archive[^/]*\.html|[^/]+\.(eml|mbox|pem|key))$")
 
 
-def git(*args):
+# ───────────────────────────────────────────────────────────────
+# 2. GIT AND FILES
+# ───────────────────────────────────────────────────────────────
+
+
+def git(*args: str) -> bytes:
+    """Run git and return its output, or stop with exit code 2."""
     run = subprocess.run(["git", *args], capture_output=True)
     if run.returncode:
         print("privacy-check: git failed: " + run.stderr.decode("utf-8", "replace").strip(), file=sys.stderr)
@@ -43,7 +62,8 @@ def git(*args):
     return run.stdout
 
 
-def denylist():
+def denylist() -> List[str]:
+    """Return the private terms of this clone, in lower case."""
     path = Path(git("rev-parse", "--show-toplevel").decode().strip()) / ".privacy-denylist"
     if not path.is_file():
         return []
@@ -51,7 +71,13 @@ def denylist():
     return [line for line in lines if len(line) >= 4 and not line.startswith("#")]
 
 
-def scan_line(line, terms):
+# ───────────────────────────────────────────────────────────────
+# 3. SCANNERS
+# ───────────────────────────────────────────────────────────────
+
+
+def scan_line(line: str, terms: List[str]) -> List[str]:
+    """Return the name of every rule one line breaks."""
     hits = [name for name, rule in RULES if rule.search(line)]
     if any(not ALLOWED_EMAIL.search(match) for match in EMAIL.findall(line)):
         hits.append("email address")
@@ -61,7 +87,8 @@ def scan_line(line, terms):
     return hits
 
 
-def scan_path(path, terms):
+def scan_path(path: str, terms: List[str]) -> List[Finding]:
+    """Return the findings for a file name."""
     hits = []
     if path.startswith("specs/personal/") and path not in PERSONAL_OK:
         hits.append("personal spec folder")
@@ -72,13 +99,15 @@ def scan_path(path, terms):
     return [(path, 0, hit) for hit in hits]
 
 
-def scan_text(label, text, terms):
+def scan_text(label: str, text: str, terms: List[str]) -> List[Finding]:
+    """Return the findings for each line of a text."""
     return [(label, number, hit)
             for number, line in enumerate(text.splitlines(), 1)
             for hit in scan_line(line, terms)]
 
 
-def scan_files(paths, revision, terms):
+def scan_files(paths: List[str], revision: str, terms: List[str]) -> List[Finding]:
+    """Return the findings for the given files at one revision."""
     found = []
     for path in paths:
         found += scan_path(path, terms)
@@ -89,21 +118,31 @@ def scan_files(paths, revision, terms):
     return found
 
 
-def names(output):
+def names(output: bytes) -> List[str]:
+    """Split git output that ends each name with a null byte."""
     return [name for name in output.decode("utf-8", "replace").split("\0") if name]
 
 
-def scan_history(terms):
+def scan_history(terms: List[str]) -> List[Finding]:
+    """Return the findings for every commit message and changed file."""
     found = []
     for commit in git("rev-list", "--all").decode().split():
         short = commit[:9]
-        found += scan_text(f"{short} message", git("show", "-s", "--format=%B", commit).decode("utf-8", "replace"), terms)
-        for path in names(git("diff-tree", "--root", "-r", "-m", "--no-commit-id", "--name-only", "-z", "--diff-filter=d", commit)):
+        message = git("show", "-s", "--format=%B", commit).decode("utf-8", "replace")
+        found += scan_text(f"{short} message", message, terms)
+        changed = git("diff-tree", "--root", "-r", "-m", "--no-commit-id", "--name-only", "-z", "--diff-filter=d", commit)
+        for path in names(changed):
             found += [(f"{short} {p}", n, h) for p, n, h in scan_files([path], commit, terms)]
     return found
 
 
-def self_test():
+# ───────────────────────────────────────────────────────────────
+# 4. ENTRY POINT
+# ───────────────────────────────────────────────────────────────
+
+
+def self_test() -> int:
+    """Prove that each rule blocks what it should and passes clean lines."""
     # Values are assembled at run time so this file itself scans clean.
     at = "@"
     bad = {
@@ -116,7 +155,8 @@ def self_test():
         "Proton share link": "https://drive.proton" + ".me/urls/ABCDEFGH12#pass",
         "private term": "meeting with Zebra Holding",
     }
-    good = ["alex@example.com", "82775228+name@users.noreply.github.com", "~/Documents", "pst_xxxx...xxxx::TOKENKEY", "pass://Work/GitHub/password"]
+    good = ["alex@example.com", "82775228+name@users.noreply.github.com", "~/Documents",
+            "pst_xxxx...xxxx::TOKENKEY", "pass://Work/GitHub/password"]
     failed = [name for name, line in bad.items() if name not in scan_line(line, ["zebra holding"])]
     failed += [f"clean line {line!r}" for line in good if scan_line(line, ["zebra holding"])]
     failed += [p for p in ("specs/personal/001-x/spec.md", ".env", "backup/a.eml") if not scan_path(p, [])]
@@ -125,7 +165,8 @@ def self_test():
     return 1 if failed else 0
 
 
-def main(argv):
+def main(argv: List[str]) -> int:
+    """Run one mode and return the exit code."""
     if argv == ["--self-test"]:
         return self_test()
     if argv == ["--staged"]:

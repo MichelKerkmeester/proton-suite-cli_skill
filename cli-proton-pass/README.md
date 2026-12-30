@@ -7,7 +7,7 @@ trigger_phrases:
   - "proton pass agent token"
   - "pass-cli quick start"
   - "proton pass command reference"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton Pass CLI Packet
@@ -79,6 +79,8 @@ The agent never types a secret for you. The operator signs in, types any extra p
 
 ## 4. RELATED RESOURCES
 
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 - [`SKILL.md`](./SKILL.md): the packet contract and rules.
 - [`ROUTER.md`](./ROUTER.md): intent signals and resource map.
 - [`references/command-reference.md`](./references/command-reference.md): every command and flag with risk class.

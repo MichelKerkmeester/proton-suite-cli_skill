@@ -2,7 +2,7 @@
 name: cli-proton-pass
 description: "Use Proton Pass from the terminal: agent tokens, secret injection and vault management with pass-cli."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 <!-- Keywords: proton pass, pass-cli, proton pass cli, proton pass vault, proton pass secret, proton pass agent token, proton pass inject, proton pass run, proton pass ssh agent, proton pass login -->
@@ -37,13 +37,11 @@ Keyword triggers: proton pass, pass-cli, proton pass cli, proton pass vault, pro
 
 ## 2. SMART ROUTING
 
-Read [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md) before the first command.
-Use this packet for Proton Pass CLI work only.
-Load [`references/pass-workflows.md`](./references/pass-workflows.md) first for a task.
-Read [`ROUTER.md`](./ROUTER.md) and follow its intent map to the one reference the request needs.
-Keep every path inside this packet and read a reference only when it exists.
-When nothing matches, return `UNKNOWN_FALLBACK` with the checklist in the machine router.
-The router uses `discover_markdown_resources` and `_guard_in_skill` to keep loads inside this folder.
+Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+
+- One intent loads its own pages only. Two intents that fit equally well load both.
+- When no keyword fits, choose the row in the router table that fits by meaning.
+- When no row fits either, ask the questions of its fallback checklist instead of guessing.
 
 ---
 
@@ -130,6 +128,8 @@ The router uses `discover_markdown_resources` and `_guard_in_skill` to keep load
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and every documentation difference found.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secret handling and file rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
+- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---
 

@@ -1,25 +1,31 @@
 {
   "skill": "skilled-proton-suite",
-  "version": "1.0.0.0",
+  "version": "1.0.1.0",
   "routerPolicy": {
     "defaultMode": null,
     "ambiguityDelta": 1,
     "tieBreak": [
-      "cli-proton-pass",
-      "cli-proton-drive",
       "cli-proton-vpn",
+      "cli-proton-pass",
       "cli-proton-mail-bridge",
-      "cli-proton-mail-export"
+      "cli-proton-mail-export",
+      "cli-proton-drive"
     ],
     "outcomes": {
-      "single": "one named Proton product routes to that product's CLI packet",
-      "orderedBundle": "a request that names two or more Proton products routes to their packets in the order the work needs them",
-      "defer": "a request that names no Proton product, or one without a CLI, asks one question"
+      "single": "one named Proton product routes to the packet of that product",
+      "orderedBundle": "a request that names two or more Proton products loads their packets in tie-break order, which is the order the work needs: connection, secret, mail, then storage",
+      "defer": "a request that names no Proton product, only Proton Mail in general or a product without a CLI asks one question"
     },
     "defaultResource": [
       "shared/references/cli-landscape.md"
     ],
-    "bundleRules": []
+    "bundleRules": [],
+    "defaultResourceSemantics": "fallback-only",
+    "defaultResourceContract": "A scored route loads only the resources of the selected mode. The default resource is read only when no mode scores.",
+    "discoveryClasses": [
+      "hub-identity"
+    ],
+    "discoveryClassesContract": "These words find the hub and score no mode, so a request with nothing more specific gets one question."
   },
   "routerSignals": {
     "cli-proton-pass": {
@@ -93,7 +99,10 @@
         "proton pass secret",
         "proton pass inject",
         "proton pass run",
-        "proton pass login"
+        "proton pass login",
+        "proton vault",
+        "proton pass item",
+        "proton pass token"
       ]
     },
     "cli-proton-drive-aliases": {
@@ -106,7 +115,13 @@
         "download from proton drive",
         "proton drive share link",
         "proton drive takeout",
-        "proton photos"
+        "proton photos",
+        "proton files",
+        "proton folder",
+        "proton storage",
+        "proton drive link",
+        "proton drive trash",
+        "proton album"
       ]
     },
     "cli-proton-vpn-aliases": {
@@ -120,7 +135,12 @@
         "secure core server",
         "vpn port forwarding",
         "vpn cli",
-        "vpn connection"
+        "vpn connection",
+        "proton server",
+        "proton secure core",
+        "proton kill switch",
+        "proton vpn server",
+        "proton vpn settings"
       ]
     },
     "cli-proton-mail-bridge-aliases": {
@@ -132,7 +152,14 @@
         "bridge cli",
         "proton imap",
         "proton smtp",
-        "bridge imap port"
+        "bridge imap port",
+        "mail bridge",
+        "proton mail client",
+        "proton mail in thunderbird",
+        "proton mail in outlook",
+        "proton mail in apple mail",
+        "proton imap port",
+        "send proton mail from a script"
       ]
     },
     "cli-proton-mail-export-aliases": {
@@ -147,7 +174,15 @@
         "backup proton mail",
         "export mailbox to eml",
         "proton mail export flags",
-        "proton mail export login"
+        "proton mail export login",
+        "proton mailbox",
+        "proton mail backup",
+        "proton mail archive",
+        "back up my proton mail",
+        "backup my proton mail",
+        "restore proton mail",
+        "restore my proton mail",
+        "proton emails to eml"
       ]
     }
   }

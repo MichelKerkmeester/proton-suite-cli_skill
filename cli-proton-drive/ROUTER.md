@@ -1,21 +1,20 @@
 ---
 title: "Proton Drive CLI Router"
-description: "Sibling router for cli-proton-drive: the intent signals, the resource map and the no-match checklist a reader parses first."
+description: "Router of cli-proton-drive: the intents, the pages each one loads and the question when nothing matches."
 trigger_phrases:
   - "proton drive cli router"
   - "proton drive cli routing"
   - "cli-proton-drive router"
 importance_tier: normal
 contextType: general
-version: 1.0.5.0
+version: 1.0.1.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
 # Proton Drive CLI Router
 
-The machine router for [`SKILL.md`](./SKILL.md). `SKILL.md` keeps the short routing prose and the
-link that points here. This file holds the declaration a reader parses to decide what loads.
+Open this page after [`SKILL.md`](SKILL.md) and before any page in `references/`. It says which pages a request needs.
 
 ---
 
@@ -23,102 +22,103 @@ link that points here. This file holds the declaration a reader parses to decide
 
 ### Purpose
 
-The request signals cover command and flag lookup, install and sign-in, complete Drive tasks and
-fault diagnosis. The router selects from the four skill-local reference files: the command
-reference, the install and auth guide, the workflow collection and the troubleshooting guide.
-
-The router answers one question: given a request, which skill-local resources load, in what order, and
-what happens when nothing matches. Every path below stays inside this skill folder, and no resource
-other than `DEFAULT_RESOURCE` loads before an intent selects it.
+One request leads to one intent, and one intent loads only its own pages. The default page, `references/command-reference.md`, loads with every intent.
 
 ### Usage
 
-- Scaffolding the sibling router that `SKILL.md` links to.
-- Deciding which skill-local resources a request loads, and in what order.
-- Checking what happens when no intent matches.
+1. Find the intent in the table below.
+2. Load the pages of that row in the order they are listed.
+3. No keyword fits? Read the first column and pick the row that fits by meaning.
+4. Ask the fallback questions when no row fits either. Do not guess.
 
 ---
 
 ## 2. INTENT MODEL
 
-- `COMMAND_LOOKUP` fires on phrases such as "proton drive commands", "proton-drive flags", "filesystem upload options", "sharing set-url syntax", "album delete options" and "conflict strategy values". It loads `references/command-reference.md`.
-- `INSTALL_AND_AUTH` fires on phrases such as "install proton drive cli", "proton-drive checksum", "proton drive auth login", "where are proton drive credentials stored", "proton drive logout" and "uninstall proton drive". It loads `references/install-and-auth.md`.
-- `WORKFLOWS` fires on phrases such as "upload folder to proton drive", "download from proton drive", "share a proton drive folder", "create a proton drive link", "empty proton drive trash", "proton drive takeout" and "upload photos to proton drive". It loads `references/drive-workflows.md` and then `references/command-reference.md`.
-- `TROUBLESHOOTING` fires on phrases such as "proton drive error", "proton drive not working", "proton drive login fails", "proton drive conflict prompt", "proton drive illegal instruction" and "proton drive delete fails". It loads `references/troubleshooting.md`.
+| The request is about | Intent | Loads |
+|---|---|---|
+| Moving, sharing or removing files and photos, or taking everything out | `WORKFLOWS` | [command-reference](references/command-reference.md), [drive-workflows](references/drive-workflows.md) |
+| Installing, updating, signing in and signing out | `INSTALL_AUTH` | [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md) |
+| An error or a result that differs from the documentation | `TROUBLESHOOT` | [command-reference](references/command-reference.md), [troubleshooting](references/troubleshooting.md) |
+| One command, flag or value | `COMMAND_LOOKUP` | [command-reference](references/command-reference.md) |
 
-The default resource loads before intent scoring on every matched run. A request that matches no keyword
-returns `UNKNOWN_FALLBACK` with the checklist below.
+### How It Decides
+
+- A keyword counts when all its words are in the request, in any order. "upload folder" also finds "uploading this folder".
+- The longest keyword decides, so "ssh agent" says more than "agent".
+- The weight settles a close call. A request with an error in it goes to troubleshooting first.
+- A quoted sentence is left out. It is what a mail, a file or a note says, so it never picks the route.
+- Two intents with the same score load both sets of pages.
 
 ---
 
 ## 3. MACHINE ROUTER
 
-The one machine-readable projection of the intent model above, written as `## MACHINE ROUTER` so every
-reader finds it. This section is the last in the file, and it holds the only pseudocode.
+The same model for a reader that parses it. `scripts/check-routing.py` in the repository root runs this code against every playbook prompt.
 
 ```python
+import re
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
 
-# The document every run loads before intent scoring.
+# The page every matched request loads first.
 DEFAULT_RESOURCE = "references/command-reference.md"
 
 INTENT_SIGNALS = {
-    "COMMAND_LOOKUP": {
-        "weight": 4,
-        "keywords": [
-            "proton drive commands",
-            "proton-drive flags",
-            "filesystem upload options",
-            "sharing set-url syntax",
-            "album delete options",
-            "conflict strategy values",
-        ],
-    },
-    "INSTALL_AND_AUTH": {
-        "weight": 4,
-        "keywords": [
-            "install proton drive cli",
-            "proton-drive checksum",
-            "proton drive auth login",
-            "where are proton drive credentials stored",
-            "proton drive logout",
-            "uninstall proton drive",
-        ],
-    },
     "WORKFLOWS": {
         "weight": 4,
         "keywords": [
-            "upload folder to proton drive",
-            "download from proton drive",
-            "share a proton drive folder",
-            "create a proton drive link",
-            "empty proton drive trash",
-            "proton drive takeout",
-            "upload photos to proton drive",
+            "upload", "download", "what is in", "list", "share", "sharing", "shared", "link", "public link",
+            "invite", "folder", "file", "trash", "delete", "remove", "restore", "move", "rename", "copy",
+            "photo", "picture", "album", "bin", "version", "revision", "document", "clean up", "takeout",
+            "everything", "sync", "backup", "back up",
         ],
     },
-    "TROUBLESHOOTING": {
-        "weight": 4,
+    "INSTALL_AUTH": {
+        "weight": 6,
         "keywords": [
-            "proton drive error",
-            "proton drive not working",
-            "proton drive login fails",
-            "proton drive conflict prompt",
-            "proton drive illegal instruction",
-            "proton drive delete fails",
+            "get on machine", "remove from this mac", "remove from this computer", "get rid of",
+            "add to machine", "new laptop", "new computer", "new machine", "package", "ubuntu", "debian",
+            "fedora", "install", "uninstall", "update the cli", "upgrade", "sign in", "sign out", "signed in",
+            "signed out", "signing in", "log in", "log out", "logged in", "logout", "login", "2fa",
+            "two factor", "security key", "newest version", "update", "checksum", "verify the download",
+            "where stored", "keychain", "keyring", "credentials",
+        ],
+    },
+    "TROUBLESHOOT": {
+        "weight": 12,
+        "keywords": [
+            "error", "wrong", "wrong password", "no new mail", "not show", "denied", "another user", "stopped",
+            "stops", "goes wrong", "went wrong", "what is wrong", "broke", "breaks", "hangs", "complains",
+            "problem", "strange message", "not found", "fail", "failed", "failing", "crash", "broken", "stuck",
+            "refuse", "timeout", "warning", "not working", "does not work", "doesn't work", "will not start",
+            "won't start", "cannot", "what went wrong", "keeps asking", "illegal instruction", "pausing",
+            "without prompts", "conflict prompt",
+        ],
+    },
+    "COMMAND_LOOKUP": {
+        "weight": 6,
+        "keywords": [
+            "command", "flag", "option", "syntax", "exit code", "which command", "list of commands",
+            "help page", "arguments", "conflict strategy", "setting", "json output",
         ],
     },
 }
 
 RESOURCE_MAP = {
-    "COMMAND_LOOKUP": ["references/command-reference.md"],
-    "INSTALL_AND_AUTH": ["references/install-and-auth.md"],
     "WORKFLOWS": ["references/drive-workflows.md", "references/command-reference.md"],
-    "TROUBLESHOOTING": ["references/troubleshooting.md"],
+    "INSTALL_AUTH": ["references/install-and-auth.md"],
+    "TROUBLESHOOT": ["references/troubleshooting.md"],
+    "COMMAND_LOOKUP": ["references/command-reference.md"],
 }
+
+# Names of the tool itself say nothing about the task, so they are left out before scoring.
+TOOL_NAMES = ["proton drive cli", "proton drive", "proton-drive", "proton"]
+
+# A quoted sentence is what a mail, file or note says. It is data and never picks the route.
+QUOTED = re.compile(r"(?<!\w)(['\"])(?:(?!\1(?!\w)).){20,}\1(?!\w)", re.S)
 
 UNKNOWN_FALLBACK_CHECKLIST = [
     "Confirm the task intent: commands, install and auth, workflow or troubleshooting",
@@ -140,38 +140,42 @@ def _guard_in_skill(relative_path: str) -> str:
         raise ValueError(f"Only skill-local markdown resources are routable: {relative_path}")
     return resolved.relative_to(SKILL_ROOT).as_posix()
 
-def select_resources_for_request(request, inventory):
-    text = str(request).lower()
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9_]+(?:[-'][a-z0-9_]+)*", text.lower())
+
+def _present(word: str, tokens: set[str]) -> bool:
+    """A word also counts in a longer form, such as "servers" or "uploading"."""
+    if word in tokens or word + "s" in tokens:
+        return True
+    return len(word) > 4 and any(token.startswith(word) for token in tokens)
+
+def select_intents(request: str) -> list[str]:
+    """Return the best intent, or every intent that shares the best score."""
+    text = QUOTED.sub(" ", request.lower())
+    for name in TOOL_NAMES:
+        text = re.sub(rf"(?<![\w-]){re.escape(name)}(?![\w-])", " ", text)
+    tokens = set(_words(text))
     scores = {}
-    for intent, spec in INTENT_SIGNALS.items():
-        hits = sum(spec["weight"] for keyword in spec["keywords"] if keyword in text)
-        if hits:
-            scores[intent] = hits
-    if not scores:
-        return []
-    ordered = sorted(scores, key=lambda name: scores[name], reverse=True)
-    selected = [DEFAULT_RESOURCE]
-    for intent in ordered:
-        for path in RESOURCE_MAP[intent]:
-            if path not in selected:
-                selected.append(path)
-    return [path for path in selected if path in inventory]
+    for intent, signal in INTENT_SIGNALS.items():
+        # A keyword counts when all its words are in the request, in any order.
+        sizes = [len(words) for words in map(_words, signal["keywords"])
+                 if all(_present(word, tokens) for word in words)]
+        if sizes:
+            scores[intent] = signal["weight"] * max(sizes) + len(sizes)
+    best = max(scores.values(), default=0)
+    return [intent for intent in INTENT_SIGNALS if scores.get(intent) == best]
 
-def route_resources(request):
+def route_resources(request: str) -> dict:
+    intents = select_intents(request)
+    if not intents:
+        return {"load_level": "UNKNOWN_FALLBACK", "needs_disambiguation": True, "resources": [],
+                "checklist": UNKNOWN_FALLBACK_CHECKLIST}
     inventory = discover_markdown_resources()
-    selected = select_resources_for_request(request, inventory)
-    if not selected:
-        return {"load_level": "UNKNOWN_FALLBACK", "needs_disambiguation": True, "resources": [], "checklist": UNKNOWN_FALLBACK_CHECKLIST}
-
     loaded = []
-    for relative_path in selected:
+    for relative_path in [DEFAULT_RESOURCE, *(path for intent in intents for path in RESOURCE_MAP[intent])]:
         guarded = _guard_in_skill(relative_path)
         if guarded in inventory and guarded not in loaded:
             load(guarded)
             loaded.append(guarded)
-    return {"resources": loaded}
+    return {"intents": intents, "resources": loaded}
 ```
-
-A request that matches no intent returns `UNKNOWN_FALLBACK` with that checklist, never a silent default
-and never an empty result. Replace `select_resources_for_request` with the domain-specific selection
-logic, and keep the guarded load: the guard is what keeps a path inside this skill folder.

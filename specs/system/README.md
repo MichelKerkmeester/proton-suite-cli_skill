@@ -12,3 +12,4 @@ trigger_phrases:
 | Folder | Work |
 | --- | --- |
 | [`001-proton-suite-foundation/`](./001-proton-suite-foundation/spec.md) | The hub, one packet per CLI, the privacy check and the public repository |
+| [`002-catalogs-playbooks-and-routing/`](./002-catalogs-playbooks-and-routing/spec.md) | A feature catalog and a playbook for the hub and every tool, and better routing |
