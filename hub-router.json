@@ -1,0 +1,154 @@
+{
+  "skill": "skilled-proton-suite",
+  "version": "1.0.0.0",
+  "routerPolicy": {
+    "defaultMode": null,
+    "ambiguityDelta": 1,
+    "tieBreak": [
+      "cli-proton-pass",
+      "cli-proton-drive",
+      "cli-proton-vpn",
+      "cli-proton-mail-bridge",
+      "cli-proton-mail-export"
+    ],
+    "outcomes": {
+      "single": "one named Proton product routes to that product's CLI packet",
+      "orderedBundle": "a request that names two or more Proton products routes to their packets in the order the work needs them",
+      "defer": "a request that names no Proton product, or one without a CLI, asks one question"
+    },
+    "defaultResource": [
+      "shared/references/cli-landscape.md"
+    ],
+    "bundleRules": []
+  },
+  "routerSignals": {
+    "cli-proton-pass": {
+      "weight": 4,
+      "classes": [
+        "cli-proton-pass-aliases"
+      ],
+      "resources": [
+        "cli-proton-pass/SKILL.md"
+      ]
+    },
+    "cli-proton-drive": {
+      "weight": 4,
+      "classes": [
+        "cli-proton-drive-aliases"
+      ],
+      "resources": [
+        "cli-proton-drive/SKILL.md"
+      ]
+    },
+    "cli-proton-vpn": {
+      "weight": 4,
+      "classes": [
+        "cli-proton-vpn-aliases"
+      ],
+      "resources": [
+        "cli-proton-vpn/SKILL.md"
+      ]
+    },
+    "cli-proton-mail-bridge": {
+      "weight": 4,
+      "classes": [
+        "cli-proton-mail-bridge-aliases"
+      ],
+      "resources": [
+        "cli-proton-mail-bridge/SKILL.md"
+      ]
+    },
+    "cli-proton-mail-export": {
+      "weight": 4,
+      "classes": [
+        "cli-proton-mail-export-aliases"
+      ],
+      "resources": [
+        "cli-proton-mail-export/SKILL.md"
+      ]
+    }
+  },
+  "vocabularyClasses": {
+    "hub-identity": {
+      "keywords": [
+        "skilled-proton-suite",
+        "proton suite",
+        "proton cli",
+        "proton command line"
+      ]
+    },
+    "cli-proton-pass-aliases": {
+      "keywords": [
+        "cli-proton-pass",
+        "proton pass",
+        "proton pass cli",
+        "pass-cli",
+        "pass vault",
+        "secret reference",
+        "pass:// reference",
+        "proton pass agent token",
+        "proton pass ssh agent",
+        "inject secrets from proton pass",
+        "proton pass vault",
+        "proton pass secret",
+        "proton pass inject",
+        "proton pass run",
+        "proton pass login"
+      ]
+    },
+    "cli-proton-drive-aliases": {
+      "keywords": [
+        "cli-proton-drive",
+        "proton drive",
+        "proton drive cli",
+        "proton-drive",
+        "upload to proton drive",
+        "download from proton drive",
+        "proton drive share link",
+        "proton drive takeout",
+        "proton photos"
+      ]
+    },
+    "cli-proton-vpn-aliases": {
+      "keywords": [
+        "cli-proton-vpn",
+        "proton vpn",
+        "proton vpn cli",
+        "protonvpn",
+        "vpn kill switch",
+        "netshield",
+        "secure core server",
+        "vpn port forwarding",
+        "vpn cli",
+        "vpn connection"
+      ]
+    },
+    "cli-proton-mail-bridge-aliases": {
+      "keywords": [
+        "cli-proton-mail-bridge",
+        "proton mail bridge",
+        "proton bridge",
+        "protonmail-bridge",
+        "bridge cli",
+        "proton imap",
+        "proton smtp",
+        "bridge imap port"
+      ]
+    },
+    "cli-proton-mail-export-aliases": {
+      "keywords": [
+        "cli-proton-mail-export",
+        "proton mail export",
+        "proton mail export tool",
+        "proton-mail-export-cli",
+        "back up proton mail",
+        "restore proton mail backup",
+        "export proton mail to eml",
+        "backup proton mail",
+        "export mailbox to eml",
+        "proton mail export flags",
+        "proton mail export login"
+      ]
+    }
+  }
+}

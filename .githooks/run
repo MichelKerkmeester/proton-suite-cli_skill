@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Shared body of every hook here. This repository points core.hooksPath at
+# .githooks, which hides the user's global hooks, so each hook runs its privacy
+# check first and then hands over to the global hook of the same name.
+set -u
+name="$1"; shift
+
+case "$name" in
+  pre-commit) python3 -I scripts/privacy-check.py --staged || exit 1 ;;
+  commit-msg) python3 -I scripts/privacy-check.py --message "$1" || exit 1 ;;
+  # Git feeds the pushed refs on stdin, and the global hook needs them.
+  pre-push) python3 -I scripts/privacy-check.py --history </dev/null || exit 1 ;;
+esac
+
+global="$(git config --global core.hooksPath 2>/dev/null || true)"
+case "$global" in
+  "~") global="$HOME" ;;
+  "~/"*) global="$HOME${global#\~}" ;;
+esac
+if [ -n "$global" ] && [ -x "$global/$name" ]; then exec "$global/$name" "$@"; fi
+exit 0

@@ -1,0 +1,55 @@
+{
+  "modes": [
+    {
+      "leaves": [
+        "references/command-reference.md",
+        "references/drive-workflows.md",
+        "references/install-and-auth.md",
+        "references/troubleshooting.md"
+      ],
+      "packet": "cli-proton-drive",
+      "workflowMode": "cli-proton-drive"
+    },
+    {
+      "leaves": [
+        "references/bridge-workflows.md",
+        "references/command-reference.md",
+        "references/install-and-auth.md",
+        "references/troubleshooting.md"
+      ],
+      "packet": "cli-proton-mail-bridge",
+      "workflowMode": "cli-proton-mail-bridge"
+    },
+    {
+      "leaves": [
+        "references/command-reference.md",
+        "references/export-workflows.md",
+        "references/install-and-auth.md",
+        "references/troubleshooting.md"
+      ],
+      "packet": "cli-proton-mail-export",
+      "workflowMode": "cli-proton-mail-export"
+    },
+    {
+      "leaves": [
+        "references/command-reference.md",
+        "references/install-and-auth.md",
+        "references/pass-workflows.md",
+        "references/troubleshooting.md"
+      ],
+      "packet": "cli-proton-pass",
+      "workflowMode": "cli-proton-pass"
+    },
+    {
+      "leaves": [
+        "references/command-reference.md",
+        "references/install-and-auth.md",
+        "references/troubleshooting.md",
+        "references/vpn-workflows.md"
+      ],
+      "packet": "cli-proton-vpn",
+      "workflowMode": "cli-proton-vpn"
+    }
+  ],
+  "resourceContractVersion": 1
+}

@@ -1,0 +1,5 @@
+# Private terms for the local privacy check, one per line.
+# The copy named .privacy-denylist stays on this machine and git ignores it.
+# Good entries: your Proton addresses and aliases, vault names, client names,
+# server names, your home address and your phone number.
+# Matching ignores upper and lower case. Terms under 4 characters are ignored.

@@ -1,0 +1,56 @@
+# OS-generated files
+.DS_Store
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local credentials: Proton tokens, passwords and env files never enter this public repository.
+# A tracked .env.example may list variable names, never values
+.env
+.env.*
+!.env.example
+
+# What the Proton CLIs write by default: Pass archives, key files, mail backups and Drive takeouts
+proton-pass-archive*.html
+local.key
+*.eml
+*.mbox
+*.pem
+*.key
+/proton-mail-export-cli/
+
+# export/: deliverables stay on this machine. The folder and its .gitkeep are tracked
+/export/*
+!/export/.gitkeep
+
+# Spec folders are tracked; this overrides the global /specs ignore
+!/specs/
+
+# specs/personal/: spec folders about one person's own Proton setup stay on this machine.
+# The track, .gitkeep and README.md are tracked
+/specs/personal/*
+!/specs/personal/.gitkeep
+!/specs/personal/README.md
+!/specs/personal/z_archive/
+/specs/personal/z_archive/*
+!/specs/personal/z_archive/.gitkeep
+!/specs/personal/z_archive/README.md
+
+# specs/system/: working files and copied third-party sources stay on this machine
+/specs/system/**/scratch/
+/specs/system/**/logs/
+/specs/system/**/*.log
+/specs/system/**/*.jsonl
+specs/**/containment/
+
+# Local list of private terms the privacy check reads, never committed
+/.privacy-denylist
+
+# Local links to the Skilled agent tooling on this machine, never part of the repository
+/.claude
+/.codex
+/.opencode
+/.pi
+/.skilled
+/.vibe

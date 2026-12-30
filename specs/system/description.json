@@ -1,0 +1,16 @@
+{
+  "specFolder": "system",
+  "description": "Track folder for the Proton Suite system's own spec packets: the changes that build and maintain the system itself.",
+  "keywords": [
+    "track",
+    "system",
+    "proton suite"
+  ],
+  "lastUpdated": "2026-12-30T12:30:00.000Z",
+  "specId": "system",
+  "folderSlug": "system",
+  "parentChain": [],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "track"
+}

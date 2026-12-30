@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "skill_id": "skilled-proton-suite",
+  "family": "sk-hub",
+  "category": "workflow",
+  "deprecated": false,
+  "edges": {
+    "depends_on": [],
+    "enhances": [],
+    "siblings": [],
+    "conflicts_with": [],
+    "prerequisite_for": []
+  },
+  "domains": [
+    "proton suite",
+    "proton pass",
+    "proton drive",
+    "proton vpn",
+    "proton mail bridge",
+    "proton mail export"
+  ],
+  "intent_signals": [
+    "back up my Proton Mail account to EML files",
+    "back up proton mail",
+    "bridge cli",
+    "bridge imap port",
+    "connect Proton VPN to a server in Germany",
+    "download from proton drive",
+    "export proton mail to eml",
+    "inject secrets from proton pass",
+    "netshield",
+    "pass vault",
+    "pass-cli",
+    "pass:// reference",
+    "proton bridge",
+    "proton cli",
+    "proton drive",
+    "proton drive cli",
+    "proton drive share link",
+    "proton drive takeout",
+    "proton imap",
+    "proton mail bridge",
+    "proton mail export",
+    "proton mail export tool",
+    "proton pass",
+    "proton pass agent token",
+    "proton pass cli",
+    "proton pass ssh agent",
+    "proton photos",
+    "proton smtp",
+    "proton suite",
+    "proton vpn",
+    "proton vpn cli",
+    "proton-drive",
+    "proton-mail-export-cli",
+    "protonmail-bridge",
+    "protonvpn",
+    "read a secret reference from Proton Pass into a script",
+    "restore proton mail backup",
+    "secret reference",
+    "secure core server",
+    "show the IMAP settings from Proton Mail Bridge",
+    "upload this folder to Proton Drive",
+    "upload to proton drive",
+    "vpn kill switch",
+    "vpn port forwarding"
+  ],
+  "derived": {
+    "trigger_phrases": [
+      "proton suite",
+      "proton pass",
+      "proton drive",
+      "proton vpn",
+      "proton mail bridge",
+      "proton mail export"
+    ],
+    "key_topics": [
+      "proton cli",
+      "secret handling",
+      "encrypted storage",
+      "vpn",
+      "mail backup"
+    ],
+    "key_files": [
+      "SKILL.md",
+      "mode-registry.json",
+      "hub-router.json"
+    ],
+    "entities": [
+      {
+        "name": "cli-proton-pass",
+        "kind": "skill",
+        "path": "cli-proton-pass/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-proton-drive",
+        "kind": "skill",
+        "path": "cli-proton-drive/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-proton-vpn",
+        "kind": "skill",
+        "path": "cli-proton-vpn/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-proton-mail-bridge",
+        "kind": "skill",
+        "path": "cli-proton-mail-bridge/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-proton-mail-export",
+        "kind": "skill",
+        "path": "cli-proton-mail-export/SKILL.md",
+        "source": "derived"
+      }
+    ],
+    "source_docs": [
+      "SKILL.md",
+      "README.md",
+      "mode-registry.json",
+      "hub-router.json"
+    ],
+    "causal_summary": "Parent hub for the official Proton command line tools. It picks one packet per tool, so an agent loads the commands, the sign-in route and the safety rules of the tool it is about to run and nothing else.",
+    "created_at": "2026-12-30T12:00:00.000Z",
+    "last_updated_at": "2026-12-30T12:00:00.000Z"
+  }
+}
