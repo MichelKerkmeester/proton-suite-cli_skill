@@ -9,7 +9,6 @@ Exit codes: 0 everything agrees, 1 problems found.
 from __future__ import annotations
 
 import ast
-import json
 import re
 import sys
 from pathlib import Path
@@ -40,7 +39,7 @@ def documents() -> Iterator[Path]:
 
 
 def router_maps(text: str) -> Dict[str, Any]:
-    """Return the plain values a packet router declares."""
+    """Return the plain values a router declares."""
     found = {}
     for block in re.findall(r"```python\n(.*?)```", text, re.S):
         for node in ast.parse(block).body:
@@ -52,26 +51,18 @@ def router_maps(text: str) -> Dict[str, Any]:
     return found
 
 
-def check_registry(registry: Dict[str, Any], router: Dict[str, Any]) -> List[str]:
-    """Compare the modes and aliases of the two hub files."""
+def check_hub(maps: Dict[str, Any]) -> List[str]:
+    """Check that the hub router names each packet, phrase and page once and correctly."""
+    packets, signals = maps.get("PACKETS") or {}, maps.get("INTENT_SIGNALS") or {}
+    resources = maps.get("RESOURCE_MAP") or {}
     problems = []
-    modes = sorted(mode["workflowMode"] for mode in registry["modes"])
-    if modes != sorted(router["routerSignals"]) or modes != sorted(router["routerPolicy"]["tieBreak"]):
-        problems.append("mode-registry.json and hub-router.json name different modes")
-    aliases = [alias for mode in registry["modes"] for alias in mode["aliases"]]
-    return problems + [f"alias used by two modes: {a}" for a in sorted({a for a in aliases if aliases.count(a) > 1})]
-
-
-def check_second_stage(router: Dict[str, Any]) -> List[str]:
-    """Check that ROUTER.md repeats the phrases of hub-router.json and names real files."""
-    maps = router_maps((ROOT / "ROUTER.md").read_text("utf-8"))
-    signals, resources = maps.get("INTENT_SIGNALS") or {}, maps.get("RESOURCE_MAP") or {}
-    first = sorted(router["vocabularyClasses"][f"{mode}-aliases"]["keywords"] for mode in router["routerSignals"])
-    problems = []
-    if first != sorted(signal["keywords"] for signal in signals.values()):
-        problems.append("ROUTER.md and hub-router.json hold different phrases")
-    if set(signals) != set(resources):
-        problems.append("ROUTER.md: intents and resources differ")
+    if not packets or not list(packets) == list(signals) == list(resources):
+        problems.append("ROUTER.md: PACKETS, INTENT_SIGNALS and RESOURCE_MAP name different products or orders")
+    on_disk = {path.parent.name for path in ROOT.glob("cli-proton-*/SKILL.md")}
+    if set(packets.values()) != on_disk:
+        problems.append("ROUTER.md: PACKETS and the packet folders differ")
+    phrases = [phrase for signal in signals.values() for phrase in signal["keywords"]]
+    problems += [f"phrase used by two packets: {p}" for p in sorted({p for p in phrases if phrases.count(p) > 1})]
     paths = [path for group in resources.values() for path in group]
     return problems + [f"ROUTER.md names a missing file {p}" for p in paths if not (ROOT / p).is_file()]
 
@@ -127,10 +118,9 @@ def check_links() -> List[str]:
 
 def main() -> int:
     """Run every check and return the exit code."""
-    registry = json.loads((ROOT / "mode-registry.json").read_text("utf-8"))
-    router = json.loads((ROOT / "hub-router.json").read_text("utf-8"))
-    packets = [mode["packet"] for mode in registry["modes"]]
-    problems = check_registry(registry, router) + check_second_stage(router) + check_packages(ROOT)
+    maps = router_maps((ROOT / "ROUTER.md").read_text("utf-8"))
+    packets = sorted((maps.get("PACKETS") or {}).values())
+    problems = check_hub(maps) + check_packages(ROOT)
     for name in packets:
         problems += check_packet(name) + check_packages(ROOT / name)
     problems += check_links()

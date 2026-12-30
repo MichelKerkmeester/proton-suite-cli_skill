@@ -51,7 +51,8 @@ Requests in ordinary words now reach the right Proton tool and page. The hub and
 |------|--------|---------|
 | `feature-catalog/`, `cli-proton-*/feature-catalog/` | Created | What the hub and each tool can do |
 | `manual-testing-playbook/`, `cli-proton-*/manual-testing-playbook/` | Created or extended | 72 test prompts |
-| `ROUTER.md`, `hub-router.json`, `cli-proton-*/ROUTER.md` | Changed | Routing |
+| `ROUTER.md`, `cli-proton-*/ROUTER.md` | Changed | Routing |
+| `hub-router.json`, `mode-registry.json`, `description.json`, `graph-metadata.json`, `leaf-manifest.json` | Removed | The hub `ROUTER.md` holds all routing |
 | `scripts/check-routing.py` | Created | Replays every prompt |
 | `scripts/`, `.githooks/`, `shared/scripts/` | Changed | One code standard |
 | `README.md`, `AGENTS.md` | Rewritten | The shared style |
@@ -90,6 +91,7 @@ The words behind these misses were added afterwards, so a later score on the sam
 | No keyword means choosing by meaning, then asking | Most misses found no keyword, and an agent can read the table |
 | "Proton Mail" alone gets a question | It can mean Mail Bridge or Mail Export |
 | Everything ships as v1.0.0.0 | The operator wants one first version. The later entries were merged into it, and Git keeps them |
+| No Skill Advisor files and no routing JSON | The operator wants a repository that routes on its own from `ROUTER.md`. The hub checks of Skilled that need those files no longer apply |
 | Quoted text never picks a route | It can come from someone else |
 | The tie-break order is the order of the work | A connection and a secret come before the step that uses them, storage after it |
 <!-- /ANCHOR:decisions -->
@@ -106,10 +108,8 @@ The words behind these misses were added afterwards, so a later score on the sam
 | `validate_catalog_package.py` | PASS, 6 packages |
 | `validate-playbook-package.cjs` | PASS, 6 packages |
 | `validate-playbook-topology.cjs` on the hub playbook | PASS, 12 scenarios |
-| `parent-skill-check.cjs` | One rule fails: it wants real files in `changelog/`, and the operator chose links to the tool changelogs |
+| Hub checks of Skilled (`parent-skill-check.cjs`, `validate_skill_package.py`) | Do not apply: they need the advisor files and real files in `changelog/`, and the operator chose otherwise |
 | `package_skill.py --check --strict` | PASS, 5 packets |
-| `validate_skill_package.py --strict` on the hub | Fails on the same changelog rule only |
-| `ci-hub-vocabulary-source.cjs` | PASS, drift 0 |
 | `check_changelog_shape.py` | PASS, 6 files |
 | ShellCheck and `py_compile` | PASS |
 <!-- /ANCHOR:verification -->

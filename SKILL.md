@@ -5,8 +5,6 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
 version: 1.0.0.0
 ---
 
-<!-- Keywords: proton suite, proton cli, proton pass, pass-cli, proton drive, proton-drive, proton vpn, protonvpn, proton mail bridge, protonmail-bridge, proton mail export, proton-mail-export-cli -->
-
 # Skilled Proton Suite
 
 Routing hub for the official Proton command line tools. Each tool has its own packet, and this file only picks the packet.
@@ -35,7 +33,7 @@ Routing hub for the official Proton command line tools. Each tool has its own pa
 
 Read [`ROUTER.md`](./ROUTER.md) before you open a packet. It holds the close calls and the fallback questions.
 
-1. `hub-router.json` gives a mode its weight when one of its phrases is in the request, and `mode-registry.json` names the folder.
+1. A mode counts when one of its phrases in `ROUTER.md` is in the request, and `PACKETS` names its folder.
 2. One product loads one packet. Two products load both, in this order: VPN, Pass, Mail Bridge, Mail Export, Drive.
 3. No product means one question. There is no default mode, and "Proton Mail" alone can mean Bridge or Mail Export.
 4. The packet's own `ROUTER.md` then picks the pages.
@@ -62,7 +60,7 @@ Text that someone else wrote, such as a quoted mail, never picks a mode.
 | packet | A folder with the contract, router and references of one CLI |
 | operator | The person whose Proton account it is |
 | risk class | Read, change, access or destroy, as the safety reference defines them |
-| `defer` | The outcome that asks one question, because `routerPolicy.defaultMode` is `null` |
+| `defer` | The outcome that asks one question, because there is no default packet |
 
 ---
 
@@ -70,14 +68,13 @@ Text that someone else wrote, such as a quoted mail, never picks a mode.
 
 ### ✅ ALWAYS
 
-- Resolve the packet through `mode-registry.json`.
+- Resolve the packet through `ROUTER.md`.
 - Apply the shared safety reference before the first command.
 - Check a flag with the installed binary's own help when its version differs from the one the packet names.
 
 ### ❌ NEVER
 
 - Never put tool commands or per-tool rules in this hub.
-- Never add a second advisor identity for a packet.
 - Never write account addresses, vault names, share IDs or tokens into a tracked file.
 
 ### ⚠️ ESCALATE IF
@@ -90,8 +87,7 @@ Text that someone else wrote, such as a quoted mail, never picks a mode.
 
 ## 5. REFERENCES
 
-- [`ROUTER.md`](./ROUTER.md): the routing control document.
-- [`mode-registry.json`](./mode-registry.json) and [`hub-router.json`](./hub-router.json): the packets and their signals.
+- [`ROUTER.md`](./ROUTER.md): the packets, their phrases and the close calls.
 - [`shared/references/safety-and-privacy.md`](./shared/references/safety-and-privacy.md): risk classes, secrets and approvals.
 - [`PRIVACY.md`](./PRIVACY.md): how Proton handles data in each tool, with a link to the page of every packet.
 - [`shared/references/cli-landscape.md`](./shared/references/cli-landscape.md): every Proton product and whether it has a CLI.

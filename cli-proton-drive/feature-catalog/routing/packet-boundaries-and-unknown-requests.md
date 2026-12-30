@@ -23,7 +23,7 @@ The packet applies only to the published `proton-drive` binary. Requests for ano
 
 ### What the user gets
 
-The packet sends Proton Pass, Proton VPN, Proton Mail Bridge and Proton Mail Export requests to the suite hub through `mode-registry.json`. It does not propose a `proton-drive` command for those requests.
+The packet sends Proton Pass, Proton VPN, Proton Mail Bridge and Proton Mail Export requests back to the hub `ROUTER.md`. It does not propose a `proton-drive` command for those requests.
 
 The packet does not cover editing Proton Docs or Sheets. The Drive CLI skips Docs and Sheets on download and does not support them in takeout. Community tools that sign in to Proton with an account password stay out of scope. Work in a Drive app or on the website that the CLI cannot do also stays out of scope.
 

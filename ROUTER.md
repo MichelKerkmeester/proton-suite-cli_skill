@@ -22,7 +22,7 @@ Open this page to pick the packet, before you open any packet file.
 
 Routing runs in two stages, and each stage has one owner.
 
-- **The hub picks the packet.** [`hub-router.json`](hub-router.json) holds the phrases of each Proton product and [`mode-registry.json`](mode-registry.json) names the folder.
+- **The hub picks the packet.** Section 3 holds the phrases of each Proton product and the folder of its packet.
 - **The packet picks the page.** Each packet's own `ROUTER.md` maps the request to one intent and loads only the references of that intent.
 
 The map in section 3 names the two pages a packet needs most. Use it when a runtime reads this file only. When you can open the packet's `ROUTER.md`, follow that instead, because it is more precise.
@@ -53,11 +53,20 @@ The map in section 3 names the two pages a packet needs most. Use it when a runt
 
 ## 3. MACHINE-READABLE ROUTER
 
-The phrases equal the ones in `hub-router.json`, and `scripts/check-structure.py` fails when they differ.
+This block is the only place that holds the phrases. The order of `PACKETS` is the order of the work when a request names two products.
 
 ```python
 # Nothing is loaded before a product is named.
 DEFAULT_RESOURCE = []
+
+# Connection, secret and mail come before storage.
+PACKETS = {
+    "VPN": "cli-proton-vpn",
+    "PASS": "cli-proton-pass",
+    "MAIL_BRIDGE": "cli-proton-mail-bridge",
+    "MAIL_EXPORT": "cli-proton-mail-export",
+    "DRIVE": "cli-proton-drive",
+}
 
 INTENT_SIGNALS = {
     "VPN": {"weight": 4, "keywords": ["cli-proton-vpn", "proton vpn", "proton vpn cli", "protonvpn", "vpn kill switch", "netshield", "secure core server", "vpn port forwarding", "vpn cli", "vpn connection", "proton server", "proton secure core", "proton kill switch", "proton vpn server", "proton vpn settings"]},
@@ -97,51 +106,18 @@ SHARED_CONTROL_RESOURCES = []
 
 ## 4. HOW TO READ THIS
 
-- One product routes to one packet.
-- Two products route to both, in `tieBreak` order.
-- No product is the `defer` outcome: ask one question and load nothing else.
-- Install and troubleshooting pages load inside the packet, only when the request needs them.
+1. Leave out quoted text, then look for the phrases of section 3 in the request.
+2. One product: load the packet that `PACKETS` names.
+3. Two or more products: load their packets in the order of `PACKETS`.
+4. No product: ask one question and load no packet. There is no default.
+5. The packet's own `ROUTER.md` picks the pages. Install and troubleshooting pages load only when the request needs them.
 
 `scripts/check-routing.py` replays every playbook prompt through these rules and through the router of the packet.
 
----
+### When Nothing Fits
 
-## 5. MACHINE ROUTER
+Ask for what is missing:
 
-The routing prose that `SKILL.md` points at. It declares no map of its own: the block in section 3 stays the only one.
-
-> **Compiled routing (default-on, flag-gated, additive).** Resolve the mode via the compiled router contract first:
-> ```bash
-> node .skilled/bin/compiled-route.cjs --hub skilled-proton-suite --prompt-file <task-file>
-> ```
-> Write the task to `<task-file>` with your file-write tool first. Never pass it through a heredoc, because a task line that matches the delimiter ends it and runs the lines after it as shell.
-> Follow the returned decision: `route` (use its `targets`), `clarify`/`defer` (disambiguate), `reject` (refuse). On a `{"servingAuthority":"legacy"}` sentinel or any error, use the registry routing in SMART ROUTING. The front door self-gates on serving-authority. Set `SPECKIT_COMPILED_ROUTING=0` to force legacy routing fleet-wide. That variable is the explicit kill-switch.
-
-This repository ships no compiled activation manifest, so the command returns the legacy sentinel and the registry routing below decides.
-
-### Routing Rule
-
-```text
-read hub-router.json
-  -> give a mode its weight when one of its phrases is in the request
-  -> no mode: ask one question
-  -> one mode: load that packet
-  -> more modes: load the packets in tieBreak order
-  -> read mode-registry.json for the packet folder and its tool rules
-```
-
-The compiled router reads the fallback checklist below.
-
-```python
-UNKNOWN_FALLBACK_CHECKLIST = [
-    "Name the Proton product: Pass, Drive, VPN, Mail Bridge or Mail Export.",
-    "Say whether the request only reads, changes something or deletes something.",
-    "Name the vault, path, server or account address it is about, never a password or token.",
-]
-UNKNOWN_FALLBACK = {
-    "load_level": "UNKNOWN_FALLBACK",
-    "needs_disambiguation": True,
-    "resources": [],
-    "checklist": UNKNOWN_FALLBACK_CHECKLIST,
-}
-```
+- The Proton product: Pass, Drive, VPN, Mail Bridge or Mail Export.
+- Whether the request only reads, changes something or deletes something.
+- The vault, path, server or account address it is about, and never a password or token.

@@ -45,7 +45,7 @@
     "entities": [],
     "causal_summary": "The skill had one small routing playbook and no feature catalog",
     "created_at": "2026-12-30T11:59:25Z",
-    "last_save_at": "2026-12-30T13:11:39.362Z",
+    "last_save_at": "2026-12-30T14:03:20.692Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -55,13 +55,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:da59284dbf7a0a52b2acbb35ee763a47132dc2023d31d79152c604ecab789c63",
+    "source_fingerprint": "sha256:6012a6ca2f4f6339124306cfc03c667133580bd6e15d958b741c5db0899faa9f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "9d8b946a35b04919a31073fceaf64aa544e8f3441351ec5b62295566cc140e52",
       "plan.md": "c6d9de3e0a520af96186021e7e10d74de028d0cca31d2ce268b9b9e8f76b2880",
       "tasks.md": "4293df54cceeede118de0a01475a0e17d32c63803cf504938fc8f5fc8ed372fd",
-      "implementation-summary.md": "e2ada9cd470d52fdd2ff9000f7e636df9b2b610fadca4ffee250b0091a7c8b5f"
+      "implementation-summary.md": "bb46de95d3338fed0c8ead15e3834e0844f2aa5ac84ccadfef4bc1a3dc714c8b"
     },
     "last_active_child_id": null,
     "last_active_at": null

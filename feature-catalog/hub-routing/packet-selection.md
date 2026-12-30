@@ -19,7 +19,7 @@ Picks the packet of the one Proton product a request names.
 
 ## 2. HOW IT WORKS
 
-Each mode has a list of phrases in `hub-router.json`. A mode scores when one of its phrases is in the request, and `mode-registry.json` then names the folder to open. Only that packet is read, so the commands of the other tools stay out of the context.
+Each mode has a list of phrases in `ROUTER.md`. A mode counts when one of its phrases is in the request, and `PACKETS` in the same file names the folder to open. Only that packet is read, so the commands of the other tools stay out of the context.
 
 The packet has a router of its own. It maps the request to one intent, such as sign-in or troubleshooting, and loads only the pages of that intent.
 
@@ -31,9 +31,7 @@ The packet has a router of its own. It maps the request to one intent, such as s
 
 | File | Layer | Role |
 |---|---|---|
-| `hub-router.json` | Router | Phrases and tie-break order |
-| `mode-registry.json` | Registry | Packet folders and tool rules |
-| `ROUTER.md` | Router | Second stage and close calls |
+| `ROUTER.md` | Router | Packets, phrases, order and close calls |
 
 ### Validation And Tests
 

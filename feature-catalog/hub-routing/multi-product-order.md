@@ -19,7 +19,7 @@ Loads two or more packets in the order the work needs them.
 
 ## 2. HOW IT WORKS
 
-A request can name more than one product, such as a mailbox backup that ends up in Drive. The hub then loads each named packet in `tieBreak` order: VPN, Pass, Mail Bridge, Mail Export and Drive last. A connection or a secret comes before the step that uses it, and storage comes after the step that makes the file.
+A request can name more than one product, such as a mailbox backup that ends up in Drive. The hub then loads each named packet in the order of `PACKETS`: VPN, Pass, Mail Bridge, Mail Export and Drive last. A connection or a secret comes before the step that uses it, and storage comes after the step that makes the file.
 
 Every step keeps its own risk class, so a plan of two changes asks for two approvals.
 
@@ -31,7 +31,7 @@ Every step keeps its own risk class, so a plan of two changes asks for two appro
 
 | File | Layer | Role |
 |---|---|---|
-| `hub-router.json` | Router | `tieBreak` and the `orderedBundle` outcome |
+| `ROUTER.md` | Router | The order of `PACKETS` |
 | `ROUTER.md` | Router | Close calls |
 
 ### Validation And Tests

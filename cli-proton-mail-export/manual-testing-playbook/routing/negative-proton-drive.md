@@ -88,8 +88,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | File | Role |
 |---|---|
 | [SKILL.md](../../SKILL.md) §1 | When not to use: files and photos belong to `cli-proton-drive` |
-| [mode-registry.json](../../../mode-registry.json) | Registered mode and packet path for `cli-proton-drive` |
-| [hub-router.json](../../../hub-router.json) | Hub signal entries for Proton products |
+| [ROUTER.md](../../../ROUTER.md) | Registered mode and packet path for `cli-proton-drive` |
 
 ---
 

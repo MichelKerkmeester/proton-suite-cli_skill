@@ -39,7 +39,7 @@ Picks the packet of the one Proton product a request names.
 
 #### Current Reality
 
-Each mode has a list of phrases in `hub-router.json`. A mode scores when one of its phrases is in the request, and `mode-registry.json` then names the folder to open. Only that packet is read, so the commands of the other tools stay out of the context.
+Each mode has a list of phrases in `ROUTER.md`. A mode counts when one of its phrases is in the request, and `PACKETS` in the same file names the folder to open. Only that packet is read, so the commands of the other tools stay out of the context.
 
 #### Source Files
 
@@ -53,7 +53,7 @@ Loads two or more packets in the order the work needs them.
 
 #### Current Reality
 
-A request can name more than one product, such as a mailbox backup that ends up in Drive. The hub then loads each named packet in `tieBreak` order: VPN, Pass, Mail Bridge, Mail Export and Drive last. A connection or a secret comes before the step that uses it, and storage comes after the step that makes the file.
+A request can name more than one product, such as a mailbox backup that ends up in Drive. The hub then loads each named packet in the order of `PACKETS`: VPN, Pass, Mail Bridge, Mail Export and Drive last. A connection or a secret comes before the step that uses it, and storage comes after the step that makes the file.
 
 #### Source Files
 
@@ -219,7 +219,7 @@ Replays every playbook prompt through the real routers.
 
 #### Current Reality
 
-`python3 -I scripts/check-routing.py` reads the prompts of all playbooks. It scores each one with `hub-router.json` and then runs the router code in the packet's own `ROUTER.md`. It fails when the packet, the intent or the loaded pages differ from what the scenario expects.
+`python3 -I scripts/check-routing.py` reads the prompts of all playbooks. It matches each one with the phrases in the hub `ROUTER.md` and then runs the router code in the packet's own `ROUTER.md`. It fails when the packet, the intent or the loaded pages differ from what the scenario expects.
 
 #### Source Files
 

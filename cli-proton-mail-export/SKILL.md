@@ -5,8 +5,6 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
 version: 1.0.0.0
 ---
 
-<!-- Keywords: proton mail export, proton-mail-export-cli, mailbox backup, export mailbox to eml, restore proton mail backup, proton mail export flags, proton mail export sign in -->
-
 # Proton Mail Export
 
 Run the official Proton Mail Export command line tool for mailbox backups and restores. It writes unencrypted EML files with JSON metadata and can restore only its own backups.
@@ -135,8 +133,8 @@ The agent never types, asks for or stores a secret. The operator types every sec
 
 ## 7. INTEGRATION POINTS
 
-- **Hub mode**: `cli-proton-mail-export` in [`mode-registry.json`](../mode-registry.json).
-- **Hub signals**: the `cli-proton-mail-export` entry in [`hub-router.json`](../hub-router.json).
+- **Hub mode**: `cli-proton-mail-export` in the hub [`ROUTER.md`](../ROUTER.md).
+- **Hub signals**: the `MAIL_EXPORT` phrases in the same file.
 - **Shared safety**: [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md) applies before every command.
 - **Tool surface**: the binary is `proton-mail-export-cli` and the mode allows only that binary.
 - **Related packet**: [`cli-proton-mail-bridge`](../cli-proton-mail-bridge/SKILL.md) for live IMAP and SMTP mail access.

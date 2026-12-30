@@ -5,8 +5,6 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
 version: 1.0.0.0
 ---
 
-<!-- Keywords: proton pass, pass-cli, proton pass cli, proton pass vault, proton pass secret, proton pass agent token, proton pass inject, proton pass run, proton pass ssh agent, proton pass login -->
-
 # Proton Pass CLI
 
 Run the official Proton Pass command line tool for vaults, items, folders, sharing, agent tokens, secret injection and SSH keys. The binary is `pass-cli` and this packet is checked against version 2.8.2.
@@ -149,8 +147,8 @@ Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps th
 
 ## 7. INTEGRATION POINTS
 
-- **Hub mode**: `cli-proton-pass` in [`mode-registry.json`](../mode-registry.json).
-- **Hub signals**: the `cli-proton-pass` entry in [`hub-router.json`](../hub-router.json).
+- **Hub mode**: `cli-proton-pass` in the hub [`ROUTER.md`](../ROUTER.md).
+- **Hub signals**: the `PASS` phrases in the same file.
 - **Shared safety**: [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md) applies before every command.
 - **Tool surface**: the binary is `pass-cli` and this packet covers version 2.8.2.
 - **Related packets**: [`cli-proton-drive`](../cli-proton-drive/SKILL.md), [`cli-proton-vpn`](../cli-proton-vpn/SKILL.md), [`cli-proton-mail-bridge`](../cli-proton-mail-bridge/SKILL.md) and [`cli-proton-mail-export`](../cli-proton-mail-export/SKILL.md).

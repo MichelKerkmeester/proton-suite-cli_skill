@@ -256,9 +256,7 @@ proton-suite-cli_skill/
 |-- README.md                     this page
 |-- PRIVACY.md                    how Proton handles your data, per tool
 |-- SKILL.md                      the hub, which picks the packet
-|-- ROUTER.md                     routing rules and close calls
-|-- hub-router.json               phrases that pick a packet
-|-- mode-registry.json            the five packets
+|-- ROUTER.md                     the phrases that pick a packet, and close calls
 |-- cli-proton-pass/              Proton Pass
 |-- cli-proton-drive/             Proton Drive
 |-- cli-proton-vpn/               Proton VPN

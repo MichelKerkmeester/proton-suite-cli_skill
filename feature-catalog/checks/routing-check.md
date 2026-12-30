@@ -19,7 +19,7 @@ Replays every playbook prompt through the real routers.
 
 ## 2. HOW IT WORKS
 
-`python3 -I scripts/check-routing.py` reads the prompts of all playbooks. It scores each one with `hub-router.json` and then runs the router code in the packet's own `ROUTER.md`. It fails when the packet, the intent or the loaded pages differ from what the scenario expects.
+`python3 -I scripts/check-routing.py` reads the prompts of all playbooks. It matches each one with the phrases in the hub `ROUTER.md` and then runs the router code in the packet's own `ROUTER.md`. It fails when the packet, the intent or the loaded pages differ from what the scenario expects.
 
 The check proves the routing rules. Whether an agent follows them needs a run of the playbook.
 

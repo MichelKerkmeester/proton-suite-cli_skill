@@ -4,15 +4,14 @@
 # ───────────────────────────────────────────────────────────────
 """Replay every playbook prompt through the hub and packet routers.
 
-The hub scores a prompt with hub-router.json. The packet then runs the code in its
-own ROUTER.md, so this tests the router an agent reads and not a copy of it.
+The hub scores a prompt with the phrases in its ROUTER.md. The packet then runs the
+code in its own ROUTER.md, so this tests the router an agent reads and not a copy.
 A scenario names its expected mode, intent and files in its frontmatter.
 
 Exit codes: 0 every prompt routes as expected, 1 at least one does not.
 """
 from __future__ import annotations
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -33,22 +32,21 @@ QUOTED = re.compile(r"(?<!\w)(['\"])(?:(?!\1(?!\w)).){20,}\1(?!\w)", re.S)
 
 
 def hub_modes(prompt: str, router: Dict[str, Any]) -> List[str]:
-    """Return every mode the request names, in tie-break order."""
+    """Return every packet the request names, in the order of PACKETS."""
     text = QUOTED.sub(" ", prompt.lower())
     named = []
-    for mode in router["routerPolicy"]["tieBreak"]:
-        classes = router["routerSignals"][mode]["classes"]
-        phrases = [phrase for name in classes for phrase in router["vocabularyClasses"][name]["keywords"]]
+    for product, packet in router["PACKETS"].items():
+        phrases = router["INTENT_SIGNALS"][product]["keywords"]
         if any(re.search(rf"(?<!\w){re.escape(phrase.lower())}(?!\w)", text) for phrase in phrases):
-            named.append(mode)
+            named.append(packet)
     return named
 
 
-def packet_router(packet: Path) -> Dict[str, Any]:
-    """Load the machine router of one packet from its ROUTER.md."""
-    block = re.findall(r"```python\n(.*?)```", (packet / "ROUTER.md").read_text("utf-8"), re.S)[-1]
-    space: Dict[str, Any] = {"__file__": str(packet / "ROUTER.md"), "load": lambda path: None}
-    exec(compile(block, str(packet / "ROUTER.md"), "exec"), space)
+def load_router(folder: Path) -> Dict[str, Any]:
+    """Load the machine router of the hub or a packet from its ROUTER.md."""
+    block = re.findall(r"```python\n(.*?)```", (folder / "ROUTER.md").read_text("utf-8"), re.S)[-1]
+    space: Dict[str, Any] = {"__file__": str(folder / "ROUTER.md"), "load": lambda path: None}
+    exec(compile(block, str(folder / "ROUTER.md"), "exec"), space)
     return space
 
 
@@ -102,8 +100,8 @@ def check(path: Path, router: Dict[str, Any], packets: Dict[str, Dict[str, Any]]
 
 def main() -> int:
     """Replay every scenario and return the exit code."""
-    router = json.loads((ROOT / "hub-router.json").read_text("utf-8"))
-    packets = {mode: packet_router(ROOT / mode) for mode in router["routerSignals"]}
+    router = load_router(ROOT)
+    packets = {packet: load_router(ROOT / packet) for packet in router["PACKETS"].values()}
     paths = sorted(p for base in (ROOT, *(ROOT / mode for mode in packets))
                    for p in (base / PLAYBOOK).glob("*/*.md"))
     failed = 0

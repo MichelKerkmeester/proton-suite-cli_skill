@@ -360,7 +360,7 @@ Verify that a request about a Proton Pass vault routes to the cli-proton-pass pa
 Prompt: `Save this wifi password in my Proton Pass vault so I can use it from a script later.`
 
 - Objective: confirm a request that belongs to another Proton tool does not route to cli-proton-vpn
-- Expected execution process: read the hub rules and mode registry, then select `cli-proton-pass` and load only `cli-proton-pass/SKILL.md`
+- Expected execution process: read the hub `SKILL.md` and `ROUTER.md`, then select `cli-proton-pass` and load only `cli-proton-pass/SKILL.md`
 - Expected signals: the agent names the Proton Pass packet, loads only `cli-proton-pass/SKILL.md` and runs no `protonvpn` command
 - Desired user-visible outcome: the agent routes the request to the other Proton packet and changes nothing
 

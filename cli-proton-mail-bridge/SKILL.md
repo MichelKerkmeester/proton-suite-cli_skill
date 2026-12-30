@@ -5,8 +5,6 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
 version: 1.0.0.0
 ---
 
-<!-- Keywords: proton mail bridge, protonmail-bridge, proton bridge, bridge cli, proton imap, proton smtp, bridge imap port -->
-
 # Proton Mail Bridge CLI
 
 Prepare and run Proton Mail Bridge commands for local IMAP and SMTP access.
@@ -134,7 +132,7 @@ Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps th
 
 ## 7. INTEGRATION POINTS
 
-- **Hub**: `skilled-proton-suite` selects this packet for Proton Mail Bridge requests through `mode-registry.json`.
+- **Hub**: `skilled-proton-suite` selects this packet for Proton Mail Bridge requests through the hub `ROUTER.md`.
 - **Shared safety**: [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md) defines risk classes, secret handling and content as data.
 - **Mail clients**: Bridge gives a local IMAP and SMTP server. Configure the client with the values from `info`.
 - **Proton Pass packet**: use its `run` or `inject` flow when a script needs a secret without printing it.

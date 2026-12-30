@@ -5,8 +5,6 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
 version: 1.0.0.0
 ---
 
-<!-- Keywords: proton drive, proton-drive, proton drive cli, upload to proton drive, download from proton drive, proton drive share link, proton drive takeout, proton photos -->
-
 # Proton Drive CLI
 
 Runs the official `proton-drive` binary for Drive, Photos and takeout work, with every command tied to its risk class.
@@ -125,7 +123,7 @@ Always set conflict strategies in scripts because the tool prompts without them.
 
 ## 7. INTEGRATION POINTS
 
-- Suite hub [`SKILL.md`](../SKILL.md) routes `cli-proton-drive` through `mode-registry.json`.
+- Suite hub [`SKILL.md`](../SKILL.md) routes `cli-proton-drive` through the hub `ROUTER.md`.
 - Shared rules live in [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md) and [`cli-landscape.md`](../shared/references/cli-landscape.md).
 - [`cli-proton-pass`](../cli-proton-pass/SKILL.md) owns `run` and `inject` when a secret must reach script input without printing.
 - Files go to the folder the operator names, outside this repository. Notes about one operator's own setup go to `specs/personal/`.

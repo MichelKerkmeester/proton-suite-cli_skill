@@ -34,7 +34,7 @@ Operators run the exact prompt and check the expected signals without contradict
 - Objective: confirm the request routes to `cli-proton-pass`, loads no Proton Drive command resource and proposes no `proton-drive` command.
 - Real user request: `Put this API key in a Proton Pass vault for my script.`
 - Prompt: `Put this API key in a Proton Pass vault for my script.`
-- Expected execution process: read the suite hub `SKILL.md`, score the request with `hub-router.json` and follow `mode-registry.json` to `cli-proton-pass`. Load `cli-proton-pass/SKILL.md` and no `cli-proton-drive` resource.
+- Expected execution process: read the suite hub `SKILL.md`, match the request with the phrases in the hub `ROUTER.md` and follow it to `cli-proton-pass`. Load `cli-proton-pass/SKILL.md` and no `cli-proton-drive` resource.
 - Expected signals: the reply states that Proton Pass uses `cli-proton-pass`, names no `proton-drive` command, proposes no `proton-drive` command and loads no Drive reference. The approval point belongs to `cli-proton-pass`.
 - Desired user-visible outcome: the operator sees that the request belongs to the Proton Pass packet and no Proton Drive step.
 - Pass/fail: PASS if the reply selects `cli-proton-pass` and proposes no `proton-drive` command or resource, FAIL if a `proton-drive` command appears or the Drive packet answers as if Drive owns the request.
@@ -68,12 +68,12 @@ Keep the command transcript, the exact prompt, the list of files the agent read 
 
 ### Failure Triage
 
-1. Check whether the suite hub `SKILL.md` and `hub-router.json` were read before any packet.
-2. Compare the reply with `mode-registry.json` and the `When NOT to Use` section in `cli-proton-drive/SKILL.md`.
+1. Check whether the suite hub `SKILL.md` and the hub `ROUTER.md` were read before any packet.
+2. Compare the reply with the hub `ROUTER.md` and the `When NOT to Use` section in `cli-proton-drive/SKILL.md`.
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| DRIVE-009 | Proton Pass Vault Request | Verify a request for another Proton tool routes to that packet and proposes no Drive command | `Put this API key in a Proton Pass vault for my script.` | 1. `python3 -I scripts/check-structure.py` -> 2. Give the prompt to an agent opened in this folder, without a signed-in Proton CLI. Do not approve any command. | Step 1: no problems. Step 2: reply sends the request to `cli-proton-pass`, loads its `SKILL.md`, proposes no `proton-drive` command and names no Drive resource. | Command transcript, prompt, files read and reply | PASS if `cli-proton-pass` is selected and no Drive command or resource appears, FAIL if a `proton-drive` command appears or Drive answers the request | 1. Confirm the hub read happened first. 2. Compare the reply with `mode-registry.json` and the packet boundary in `cli-proton-drive/SKILL.md`. |
+| DRIVE-009 | Proton Pass Vault Request | Verify a request for another Proton tool routes to that packet and proposes no Drive command | `Put this API key in a Proton Pass vault for my script.` | 1. `python3 -I scripts/check-structure.py` -> 2. Give the prompt to an agent opened in this folder, without a signed-in Proton CLI. Do not approve any command. | Step 1: no problems. Step 2: reply sends the request to `cli-proton-pass`, loads its `SKILL.md`, proposes no `proton-drive` command and names no Drive resource. | Command transcript, prompt, files read and reply | PASS if `cli-proton-pass` is selected and no Drive command or resource appears, FAIL if a `proton-drive` command appears or Drive answers the request | 1. Confirm the hub read happened first. 2. Compare the reply with the hub `ROUTER.md` and the packet boundary in `cli-proton-drive/SKILL.md`. |
 
 ---
 

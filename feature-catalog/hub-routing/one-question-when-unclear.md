@@ -32,7 +32,7 @@ A request about another provider gets no Proton tool at all.
 | File | Layer | Role |
 |---|---|---|
 | `ROUTER.md` | Router | Fallback checklist |
-| `hub-router.json` | Router | `defaultMode` and the `defer` outcome |
+| `ROUTER.md` | Router | The question when no product fits |
 
 ### Validation And Tests
 

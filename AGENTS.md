@@ -56,7 +56,7 @@ This repository is public.
 A request to change this skill itself is maintenance.
 
 1. Change the reference first, then the packet's `SKILL.md` and `ROUTER.md`, then its feature catalog and playbook
-2. New trigger phrases also go into `hub-router.json` and the hub `ROUTER.md`
+2. New phrases that pick a packet go into the hub `ROUTER.md`
 3. Add a changelog entry with the same version as the `SKILL.md` beside it
 4. Run the checks of [the README](README.md#9--tests-and-checks) before a commit
 

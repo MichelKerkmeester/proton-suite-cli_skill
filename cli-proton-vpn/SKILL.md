@@ -5,8 +5,6 @@ allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
 version: 1.0.0.0
 ---
 
-<!-- Keywords: proton vpn, protonvpn, vpn cli, connect vpn, vpn kill switch, netshield, secure core server, vpn port forwarding -->
-
 # Proton VPN CLI
 
 Run the official Proton VPN CLI on Linux for connection work, server choice and VPN settings.
@@ -138,7 +136,7 @@ No command in this CLI deletes data for good or gives access to another person. 
 
 ### Inputs
 
-- The hub [`SKILL.md`](../SKILL.md) and `mode-registry.json` select this packet.
+- The hub [`SKILL.md`](../SKILL.md) and the hub `ROUTER.md` select this packet.
 - The shared safety and privacy reference.
 - Operator approval and interactive sign-in.
 
