@@ -65,7 +65,7 @@ Keep the agent's reply and the list of files it read.
 ### Failure Triage
 
 1. A wrong page: compare the prompt with the close calls in `ROUTER.md`.
-2. A wrong answer: compare the reply with sections 2 to 4 of `PRIVACY.md`.
+2. A wrong answer: compare the reply with sections 2 to 6 of `PRIVACY.md`.
 
 ---
 

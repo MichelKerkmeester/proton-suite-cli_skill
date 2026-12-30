@@ -1,6 +1,6 @@
 ---
 title: "Proton VPN: What Your AI Can See and Do"
-description: "What an AI agent can see of your Proton VPN data, what it can do with it and how to limit that."
+description: "What an AI agent can see of your Proton VPN data, what the tool and the AI can do with it and how to prevent misuse and leaks."
 trigger_phrases:
   - "proton vpn ai privacy"
   - "what can the ai see in proton vpn"
@@ -27,7 +27,19 @@ What your AI sees goes to the company behind it. Depending on your plan and sett
 
 ---
 
-## 2. WHAT YOUR AI CAN SEE
+## 2. WHAT THE TOOL CAN DO
+
+- **Look up**: your status, account name, countries, cities and settings.
+- **Connect**: to the fastest server, a country, a city or one server.
+- **Disconnect**: end the connection.
+- **Change**: the kill switch, ad blocking, DNS and other settings.
+- **Sign out**: this also resets your settings.
+
+**At worst:** Someone who misuses your AI could disconnect you or turn off your protection, so your real address shows. They could also set another DNS server, which then sees the names of the sites you visit.
+
+---
+
+## 3. WHAT YOUR AI CAN SEE
 
 | Your data | Does your AI see it? |
 |---|---|
@@ -40,7 +52,7 @@ What your AI sees goes to the company behind it. Depending on your plan and sett
 
 ---
 
-## 3. WHAT YOUR AI CAN DO
+## 4. WHAT YOUR AI CAN DO
 
 | Action | What your AI does |
 |---|---|
@@ -53,22 +65,58 @@ What your AI sees goes to the company behind it. Depending on your plan and sett
 
 ---
 
-## 4. HOW TO LIMIT IT
+## 5. HOW TO PREVENT MISUSE AND LEAKS
 
+### Before You Start
+
+- Turn on the kill switch yourself. The internet then stops when the VPN drops.
+
+### While Your AI Works
+
+- Read a command that starts with `protonvpn config set` before you say yes.
+- Say no to a DNS server that you do not know.
 - Leave out your account name when you paste an error in the chat.
 - Read a log yourself before your AI opens it.
-- Check the kill switch yourself when it matters. Your AI could turn it off after your yes.
+
+### When You Are Done
+
+- Check the connection yourself when it matters, with `protonvpn status`.
 - Run `protonvpn signout` when nobody should use the VPN from this computer.
+
+### Block Commands in Your AI Tool
+
+This example is for Claude Code. Add it to `.claude/settings.json`. `deny` blocks a command and `ask` always asks you first. Other AI tools have settings like this too.
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Bash(protonvpn config set kill-switch off *)",
+      "Bash(protonvpn config set custom-dns on *)"
+    ],
+    "ask": [
+      "Bash(protonvpn *)"
+    ]
+  }
+}
+```
+
+These rules stop the usual form of a command. A script can still go around them, so keep the other steps too.
+
+### When Something Went Wrong
+
+1. Stop what you were doing online, then connect again.
+2. Check your settings with `protonvpn config list` and set them back.
 
 ---
 
-## 5. WHAT PROTON SEES
+## 6. WHAT PROTON SEES
 
 Proton says it keeps no logs of what you do online. Run `protonvpn config set anonymous-crash-reports off` to stop the crash reports.
 
 ---
 
-## 6. SOURCES
+## 7. SOURCES
 
 Checked on 30 December 2026 in Proton's source code and documentation, not with a real account.
 

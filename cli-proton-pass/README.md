@@ -118,7 +118,7 @@ It sees the titles in a normal list, but no passwords. With an agent token it re
 
 - **[→ Install and Sign-In](references/install-and-auth.md)** - setup, step by step
 - **[→ Workflows](references/pass-workflows.md)** - eight tasks from start to finish
-- **[→ Privacy](PRIVACY.md)** - what your AI can see and do, and how to limit it
+- **[→ Privacy](PRIVACY.md)** - what the tool and your AI can do, and how to prevent leaks
 - **[→ Troubleshooting](references/troubleshooting.md)** - errors and what fixes them
 - **[→ Command Reference](references/command-reference.md)** - every command and flag
 

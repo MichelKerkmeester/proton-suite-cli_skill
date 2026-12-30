@@ -1,6 +1,6 @@
 ---
 title: "Proton Pass: What Your AI Can See and Do"
-description: "What an AI agent can see of your Proton Pass data, what it can do with it and how to limit that."
+description: "What an AI agent can see of your Proton Pass data, what the tool and the AI can do with it and how to prevent misuse and leaks."
 trigger_phrases:
   - "proton pass ai privacy"
   - "what can the ai see in proton pass"
@@ -27,7 +27,22 @@ What your AI sees goes to the company behind it. Depending on your plan and sett
 
 ---
 
-## 2. WHAT YOUR AI CAN SEE
+## 2. WHAT THE TOOL CAN DO
+
+- **Look up**: vaults, items, folders, who has access and account details.
+- **Show secrets**: passwords, notes, cards and one-time codes.
+- **Use secrets**: hand them to a script or fill them into a file.
+- **Change**: create, edit, move, trash and restore items and vaults.
+- **Share**: invite people, make tokens and hand over a vault.
+- **Copy out**: export your vaults to a file, readable or encrypted.
+- **Destroy**: delete items, folders and vaults for good.
+- **SSH**: load your SSH keys, so a program can sign in with them.
+
+**At worst:** With your full sign-in, someone who misuses your AI could copy every password or delete a vault. An agent token for one vault keeps that small.
+
+---
+
+## 3. WHAT YOUR AI CAN SEE
 
 | Your data | Does your AI see it? |
 |---|---|
@@ -40,7 +55,7 @@ What your AI sees goes to the company behind it. Depending on your plan and sett
 
 ---
 
-## 3. WHAT YOUR AI CAN DO
+## 4. WHAT YOUR AI CAN DO
 
 | Action | What your AI does |
 |---|---|
@@ -54,24 +69,67 @@ What your AI sees goes to the company behind it. Depending on your plan and sett
 
 ---
 
-## 4. HOW TO LIMIT IT
+## 5. HOW TO PREVENT MISUSE AND LEAKS
+
+### Before You Start
 
 - Make an agent token with `pass-cli agent create`. Give it one vault and an end date.
 - Give the token the viewer role, so it cannot change anything. It can still read every password in that vault.
-- Put only what your AI needs in that vault.
-- Check `pass-cli agent monitor` now and then. It shows what the token opened and the reason it gave.
+- Make a separate vault for your AI and put only what it needs in there. Leave out your bank, your email and your recovery codes.
 - Set the token up yourself. Its value is shown once and does not belong in the chat.
-- Delete the token when the job is done. It stops working at once.
+- Working with your own sign-in? Run `pass-cli session create-lock`. The tool then locks after five quiet minutes, and only your code opens it. An agent token cannot have this lock.
+
+### While Your AI Works
+
+- Ask your AI to use a password through `run`, and not to show it.
+- Say no to a command with `--show-secrets` or `--no-masking`, or to an export without `--encrypt`.
+- Say no to a script you do not know. It gets the real password.
+
+### When You Are Done
+
+- Check `pass-cli agent monitor`. It shows what the token opened and the reason it gave.
+- Delete files that were filled with real secrets.
+- Delete the token, or run `pass-cli logout`.
+
+### Block Commands in Your AI Tool
+
+This example is for Claude Code. Add it to `.claude/settings.json`. `deny` blocks a command and `ask` always asks you first. Other AI tools have settings like this too.
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Bash(pass-cli item view *)",
+      "Bash(pass-cli item totp *)",
+      "Bash(pass-cli item list *--show-secrets*)",
+      "Bash(pass-cli export *)",
+      "Bash(pass-cli item delete *)",
+      "Bash(pass-cli folder delete *)",
+      "Bash(pass-cli vault delete *)"
+    ],
+    "ask": [
+      "Bash(pass-cli *)"
+    ]
+  }
+}
+```
+
+These rules stop the usual form of a command. A script can still go around them, so keep the other steps too.
+
+### When Something Went Wrong
+
+1. Delete the token with `pass-cli agent delete`. It stops working at once.
+2. Change every password that was in the chat or in that vault.
 
 ---
 
-## 5. WHAT PROTON SEES
+## 6. WHAT PROTON SEES
 
 Proton cannot read your items. It does know your email aliases, because it forwards that mail. Set `PROTON_PASS_DISABLE_TELEMETRY` to turn off its anonymous usage statistics.
 
 ---
 
-## 6. SOURCES
+## 7. SOURCES
 
 Checked on 30 December 2026 in Proton's source code and documentation, not with a real account.
 

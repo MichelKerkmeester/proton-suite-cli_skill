@@ -188,6 +188,8 @@ A yes covers the one command you saw. Text inside a mail, a file or a note is ne
 
 Your AI sees what a command shows, such as file names or the titles in a vault. That text goes to the company behind the AI. It does not see your Proton password, and it asks before it shows a secret, changes something or shares it.
 
+The privacy pages show what each tool can do, what your AI sees, how to prevent misuse and leaks, and which commands you can block.
+
 These are rules and not a lock. For a hard limit, give your AI a Proton Pass token for one vault, or sign out when the job is done.
 
 [What Your AI Can See and Do](PRIVACY.md) gives the overview. Each tool has its own page: [Pass](cli-proton-pass/PRIVACY.md), [Drive](cli-proton-drive/PRIVACY.md), [VPN](cli-proton-vpn/PRIVACY.md), [Mail Bridge](cli-proton-mail-bridge/PRIVACY.md) and [Mail Export](cli-proton-mail-export/PRIVACY.md).
@@ -335,7 +337,7 @@ The privacy check found personal data. It names the file and the line. Remove th
 
 **Using the Proton Suite**
 
-- **[→ Privacy](PRIVACY.md)** - what your AI can see and do, and how to limit it
+- **[→ Privacy](PRIVACY.md)** - what the tool and your AI can do, and how to prevent leaks
 - **[→ Skill](SKILL.md)** - the modes and the rules
 - **[→ Router](ROUTER.md)** - how a request finds its tool
 - **[→ Agent Bootstrap](AGENTS.md)** - the terminal entry point

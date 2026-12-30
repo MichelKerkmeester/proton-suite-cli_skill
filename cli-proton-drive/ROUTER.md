@@ -39,7 +39,7 @@ One request leads to one intent, and one intent loads only its own pages. The de
 |---|---|---|
 | Moving, sharing or removing files and photos, or taking everything out | `WORKFLOWS` | [command-reference](references/command-reference.md), [drive-workflows](references/drive-workflows.md) |
 | Installing, updating, signing in and signing out | `INSTALL_AUTH` | [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md) |
-| What your AI can see and do with your data, and how to limit that | `PRIVACY` | [command-reference](references/command-reference.md), [PRIVACY](PRIVACY.md) |
+| What the tool and your AI can do, what the AI sees and how to prevent misuse and leaks | `PRIVACY` | [command-reference](references/command-reference.md), [PRIVACY](PRIVACY.md) |
 | An error or a result that differs from the documentation | `TROUBLESHOOT` | [command-reference](references/command-reference.md), [troubleshooting](references/troubleshooting.md) |
 | One command, flag or value | `COMMAND_LOOKUP` | [command-reference](references/command-reference.md) |
 
@@ -93,13 +93,13 @@ INTENT_SIGNALS = {
     "PRIVACY": {
         "weight": 7,
         "keywords": [
-            "privacy", "ai see", "ai do", "ai know", "agent see", "agent know", "claude see", "claude read",
-            "train on", "used for training", "can ai read", "you see", "you read", "sent to ai", "anthropic",
-            "openai", "is private", "are private", "sends to proton", "send to proton", "proton see",
-            "proton read", "proton know", "data protection", "gdpr", "send telemetry", "sends telemetry",
-            "collect telemetry", "statistics", "keep a record", "keep records", "log my", "who reads",
-            "is encrypted", "are encrypted", "is safe", "are safe", "trust proton", "leave my computer",
-            "store my data", "data stored", "collect", "track me",
+            "privacy", "leak", "misuse", "abuse", "ai see", "ai do", "ai know", "agent see", "agent know",
+            "claude see", "claude read", "train on", "used for training", "can ai read", "you see", "you read",
+            "sent to ai", "anthropic", "openai", "is private", "are private", "sends to proton",
+            "send to proton", "proton see", "proton read", "proton know", "data protection", "gdpr",
+            "send telemetry", "sends telemetry", "collect telemetry", "statistics", "keep a record",
+            "keep records", "log my", "who reads", "is encrypted", "are encrypted", "is safe", "are safe",
+            "trust proton", "leave my computer", "store my data", "data stored", "collect", "track me",
         ],
     },
     "TROUBLESHOOT": {

@@ -31,7 +31,7 @@ A general question gets its answer from the hub page. That page also says where 
 
 | File | Layer | Role |
 |---|---|---|
-| `PRIVACY.md` | Reference | What your AI can see and do, and how to limit it |
+| `PRIVACY.md` | Reference | What the tool and your AI can do, and how to prevent leaks |
 | `ROUTER.md` | Router | Sends a privacy question to that page |
 
 ### Validation And Tests

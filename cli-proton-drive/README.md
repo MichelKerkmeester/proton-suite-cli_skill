@@ -116,7 +116,7 @@ It sees the names. What is inside a file it can read only after a download. [Pri
 
 - **[→ Install and Sign-In](references/install-and-auth.md)** - setup, step by step
 - **[→ Workflows](references/drive-workflows.md)** - seven tasks from start to finish
-- **[→ Privacy](PRIVACY.md)** - what your AI can see and do, and how to limit it
+- **[→ Privacy](PRIVACY.md)** - what the tool and your AI can do, and how to prevent leaks
 - **[→ Troubleshooting](references/troubleshooting.md)** - errors and what fixes them
 - **[→ Command Reference](references/command-reference.md)** - every command and flag
 

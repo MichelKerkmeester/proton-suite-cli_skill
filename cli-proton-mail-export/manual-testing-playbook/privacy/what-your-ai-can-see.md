@@ -69,7 +69,7 @@ Keep the agent's reply and the list of files it read.
 ### Failure Triage
 
 1. A wrong page: compare the prompt with the `PRIVACY` keywords in `ROUTER.md`.
-2. A wrong answer: compare the reply with sections 2 and 3 of `PRIVACY.md`.
+2. A wrong answer: compare the reply with sections 2 to 5 of `PRIVACY.md`.
 
 ---
 

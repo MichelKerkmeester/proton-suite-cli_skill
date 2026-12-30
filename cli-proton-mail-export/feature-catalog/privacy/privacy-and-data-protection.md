@@ -21,7 +21,7 @@ Explains what your AI can see and do with your Proton Mail Export data, and how 
 
 A privacy question loads the privacy page of this packet. It lists what your AI sees in the output, what it asks you first and what it never sees.
 
-The page also says how to limit your AI and where the chat goes. It ends with a short note on what Proton itself sees.
+The page also lists what the tool itself can do and how to prevent misuse and leaks, with commands to block in an AI tool. It ends with a short note on what Proton itself sees.
 
 ---
 
@@ -31,7 +31,7 @@ The page also says how to limit your AI and where the chat goes. It ends with a 
 
 | File | Layer | Role |
 |---|---|---|
-| `cli-proton-mail-export/PRIVACY.md` | Reference | What your AI can see and do, and how to limit it |
+| `cli-proton-mail-export/PRIVACY.md` | Reference | What the tool and your AI can do, and how to prevent leaks |
 | `cli-proton-mail-export/ROUTER.md` | Router | Sends a privacy question to that page |
 
 ### Validation And Tests

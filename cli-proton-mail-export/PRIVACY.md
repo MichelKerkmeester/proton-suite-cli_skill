@@ -1,6 +1,6 @@
 ---
 title: "Proton Mail Export: What Your AI Can See and Do"
-description: "What an AI agent can see of your Proton Mail Export data, what it can do with it and how to limit that."
+description: "What an AI agent can see of your Proton Mail Export data, what the tool and the AI can do with it and how to prevent misuse and leaks."
 trigger_phrases:
   - "proton mail export ai privacy"
   - "what can the ai see in proton mail export"
@@ -27,7 +27,17 @@ What your AI sees goes to the company behind it. Depending on your plan and sett
 
 ---
 
-## 2. WHAT YOUR AI CAN SEE
+## 2. WHAT THE TOOL CAN DO
+
+- **Back up**: save every message in your mailbox as a readable file.
+- **Restore**: put such a backup back into your mailbox.
+- That is all. It cannot send mail, delete mail or change settings.
+
+**At worst:** The backup is the risk, not the tool. Someone who misuses your AI could search years of mail for passwords, contracts and private details.
+
+---
+
+## 3. WHAT YOUR AI CAN SEE
 
 | Your data | Does your AI see it? |
 |---|---|
@@ -39,7 +49,7 @@ What your AI sees goes to the company behind it. Depending on your plan and sett
 
 ---
 
-## 3. WHAT YOUR AI CAN DO
+## 4. WHAT YOUR AI CAN DO
 
 | Action | What your AI does |
 |---|---|
@@ -54,22 +64,58 @@ A mail can contain text that is written to trick an AI. This skill treats mail a
 
 ---
 
-## 4. HOW TO LIMIT IT
+## 5. HOW TO PREVENT MISUSE AND LEAKS
 
-- Save the backup in a folder that your AI cannot open, on an encrypted disk.
-- Run the sign-in in your own terminal, so your password and codes never reach the chat.
-- Want to know who writes to you? Let a script list only the senders, so the messages stay out of the chat.
-- Delete the backup when you no longer need it, also from the trash.
+### Before You Start
+
+- Pick a folder on an encrypted disk that your AI cannot open.
+- Keep that folder out of a folder that syncs to another cloud.
+
+### While Your AI Works
+
+- Run the tool in your own terminal, so your password and codes never reach the chat.
+- Say no to a command with `-p`, `-m` or `-t`. These put a password or code in your command history.
+- Check the folder and the account before you say yes to a restore.
+
+### When You Are Done
+
+- Let a script list only the senders when you want to know who writes to you. The messages then stay out of the chat.
+- Move the backup to a disk you can unplug.
+- Delete it when you no longer need it, also from the trash.
+
+### Block Commands in Your AI Tool
+
+This example is for Claude Code. Add it to `.claude/settings.json`. `deny` blocks a command and `ask` always asks you first. Other AI tools have settings like this too.
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Read(~/Documents/ProtonBackup/**)"
+    ],
+    "ask": [
+      "Bash(*proton-mail-export-cli*)"
+    ]
+  }
+}
+```
+
+Change `~/Documents/ProtonBackup` to the folder you use. These rules stop the usual form of a command. A script can still go around them, so keep the other steps too.
+
+### When Something Went Wrong
+
+1. Change passwords and codes that were in the mail your AI opened.
+2. Delete the backup or move it to a place your AI cannot reach.
 
 ---
 
-## 5. WHAT PROTON SEES
+## 6. WHAT PROTON SEES
 
 Proton cannot read the text of your stored mail, but it does see subjects, addresses and times. Add `-k` to turn off the anonymous statistics of this tool.
 
 ---
 
-## 6. SOURCES
+## 7. SOURCES
 
 Checked on 30 December 2026 in Proton's source code and documentation, not with a real account.
 

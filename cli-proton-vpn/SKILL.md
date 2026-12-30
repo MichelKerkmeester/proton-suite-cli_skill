@@ -113,7 +113,7 @@ No command in this CLI deletes data for good or gives access to another person. 
 - [`references/install-and-auth.md`](./references/install-and-auth.md): Linux install, checksum, sign-in, credentials and sign-out.
 - [`references/vpn-workflows.md`](./references/vpn-workflows.md): eight end-to-end tasks with approval and result checks.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and documentation differences.
-- [`PRIVACY.md`](./PRIVACY.md): what the AI can see and do with the data, and how the operator limits that.
+- [`PRIVACY.md`](./PRIVACY.md): what the tool and the AI can do, what the AI sees and how the operator prevents misuse and leaks.
 - [`../shared/references/safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and approvals.
 - [`../shared/references/cli-landscape.md`](../shared/references/cli-landscape.md): which Proton products have a CLI.
 - [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
