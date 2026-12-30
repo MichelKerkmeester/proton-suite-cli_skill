@@ -5,7 +5,7 @@ trigger_phrases:
   - "back up a mailbox to a named folder"
   - "backup proton mail to a folder"
   - "proton-mail-export-cli -o backup -d"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Back up a mailbox to a named folder (proton-mail-export-cli -o backup -d)

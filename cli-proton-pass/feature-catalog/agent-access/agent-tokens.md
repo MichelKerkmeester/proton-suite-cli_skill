@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass agent token"
   - "pass-cli agent"
   - "proton pass agent monitor"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Agent tokens and audit (pass-cli agent)

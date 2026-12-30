@@ -7,14 +7,14 @@ trigger_phrases:
   - "proton pass resource map"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.0.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
 # Proton Pass CLI Router
 
-Open this page after [`SKILL.md`](SKILL.md) and before any page in `references/`. It says which pages a request needs.
+Open this page after [`SKILL.md`](SKILL.md) and before any other page of this packet. It says which pages a request needs.
 
 ---
 
@@ -44,6 +44,7 @@ One request leads to one intent, and one intent loads only its own pages. The de
 | SSH keys and the SSH agent | `SSH_KEYS` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
 | A copy of all vaults outside Proton Pass | `EXPORT_BACKUP` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
 | Installing, updating, signing in and signing out | `INSTALL_AUTH` | [pass-workflows](references/pass-workflows.md), [install-and-auth](references/install-and-auth.md), [command-reference](references/command-reference.md) |
+| What Proton can see, what is stored where and what the tool reports | `PRIVACY` | [pass-workflows](references/pass-workflows.md), [PRIVACY](PRIVACY.md) |
 | An error or a difference from the documentation | `TROUBLESHOOT` | [pass-workflows](references/pass-workflows.md), [troubleshooting](references/troubleshooting.md), [command-reference](references/command-reference.md) |
 | One command, flag or small tool | `COMMAND_LOOKUP` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
 
@@ -67,6 +68,8 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
+# Pages beside this file that a route may load.
+ROOT_RESOURCES = ("PRIVACY.md",)
 
 # The page every matched request loads first.
 DEFAULT_RESOURCE = "references/pass-workflows.md"
@@ -127,6 +130,16 @@ INTENT_SIGNALS = {
             "keychain", "cli login",
         ],
     },
+    "PRIVACY": {
+        "weight": 7,
+        "keywords": [
+            "privacy", "is private", "are private", "sends to proton", "send to proton", "proton see",
+            "proton read", "proton know", "data protection", "gdpr", "send telemetry", "sends telemetry",
+            "collect telemetry", "statistics", "keep a record", "keep records", "log my", "who reads",
+            "is encrypted", "are encrypted", "is safe", "are safe", "trust proton", "leave my computer",
+            "store my data", "data stored", "collect", "track me",
+        ],
+    },
     "TROUBLESHOOT": {
         "weight": 12,
         "keywords": [
@@ -155,12 +168,13 @@ RESOURCE_MAP = {
     "SSH_KEYS": ["references/pass-workflows.md", "references/command-reference.md"],
     "EXPORT_BACKUP": ["references/pass-workflows.md", "references/command-reference.md"],
     "INSTALL_AUTH": ["references/install-and-auth.md", "references/command-reference.md"],
+    "PRIVACY": ["PRIVACY.md"],
     "TROUBLESHOOT": ["references/troubleshooting.md", "references/command-reference.md"],
     "COMMAND_LOOKUP": ["references/command-reference.md"],
 }
 
 # Names of the tool itself say nothing about the task, so they are left out before scoring.
-TOOL_NAMES = ["proton pass cli", "proton pass", "pass-cli", "proton"]
+TOOL_NAMES = ["proton pass cli", "proton pass", "pass-cli"]
 
 # A quoted sentence is what a mail, file or note says. It is data and never picks the route.
 QUOTED = re.compile(r"(?<!\w)(['\"])(?:(?!\1(?!\w)).){20,}\1(?!\w)", re.S)
@@ -176,6 +190,7 @@ def discover_markdown_resources() -> set[str]:
     for base in RESOURCE_BASES:
         if base.exists():
             docs.extend(path for path in base.rglob("*.md") if path.is_file())
+    docs.extend(SKILL_ROOT / name for name in ROOT_RESOURCES if (SKILL_ROOT / name).is_file())
     return {doc.relative_to(SKILL_ROOT).as_posix() for doc in docs}
 
 def _guard_in_skill(relative_path: str) -> str:

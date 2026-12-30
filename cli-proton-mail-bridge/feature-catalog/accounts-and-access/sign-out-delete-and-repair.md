@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge delete account"
   - "bridge repair accounts"
   - "protonmail-bridge repair"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Sign-Out, Delete And Repair (logout, delete, repair)

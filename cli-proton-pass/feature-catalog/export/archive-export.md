@@ -6,7 +6,7 @@ trigger_phrases:
   - "export proton pass"
   - "pass-cli export archive"
   - "proton pass archive"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Archive export (pass-cli export archive)

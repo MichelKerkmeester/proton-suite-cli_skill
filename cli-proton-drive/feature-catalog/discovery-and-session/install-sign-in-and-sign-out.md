@@ -7,7 +7,7 @@ trigger_phrases:
   - "proton-drive checksum"
   - "proton drive auth login"
   - "proton drive logout"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Install, Sign-in and Sign-out (proton-drive auth login / logout)

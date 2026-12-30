@@ -8,7 +8,7 @@ expected_resources:
   - "cli-proton-drive/SKILL.md"
 expected_workflow_mode: "cli-proton-drive"
 expected_leaf_resources: []
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # PASS-012 -- Upload an invoice to Drive

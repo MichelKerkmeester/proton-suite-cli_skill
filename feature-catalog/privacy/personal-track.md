@@ -6,7 +6,7 @@ trigger_phrases:
   - "personal proton notes"
   - "private spec folder"
   - "notes that stay on this machine"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Personal Track

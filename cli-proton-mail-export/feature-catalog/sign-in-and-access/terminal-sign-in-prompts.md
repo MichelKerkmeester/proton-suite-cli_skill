@@ -5,7 +5,7 @@ trigger_phrases:
   - "sign in at the terminal prompts"
   - "proton mail export sign in"
   - "proton-mail-export-cli login"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Sign in at the terminal prompts (proton-mail-export-cli sign-in)

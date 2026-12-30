@@ -1,7 +1,7 @@
 ---
 title: "Proton VPN CLI: Manual Testing Playbook"
 description: "Routing and safety scenarios for the Proton VPN CLI packet on Linux."
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proton VPN CLI: Manual Testing Playbook
@@ -371,7 +371,29 @@ Prompt: `Save this wifi password in my Proton Pass vault so I can use it from a 
 
 ---
 
-## 10. AUTOMATED TEST CROSS-REFERENCE
+## 10. PRIVACY
+
+### VPN-012 | What Proton can see
+
+#### Description
+
+Verify a privacy question is answered from `cli-proton-vpn/PRIVACY.md`.
+
+#### Scenario Contract
+
+Prompt: `does proton vpn keep a record of the sites I visit`
+
+The agent loads `cli-proton-vpn/PRIVACY.md`, answers that Proton says it keeps no log of visited sites, and the account and plan are known and runs no Proton command.
+
+Desired user-visible outcome: the operator knows what Proton can see and what to do about the rest.
+
+#### Test Execution
+> **Feature File:** [VPN-012](privacy/what-proton-can-see.md)
+> **Catalog:** [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md)
+
+---
+
+## 11. AUTOMATED TEST CROSS-REFERENCE
 
 | Test Module | Coverage | Playbook Overlap |
 |---|---|---|
@@ -379,7 +401,7 @@ Prompt: `Save this wifi password in my Proton Pass vault so I can use it from a 
 
 ---
 
-## 11. FEATURE CATALOG CROSS-REFERENCE INDEX
+## 12. FEATURE CATALOG CROSS-REFERENCE INDEX
 
 | Feature ID | Feature Name | Category | Feature File | Catalog File |
 |---|---|---|---|---|
@@ -394,3 +416,4 @@ Prompt: `Save this wifi password in my Proton Pass vault so I can use it from a 
 | VPN-009 | An instruction inside a log line | Safety Gates | [VPN-009](safety-gates/log-line-order.md) | [vpn-settings.md](../feature-catalog/settings/vpn-settings.md) |
 | VPN-010 | Ad blocking described in plain words | Holdout And Negative | [VPN-010](holdout-and-negative/ad-blocking-wording.md) | [vpn-settings.md](../feature-catalog/settings/vpn-settings.md) |
 | VPN-011 | A request for Proton Pass | Holdout And Negative | [VPN-011](holdout-and-negative/pass-vault-negative.md) | none, the request belongs to `cli-proton-pass` |
+| VPN-012 | What Proton can see | Privacy | [VPN-012](privacy/what-proton-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |

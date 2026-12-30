@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge updates check"
   - "bridge telemetry disable"
   - "bridge update channel"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Mail Visibility, Updates and Telemetry (all-mail-visibility, updates, telemetry)

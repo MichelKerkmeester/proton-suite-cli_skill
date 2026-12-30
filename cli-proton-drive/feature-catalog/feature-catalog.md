@@ -5,7 +5,7 @@ trigger_phrases:
   - "proton drive cli"
   - "proton-drive feature catalog"
   - "feature catalog"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proton Drive CLI: Feature Catalog
@@ -175,3 +175,21 @@ The packet directs Proton Pass, VPN, Mail Bridge and Mail Export requests to the
 #### Source Files
 
 See [`routing/packet-boundaries-and-unknown-requests.md`](routing/packet-boundaries-and-unknown-requests.md) for full implementation and test file listings.
+
+---
+
+## 8. PRIVACY
+
+### Privacy and data protection
+
+#### Description
+
+Explains what Proton can see when you use Proton Drive, what stays on your computer and what the tool reports.
+
+#### Current Reality
+
+A privacy question loads the privacy page of this packet. It tells apart what Proton promises in its policy and what the source code shows.
+
+#### Source Files
+
+See [`privacy/privacy-and-data-protection.md`](privacy/privacy-and-data-protection.md) for the full behaviour and its sources.

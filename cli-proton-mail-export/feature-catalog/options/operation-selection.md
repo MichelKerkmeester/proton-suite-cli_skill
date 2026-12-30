@@ -5,7 +5,7 @@ trigger_phrases:
   - "select the operation"
   - "proton mail export operation"
   - "proton-mail-export-cli -o"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Select the operation (proton-mail-export-cli -o)

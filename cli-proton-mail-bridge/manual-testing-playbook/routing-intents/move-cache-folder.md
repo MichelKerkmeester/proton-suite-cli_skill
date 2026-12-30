@@ -13,7 +13,7 @@ expected_leaf_resources:
     leaf_resource_id: "references/command-reference.md"
   - workflow_mode: "cli-proton-mail-bridge"
     leaf_resource_id: "references/bridge-workflows.md"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # BRIDGE-010 -- Move The Message Cache Folder

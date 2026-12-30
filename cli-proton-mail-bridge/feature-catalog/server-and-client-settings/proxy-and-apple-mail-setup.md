@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge alternative routing"
   - "configure apple mail bridge"
   - "bridge configure-apple-mail"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proxy And Apple Mail Setup (proxy allow, proxy disallow, configure-apple-mail)

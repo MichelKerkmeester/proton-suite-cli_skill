@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass inject"
   - "proton pass run"
   - "pass-cli inject"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Secret injection and script runs (pass-cli inject / pass-cli run)

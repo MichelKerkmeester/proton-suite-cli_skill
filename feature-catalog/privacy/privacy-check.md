@@ -6,7 +6,7 @@ trigger_phrases:
   - "privacy check"
   - "block personal data"
   - "install hooks"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Privacy Check

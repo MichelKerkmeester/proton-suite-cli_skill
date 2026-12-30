@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton drive out of scope"
   - "proton-drive unknown request"
   - "proton drive not supported"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Packet Boundaries and Unknown Requests (suite hub and UNKNOWN_FALLBACK)

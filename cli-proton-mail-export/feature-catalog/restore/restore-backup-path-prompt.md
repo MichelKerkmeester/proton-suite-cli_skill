@@ -5,7 +5,7 @@ trigger_phrases:
   - "restore with the backup path prompt"
   - "restore backup path prompt"
   - "proton-mail-export-cli -o restore"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Restore with the backup path prompt (proton-mail-export-cli -o restore)

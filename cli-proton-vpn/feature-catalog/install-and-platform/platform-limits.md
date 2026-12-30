@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton vpn cli on macos"
   - "proton vpn headless"
   - "proton vpn ssh session warning"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Platform limits and session warning (protonvpn platform rules)

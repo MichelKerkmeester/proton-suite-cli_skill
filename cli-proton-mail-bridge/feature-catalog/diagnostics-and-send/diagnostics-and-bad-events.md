@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge bad-event synchronize"
   - "bridge debug mailbox-state"
   - "bridge credits command"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Diagnostics And Bad Events (log-dir, manual, credits, version, bad-event, debug mailbox-state)

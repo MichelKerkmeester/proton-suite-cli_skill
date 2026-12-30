@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton-drive photo timeline"
   - "proton drive upload photos"
   - "proton-drive album create"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Photos and Albums (proton-drive photo / album)

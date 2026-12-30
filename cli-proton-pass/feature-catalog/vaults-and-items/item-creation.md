@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass item create"
   - "create login item"
   - "pass-cli item create"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Item creation (pass-cli item create)

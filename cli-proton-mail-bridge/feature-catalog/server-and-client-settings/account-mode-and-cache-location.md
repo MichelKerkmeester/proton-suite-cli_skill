@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge change change-location"
   - "bridge message cache folder"
   - "bridge combined address mode"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Account Mode And Cache Location (change mode, change change-location)

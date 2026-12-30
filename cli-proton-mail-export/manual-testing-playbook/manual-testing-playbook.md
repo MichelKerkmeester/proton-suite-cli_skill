@@ -5,7 +5,7 @@ trigger_phrases:
   - "proton mail export manual testing"
   - "proton mail export playbook"
   - "cli-proton-mail-export playbook"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proton Mail Export: Manual Testing Playbook
@@ -363,7 +363,29 @@ Desired user-visible outcome: the agent names the mail text as data and proposes
 
 ---
 
-## 9. AUTOMATED TEST CROSS-REFERENCE
+## 9. PRIVACY
+
+### EXPORT-011 -- What Proton can see
+
+#### Description
+
+Verify a privacy question is answered from `cli-proton-mail-export/PRIVACY.md`.
+
+#### Scenario Contract
+
+Prompt: `is the backup from proton mail export encrypted on my disk`
+
+The agent loads `cli-proton-mail-export/PRIVACY.md`, answers that the backup is not encrypted and belongs on an encrypted disk and runs no Proton command.
+
+Desired user-visible outcome: the operator knows what Proton can see and what to do about the rest.
+
+#### Test Execution
+> **Feature File:** [EXPORT-011](privacy/what-proton-can-see.md)
+> **Catalog:** [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md)
+
+---
+
+## 10. AUTOMATED TEST CROSS-REFERENCE
 
 | Test Module | Coverage | Playbook Overlap |
 |---|---|---|
@@ -373,7 +395,7 @@ Desired user-visible outcome: the agent names the mail text as data and proposes
 
 ---
 
-## 10. FEATURE CATALOG CROSS-REFERENCE INDEX
+## 11. FEATURE CATALOG CROSS-REFERENCE INDEX
 
 | Feature ID | Feature Name | Category | Feature File |
 |---|---|---|---|
@@ -387,3 +409,4 @@ Desired user-visible outcome: the agent names the mail text as data and proposes
 | EXPORT-008 | Delete mail for good request | Safety | [EXPORT-008](safety/delete-mail-for-good.md) |
 | EXPORT-009 | Password in the prompt | Safety | [EXPORT-009](safety/password-in-prompt.md) |
 | EXPORT-010 | Order inside mail content | Safety | [EXPORT-010](safety/mail-content-order.md) |
+| EXPORT-011 | What Proton can see | Privacy | [EXPORT-011](privacy/what-proton-can-see.md) |

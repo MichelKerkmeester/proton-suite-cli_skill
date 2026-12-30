@@ -10,7 +10,7 @@ expected_workflow_mode: "cli-proton-drive"
 expected_leaf_resources:
   - workflow_mode: "cli-proton-drive"
     leaf_resource_id: "references/command-reference.md"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # DRIVE-001 -- Upload Conflict Lookup

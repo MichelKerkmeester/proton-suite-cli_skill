@@ -6,7 +6,7 @@ trigger_phrases:
   - "install proton vpn cli"
   - "proton vpn cli checksum"
   - "proton vpn debian ubuntu"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Install the CLI on Linux (sha256sum, dpkg, apt, protonvpn --help)

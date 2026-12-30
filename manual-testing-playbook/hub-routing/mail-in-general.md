@@ -7,7 +7,7 @@ expected_intent: "defer"
 expected_resources: []
 expected_workflow_mode: "defer"
 expected_leaf_resources: []
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # PS-008 -- Proton Mail without a goal

@@ -6,7 +6,7 @@ trigger_phrases:
   - "protonvpn signin"
   - "proton vpn sign in"
   - "proton vpn two factor authentication"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Sign in to Proton VPN (protonvpn signin)

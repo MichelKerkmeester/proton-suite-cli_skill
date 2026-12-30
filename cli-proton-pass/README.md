@@ -1,91 +1,130 @@
 ---
-title: "Proton Pass CLI Packet"
-description: "A packet for the official Proton Pass CLI. It covers sign-in, vaults, items, agent tokens, secret injection and SSH keys with safe approval rules."
+title: "Proton Pass for AI Agents"
+description: "Put your password manager to work in the terminal, without putting your passwords in a chat."
 trigger_phrases:
   - "proton pass cli packet"
   - "pass-cli helper"
   - "proton pass agent token"
   - "pass-cli quick start"
   - "proton pass command reference"
-version: 1.0.1.0
+importance_tier: normal
+contextType: general
+version: 1.0.0.0
 ---
 
-# Proton Pass CLI Packet
+# Proton Pass
 
-This packet helps a person use the official `pass-cli` tool from the terminal. It keeps secrets out of chat and asks for approval before anything that changes data, grants access or deletes for good.
-
----
-
-## 1. OVERVIEW
-
-### Purpose
-
-The Proton Pass CLI manages vaults, items, folders, attachments, sharing and SSH keys. It can fill templates or pass secrets to scripts without printing them. This packet covers version 2.8.2 and gives the exact commands, flags and safety rules.
-
-### What the Tool Does
-
-- Lists vaults, items and folders without printing secret values.
-- Creates, updates, moves, trashes and shares items and vaults.
-- Creates personal access tokens and audited agent tokens with scoped roles.
-- Passes secrets to scripts with `run` and fills template files with `inject`.
-- Serves SSH keys to SSH clients and exports offline HTML archives.
+**Put your password manager to work in the terminal, without putting your passwords in a chat.**
 
 ---
 
-## 2. QUICK START
+## 1. 📝 OVERVIEW
 
-Install the tool, check the hash and sign in as the operator:
+Ask for a login, a deploy script that needs a database password or a safe way to let an AI agent in. Your agent knows the official Proton Pass CLI and uses it so that secret values stay out of the conversation.
 
-```bash
-curl -fsSL https://proton.me/download/pass-cli/install.sh | bash
-pass-cli --version
-pass-cli login
-pass-cli info
+Most tools make you copy a password to use it. Here a script gets a reference such as `pass://Work/Database/password`, and Proton Pass fills in the value only while the script runs.
+
+**What's inside**
+
+- **Secrets in Scripts** - run a program or fill a config file with real values that never appear in the reply
+- **Agent Access** - give an AI agent its own token that reaches only the vaults you pick, expires and keeps a log
+- **Vaults and Items** - find, create, update, move and restore logins, notes, cards and more
+- **Sharing** - invite people to a vault or a single item as viewer, editor or manager
+- **SSH Keys** - keep keys in Proton Pass and serve them to Git and SSH
+- **Password Tools** - generate strong passwords and passphrases, and read one-time codes
+- **Encrypted Archive** - take an offline copy of your vaults, attachments included
+
+The [feature catalog](feature-catalog/feature-catalog.md) lists every feature with its commands.
+
+---
+
+## 2. 🚀 QUICK START
+
+1. See whether you have the tool:
+
+   ```bash
+   bash shared/scripts/doctor.sh
+   ```
+
+2. Missing? Follow the [install guide](references/install-and-auth.md). It includes the checksum step.
+3. Sign in yourself:
+
+   ```bash
+   pass-cli login
+   ```
+
+4. Ask your agent for something small, such as "Which vaults do I have in Proton Pass?"
+
+---
+
+## 3. 💬 WHAT YOU CAN ASK
+
+Plain sentences are enough. Name Proton Pass, and say what you want:
+
+```text
+Run ./deploy.sh with the database password from my Proton Pass Work vault, and do not show it.
 ```
 
-Create an agent token for an AI process and grant read-only access:
-
-```bash
-pass-cli agent create my-agent --expiration 1m --vault "Work"
-pass-cli agent access grant my-agent --vault-name "Work" --role viewer
+```text
+Give my coding agent read-only access to one Proton Pass vault for a month.
 ```
 
-Use a secret in a script without printing it:
-
-```bash
-DB_PASSWORD='pass://Work/Database/password' pass-cli run -- ./deploy.sh
-pass-cli inject --in-file config.yaml.template --out-file config.yaml
+```text
+My accountant needs to read one login in Proton Pass, but must not change it.
 ```
 
-Check the agent audit log as the operator:
-
-```bash
-pass-cli agent monitor my-agent
+```text
+Load the SSH key from Proton Pass so I can push to Git.
 ```
 
 ---
 
-## 3. WHAT THE AGENT ASKS APPROVAL FOR
+## 4. 🔒 YOUR YES COMES FIRST
 
-The agent runs Read commands when you ask. It shows the exact command and target for everything else and waits for a yes.
+| Kind of command | Example | What your agent does |
+|---|---|---|
+| Read | List vaults and items without secret values | Runs it |
+| Change | Create, move or trash an item | Shows the command and waits |
+| Access | Use a secret, share a vault or make a token | Shows who or what gets it and waits |
+| Destroy | Delete an item or vault for good | Says that it cannot be undone and waits |
 
-- **Change**: creating, updating, moving, trashing or restoring items. Creating or changing vaults, folders and settings. Changing SSH key items and downloading or uploading data.
-- **Destroy**: deleting items, vaults, folders, agents or tokens for good. Nothing can be undone.
-- **Access**: sharing vaults or items, changing roles, invites, ownership transfer, creating or renewing tokens and agents, sign-in and sign-out, starting the SSH agent and exporting archives.
-
-The agent never types a secret for you. The operator signs in, types any extra password and stores any token. It also never prints a secret into chat when `run` or `inject --out-file` can do the job. Commands that print secrets include `item view`, `item list --show-secrets`, `item totp` and `inject` to stdout.
+You sign in yourself. Your agent never asks for a password or a code. The [safety rules](../shared/references/safety-and-privacy.md) have the details.
 
 ---
 
-## 4. RELATED RESOURCES
+## 5. ❓ FAQ
 
-- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
-- [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
-- [`SKILL.md`](./SKILL.md): the packet contract and rules.
-- [`ROUTER.md`](./ROUTER.md): intent signals and resource map.
-- [`references/command-reference.md`](./references/command-reference.md): every command and flag with risk class.
-- [`references/install-and-auth.md`](./references/install-and-auth.md): install, checksum, sign-in and credential storage.
-- [`references/pass-workflows.md`](./references/pass-workflows.md): eight tasks with approval points and checks.
-- [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, fixes and documentation differences.
-- [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes and secret rules.
-- [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
+### Can my agent see my passwords?
+
+Only when you approve a command that prints one. For scripts and config files it uses `run` and `inject`, which keep the value out of the conversation.
+
+### What did the agent do with its token?
+
+Ask for the log. It lists the audited actions with the vault, the item and the reason the agent gave.
+
+### Do I need a paid plan?
+
+Yes. Proton offers this CLI with Pass Plus, Pass Family, Pass Professional and its bundles, not with a free plan.
+
+### Can Proton read my passwords?
+
+No. They are encrypted before they leave your computer, also the usernames, web addresses and notes. [Privacy](PRIVACY.md) names the one exception.
+
+---
+
+## 6. 📚 RELATED DOCUMENTS
+
+**Using Proton Pass**
+
+- **[→ Install and Sign-In](references/install-and-auth.md)** - setup, step by step
+- **[→ Workflows](references/pass-workflows.md)** - eight tasks from start to finish
+- **[→ Privacy](PRIVACY.md)** - what Proton can see and what stays on your computer
+- **[→ Troubleshooting](references/troubleshooting.md)** - errors and what fixes them
+- **[→ Command Reference](references/command-reference.md)** - every command and flag
+
+**How this packet works**
+
+- **[→ Skill](SKILL.md)** - the rules your agent follows
+- **[→ Router](ROUTER.md)** - how a request finds the right page
+- **[→ Test Playbook](manual-testing-playbook/manual-testing-playbook.md)** - prompts to try, no account needed
+- **[→ Proton Suite](../README.md)** - all five tools

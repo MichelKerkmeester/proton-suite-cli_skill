@@ -7,7 +7,7 @@ trigger_phrases:
   - "skilled-proton-suite leaf routing"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.0.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -45,6 +45,7 @@ The map in section 3 names the two pages a packet needs most. Use it when a runt
 - **"Proton Mail" alone** picks nothing. Ask whether it is for a mail client, which is Bridge, or for a backup, which is Mail Export.
 - **Two products** load two packets in the order the work needs. A mailbox backup that ends up in Drive starts with Mail Export.
 - **"Export" with Proton Pass or Drive** stays with that product. Mail Export handles mail only.
+- **A privacy question without a product** loads no packet. Answer it from [`PRIVACY.md`](PRIVACY.md). With a product, the packet opens its own `PRIVACY.md`.
 - **A VPN of another provider** is not for this hub, and neither is a password manager other than Proton Pass.
 - **Calendar, Contacts, Wallet, Docs, Sheets, Meet, Lumo or Authenticator** have no CLI. Say so from [`cli-landscape.md`](shared/references/cli-landscape.md) and load no packet.
 

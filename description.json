@@ -1,7 +1,7 @@
 {
   "name": "skilled-proton-suite",
   "description": "Routes Proton Pass, Drive, VPN, Mail Bridge and Mail Export work to the packet of the matching official Proton CLI.",
-  "version": "1.0.2.0",
+  "version": "1.0.0.0",
   "importance_tier": "high",
   "keywords": [
     "skilled-proton-suite",

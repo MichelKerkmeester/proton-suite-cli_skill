@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton drive takeout"
   - "proton-drive takeout run"
   - "proton drive offline backup"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Account Takeout (proton-drive takeout run)

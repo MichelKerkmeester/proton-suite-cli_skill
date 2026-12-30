@@ -6,7 +6,7 @@ trigger_phrases:
   - "share item"
   - "pass-cli item share"
   - "proton pass item attachment"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Item sharing and attachments (pass-cli item share / item member / item attachment)

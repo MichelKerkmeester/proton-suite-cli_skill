@@ -6,7 +6,7 @@ trigger_phrases:
   - "pick the proton tool"
   - "which proton packet"
   - "proton suite routing"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Packet Selection

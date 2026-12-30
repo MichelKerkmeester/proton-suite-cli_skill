@@ -6,7 +6,7 @@ trigger_phrases:
   - "protonmail-bridge"
   - "bridge cli"
   - "feature catalog"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proton Mail Bridge: Feature Catalog
@@ -220,3 +220,21 @@ Bridge has no send command in the interactive shell. It exposes a local SMTP ser
 #### Source Files
 
 See [`diagnostics-and-send/local-smtp-send.md`](diagnostics-and-send/local-smtp-send.md) for full implementation and test file listings.
+
+---
+
+## 6. PRIVACY
+
+### Privacy and data protection
+
+#### Description
+
+Explains what Proton can see when you use Proton Mail Bridge, what stays on your computer and what the tool reports.
+
+#### Current Reality
+
+A privacy question loads the privacy page of this packet. It tells apart what Proton promises in its policy and what the source code shows.
+
+#### Source Files
+
+See [`privacy/privacy-and-data-protection.md`](privacy/privacy-and-data-protection.md) for the full behaviour and its sources.

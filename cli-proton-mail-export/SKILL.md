@@ -2,7 +2,7 @@
 name: cli-proton-mail-export
 description: "Back up a Proton mailbox to EML and restore its own backups with proton-mail-export-cli, safely at the prompt."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 <!-- Keywords: proton mail export, proton-mail-export-cli, mailbox backup, export mailbox to eml, restore proton mail backup, proton mail export flags, proton mail export sign in -->
@@ -36,7 +36,7 @@ Keyword triggers: proton mail export, proton-mail-export-cli, backup proton mail
 
 ## 2. SMART ROUTING
 
-Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps the request to one intent and names the pages of that intent.
 
 - One intent loads its own pages only. Two intents that fit equally well load both.
 - When no keyword fits, choose the row in the router table that fits by meaning.
@@ -111,6 +111,7 @@ The agent never types, asks for or stores a secret. The operator types every sec
 - [`references/install-and-auth.md`](./references/install-and-auth.md): downloads, checksum check, sign-in, credential storage, sign-out and uninstall.
 - [`references/export-workflows.md`](./references/export-workflows.md): real tasks from start to end with approval points and result checks.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and every online source difference.
+- [`PRIVACY.md`](./PRIVACY.md): what Proton can see, what is stored where, what the tool reports and how to turn that off.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and file rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
 - [Proton Mail Export support page](https://proton.me/support/proton-mail-export-tool): official product facts and downloads.

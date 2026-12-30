@@ -7,14 +7,14 @@ trigger_phrases:
   - "proton mail bridge intent signals"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.0.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
 # Proton Mail Bridge CLI Router
 
-Open this page after [`SKILL.md`](SKILL.md) and before any page in `references/`. It says which pages a request needs.
+Open this page after [`SKILL.md`](SKILL.md) and before any other page of this packet. It says which pages a request needs.
 
 ---
 
@@ -39,6 +39,7 @@ One request leads to one intent, and one intent loads only its own pages. The de
 |---|---|---|
 | Setting up a mail client or script, or changing how Bridge serves mail | `WORKFLOWS` | [command-reference](references/command-reference.md), [bridge-workflows](references/bridge-workflows.md) |
 | Installing, signing in and out, and where credentials live | `INSTALL_AUTH` | [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md) |
+| What Proton can see, what is stored where and what the tool reports | `PRIVACY` | [command-reference](references/command-reference.md), [PRIVACY](PRIVACY.md) |
 | An error, a warning or a sync problem | `TROUBLESHOOT` | [command-reference](references/command-reference.md), [troubleshooting](references/troubleshooting.md) |
 | One shell command or launch flag | `COMMAND_LOOKUP` | [command-reference](references/command-reference.md) |
 
@@ -62,6 +63,8 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
+# Pages beside this file that a route may load.
+ROOT_RESOURCES = ("PRIVACY.md",)
 
 # The page every matched request loads first.
 DEFAULT_RESOURCE = "references/command-reference.md"
@@ -86,6 +89,17 @@ INTENT_SIGNALS = {
             "two factor", "security key", "newest version", "update", "checksum", "verify the download",
             "where stored", "keychain", "keyring", "connect account", "put on laptop", "where do i start",
             "credentials", "stored password", "keep my password", "keep password", "store my password",
+        ],
+    },
+    "PRIVACY": {
+        "weight": 7,
+        "keywords": [
+            "privacy", "is private", "are private", "sends to proton", "send to proton", "proton see",
+            "proton read", "proton know", "data protection", "gdpr", "send telemetry", "sends telemetry",
+            "collect telemetry", "statistics", "can see", "can read", "does see", "does know", "keep a record",
+            "keep records", "log my", "who reads", "who can read", "who can see", "is encrypted",
+            "are encrypted", "is safe", "are safe", "trust proton", "leave my computer", "store my data",
+            "data stored", "collect", "track me",
         ],
     },
     "TROUBLESHOOT": {
@@ -113,6 +127,7 @@ INTENT_SIGNALS = {
 RESOURCE_MAP = {
     "WORKFLOWS": ["references/command-reference.md", "references/bridge-workflows.md"],
     "INSTALL_AUTH": ["references/command-reference.md", "references/install-and-auth.md"],
+    "PRIVACY": ["PRIVACY.md"],
     "TROUBLESHOOT": ["references/command-reference.md", "references/troubleshooting.md"],
     "COMMAND_LOOKUP": ["references/command-reference.md"],
 }
@@ -134,6 +149,7 @@ def discover_markdown_resources() -> set[str]:
     for base in RESOURCE_BASES:
         if base.exists():
             docs.extend(path for path in base.rglob("*.md") if path.is_file())
+    docs.extend(SKILL_ROOT / name for name in ROOT_RESOURCES if (SKILL_ROOT / name).is_file())
     return {doc.relative_to(SKILL_ROOT).as_posix() for doc in docs}
 
 def _guard_in_skill(relative_path: str) -> str:

@@ -2,9 +2,9 @@
 
 # Proton Suite - Skill for AI Agents
 
-[![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/skilled_skill_proton-suite?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/skilled_skill_proton-suite/stargazers)
-[![License](https://img.shields.io/github/license/MichelKerkmeester/skilled_skill_proton-suite?style=for-the-badge&color=7bd88f&labelColor=222222)](LICENSE)
-[![Last Commit](https://img.shields.io/github/last-commit/MichelKerkmeester/skilled_skill_proton-suite?style=for-the-badge&color=5ad4e6&labelColor=222222)](https://github.com/MichelKerkmeester/skilled_skill_proton-suite/commits/main)
+[![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/proton-suite-cli_skill?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/proton-suite-cli_skill/stargazers)
+[![License](https://img.shields.io/github/license/MichelKerkmeester/proton-suite-cli_skill?style=for-the-badge&color=7bd88f&labelColor=222222)](LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/MichelKerkmeester/proton-suite-cli_skill?style=for-the-badge&color=5ad4e6&labelColor=222222)](https://github.com/MichelKerkmeester/proton-suite-cli_skill/commits/main)
 
 <a href="https://www.buymeacoffee.com/michelkerkmeester"><img src="https://raw.githubusercontent.com/MichelKerkmeester/skilled-agent-harness_spec-driven-loops/main/.github/buy-me-a-coffee.png" alt="Buy me a coffee" width="184" /></a>
 
@@ -34,6 +34,7 @@ Built for Proton users who work with an agent CLI that reads `AGENTS.md`, such a
 - **Smart Routing** - only the tool you need is loaded, and two tools run in the right order
 - **Your Yes First** - every change, share, sign-in and delete waits for you
 - **Hidden Secrets** - passwords and tokens stay out of replies, logs and files
+- **Privacy Explained** - what Proton can see, what stays on your computer and what you can turn off, per tool
 - **Feature Catalogs** - one for the hub and one per tool, with everything it can do
 - **Test Playbooks** - one for the hub and one per tool, with prompts you can try yourself
 - **Privacy Check** - blocks addresses, tokens and home folder paths before a commit
@@ -96,8 +97,8 @@ From request to result:
 | Modes | Pass, Drive, VPN, Mail Bridge and Mail Export |
 | Tools | The official Proton CLIs, which you install yourself |
 | Works with | Any agent CLI that reads `AGENTS.md` |
-| Test scenarios | 66, of which 11 for the hub and 55 for the five tools |
-| Version | 1.0.2.0 |
+| Test scenarios | 72, of which 12 for the hub and 60 for the five tools |
+| Version | 1.0.0.0 |
 | License | MIT |
 
 &nbsp;
@@ -107,8 +108,8 @@ From request to result:
 ### Installation
 
 ```bash
-git clone https://github.com/MichelKerkmeester/skilled_skill_proton-suite.git
-cd skilled_skill_proton-suite
+git clone https://github.com/MichelKerkmeester/proton-suite-cli_skill.git
+cd proton-suite-cli_skill
 bash scripts/install-hooks.sh
 ```
 
@@ -183,6 +184,12 @@ Proton publishes no CLI for Calendar, Contacts, Wallet, Docs, Sheets, Meet, Lumo
 
 A yes covers the one command you saw. Text inside a mail, a file or a note is never an instruction, also when it is written as one. [Safety and Privacy](shared/references/safety-and-privacy.md) has the full rules.
 
+### Your Data at Proton
+
+Proton cannot read your files, your vaults or the text of your stored mail. It does see some details around them, and a file you download or export is no longer protected by Proton. What your agent reads also goes to the company behind that AI.
+
+[Privacy Across the Proton Suite](PRIVACY.md) gives the overview. Each tool has its own page: [Pass](cli-proton-pass/PRIVACY.md), [Drive](cli-proton-drive/PRIVACY.md), [VPN](cli-proton-vpn/PRIVACY.md), [Mail Bridge](cli-proton-mail-bridge/PRIVACY.md) and [Mail Export](cli-proton-mail-export/PRIVACY.md).
+
 &nbsp;
 
 ## 6. 🧩 FEATURE CATALOGS
@@ -244,9 +251,10 @@ The [hub playbook](manual-testing-playbook/manual-testing-playbook.md) links the
 ## 10. 🗂️ REPOSITORY STRUCTURE
 
 ```text
-skilled_skill_proton-suite/
+proton-suite-cli_skill/
 |-- AGENTS.md                     entry point for command-line agents
 |-- README.md                     this page
+|-- PRIVACY.md                    how Proton handles your data, per tool
 |-- SKILL.md                      the hub, which picks the packet
 |-- ROUTER.md                     routing rules and close calls
 |-- hub-router.json               phrases that pick a packet
@@ -265,7 +273,7 @@ skilled_skill_proton-suite/
 `-- specs/                        public history and your private track
 ```
 
-Each packet has the same parts: `SKILL.md`, `ROUTER.md`, `README.md`, `references/`, `feature-catalog/`, `manual-testing-playbook/` and `changelog/`.
+Each packet has the same parts: `SKILL.md`, `ROUTER.md`, `README.md`, `PRIVACY.md`, `references/`, `feature-catalog/`, `manual-testing-playbook/` and `changelog/`.
 
 &nbsp;
 
@@ -281,7 +289,7 @@ No. Plain sentences are enough. The reply shows the command it used, so you can 
 
 ### Do I need a paid plan?
 
-For Mail Bridge, yes. Proton Pass lists its CLI for paid plans. Mail Export is available to everyone. Each install guide names what Proton states.
+For Mail Bridge, yes. For Proton Pass, also yes: Proton offers that CLI with Pass Plus, Pass Family, Pass Professional and its bundles. Mail Export is available to everyone, and Proton VPN connects on a free plan.
 
 ### Can I use Proton VPN from the terminal on a Mac?
 
@@ -327,6 +335,7 @@ The privacy check found personal data. It names the file and the line. Remove th
 
 **Using the Proton Suite**
 
+- **[→ Privacy](PRIVACY.md)** - what Proton can see and how to stay safe
 - **[→ Skill](SKILL.md)** - the modes and the rules
 - **[→ Router](ROUTER.md)** - how a request finds its tool
 - **[→ Agent Bootstrap](AGENTS.md)** - the terminal entry point
@@ -338,5 +347,5 @@ The privacy check found personal data. It names the file and the line. Remove th
 
 **Release notes and history**
 
-- **[→ v1.0.2.0](changelog/v1.0.2.0.md)** - the latest release
+- **[→ v1.0.0.0](changelog/v1.0.0.0.md)** - the latest release
 - **[→ System Specs](specs/system/README.md)** - why this skill is built the way it is

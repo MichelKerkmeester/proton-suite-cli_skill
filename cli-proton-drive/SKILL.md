@@ -2,7 +2,7 @@
 name: cli-proton-drive
 description: "Operates the Proton Drive CLI: files, folders, sharing, photos, albums and takeout with exact flags and risk classes."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.2.0
+version: 1.0.0.0
 ---
 
 <!-- Keywords: proton drive, proton-drive, proton drive cli, upload to proton drive, download from proton drive, proton drive share link, proton drive takeout, proton photos -->
@@ -37,7 +37,7 @@ Keyword triggers: proton drive, proton-drive, proton drive cli, upload to proton
 
 ## 2. SMART ROUTING
 
-Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps the request to one intent and names the pages of that intent.
 
 - One intent loads its own pages only. Two intents that fit equally well load both.
 - When no keyword fits, choose the row in the router table that fits by meaning.
@@ -105,6 +105,7 @@ Always set conflict strategies in scripts because the tool prompts without them.
 - [`references/install-and-auth.md`](./references/install-and-auth.md): install per system, checksum check, sign-in, storage, sign-out and removal.
 - [`references/drive-workflows.md`](./references/drive-workflows.md): end-to-end Drive, sharing, photo and takeout tasks.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and source differences.
+- [`PRIVACY.md`](./PRIVACY.md): what Proton can see, what is stored where, what the tool reports and how to turn that off.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and content rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and its CLI status.
 - [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.

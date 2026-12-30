@@ -5,7 +5,7 @@ trigger_phrases:
   - "select the directory and path rules"
   - "proton mail export directory"
   - "proton-mail-export-cli -d"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Select the directory and path rules (proton-mail-export-cli -d)

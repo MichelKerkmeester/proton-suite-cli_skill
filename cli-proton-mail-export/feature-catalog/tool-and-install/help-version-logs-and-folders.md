@@ -5,7 +5,7 @@ trigger_phrases:
   - "check help, version, logs and folders"
   - "proton mail export help"
   - "proton mail export flags"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Check help, version, logs and folders (proton-mail-export-cli --help)

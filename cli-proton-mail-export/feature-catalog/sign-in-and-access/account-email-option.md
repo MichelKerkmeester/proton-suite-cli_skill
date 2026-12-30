@@ -5,7 +5,7 @@ trigger_phrases:
   - "set the account email"
   - "proton mail export user option"
   - "proton-mail-export-cli -u"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Set the account email (proton-mail-export-cli -u)

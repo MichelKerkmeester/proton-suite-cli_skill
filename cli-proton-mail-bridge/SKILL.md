@@ -2,7 +2,7 @@
 name: cli-proton-mail-bridge
 description: "Controls Proton Mail Bridge: local IMAP and SMTP setup, sign-in, ports and troubleshooting."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 <!-- Keywords: proton mail bridge, protonmail-bridge, proton bridge, bridge cli, proton imap, proton smtp, bridge imap port -->
@@ -35,7 +35,7 @@ Keyword triggers: proton mail bridge, proton bridge, protonmail-bridge, bridge c
 
 ## 2. SMART ROUTING
 
-Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps the request to one intent and names the pages of that intent.
 
 - One intent loads its own pages only. Two intents that fit equally well load both.
 - When no keyword fits, choose the row in the router table that fits by meaning.
@@ -112,6 +112,7 @@ Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the re
 - [`references/install-and-auth.md`](./references/install-and-auth.md): install, signature check, sign-in, storage, environment variables, sign-out and uninstall.
 - [`references/bridge-workflows.md`](./references/bridge-workflows.md): seven end to end tasks with approval points.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and documentation differences.
+- [`PRIVACY.md`](./PRIVACY.md): what Proton can see, what is stored where, what the tool reports and how to turn that off.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and approvals.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): Proton products with and without a CLI.
 - [Proton Mail Bridge download page](https://proton.me/mail/bridge): official download.

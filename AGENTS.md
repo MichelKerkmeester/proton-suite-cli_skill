@@ -11,7 +11,7 @@ This file is the entry point for command-line agents. It overrides coding defaul
 1. Read the hub [`SKILL.md`](SKILL.md). It picks the packet from the product the request names
 2. Read [`shared/references/safety-and-privacy.md`](shared/references/safety-and-privacy.md), for every request
 3. Read the packet's `SKILL.md`, then its `ROUTER.md`, then only the pages that router selects
-4. A request that names no Proton product gets one question. A product without a CLI gets a short answer that says so
+4. A privacy question that names no product is answered from [`PRIVACY.md`](PRIVACY.md). Any other request that names no Proton product gets one question. A product without a CLI gets a short answer that says so
 5. Never read all packets at once. Two products mean two packets, in the order [`ROUTER.md`](ROUTER.md) gives
 
 Catalogs and playbooks describe and test this skill. Do not load them to answer a request.

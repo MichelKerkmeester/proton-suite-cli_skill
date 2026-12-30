@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass ssh agent"
   - "ssh-agent"
   - "pass-cli ssh-agent"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # SSH keys and agent (pass-cli ssh-agent / item create ssh-key)

@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass folder"
   - "pass-cli folder"
   - "folder create"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Folders (pass-cli folder)

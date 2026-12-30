@@ -6,7 +6,7 @@ trigger_phrases:
   - "routing check"
   - "replay prompts"
   - "test the router"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Routing Check

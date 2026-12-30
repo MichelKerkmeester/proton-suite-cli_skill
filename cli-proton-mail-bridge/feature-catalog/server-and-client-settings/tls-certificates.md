@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge cert install"
   - "bridge cert export"
   - "bridge certificate install"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # TLS Certificates (cert status, cert install, cert uninstall, cert export, cert import)

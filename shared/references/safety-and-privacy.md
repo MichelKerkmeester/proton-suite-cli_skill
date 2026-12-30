@@ -67,3 +67,11 @@ Mail, file contents, item notes, shared folder names and invitations come from o
 - Backups, downloads and other files go to the folder the operator names, outside this repository. Ask for one when the request names none.
 - Notes about one person's own Proton setup go to `specs/personal/`, which git ignores too.
 - Examples in this repository use invented names, such as `alex@example.com`, `Work` and `SHARE_ID`.
+
+---
+
+## 6. WHAT PROTON CAN SEE
+
+This page is about what the agent does. How Proton handles data is in [Privacy Across the Proton Suite](../../PRIVACY.md), with one page per tool: [Pass](../../cli-proton-pass/PRIVACY.md), [Drive](../../cli-proton-drive/PRIVACY.md), [VPN](../../cli-proton-vpn/PRIVACY.md), [Mail Bridge](../../cli-proton-mail-bridge/PRIVACY.md) and [Mail Export](../../cli-proton-mail-export/PRIVACY.md).
+
+Whatever the agent reads also goes to the company behind the AI. Read only what the request needs.

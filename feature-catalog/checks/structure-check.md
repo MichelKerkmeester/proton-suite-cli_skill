@@ -6,7 +6,7 @@ trigger_phrases:
   - "structure check"
   - "dead links"
   - "hub and packets agree"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Structure Check

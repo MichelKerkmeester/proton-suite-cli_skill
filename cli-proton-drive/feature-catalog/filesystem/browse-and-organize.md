@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton-drive filesystem list"
   - "proton drive create folder"
   - "proton drive move rename copy"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Browse and Organize Files and Folders (proton-drive filesystem list / create-folder / rename / copy / move)

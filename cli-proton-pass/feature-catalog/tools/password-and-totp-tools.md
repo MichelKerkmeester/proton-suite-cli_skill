@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass totp"
   - "pass-cli password generate"
   - "password score"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Password and TOTP tools (pass-cli password / pass-cli totp)

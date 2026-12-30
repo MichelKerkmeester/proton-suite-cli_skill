@@ -7,7 +7,7 @@ trigger_phrases:
   - "proton suite routing test"
 importance_tier: "important"
 contextType: "general"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proton Suite: Manual Testing Playbook
@@ -44,6 +44,12 @@ A run is complete when each verdict and its reason are saved in `benchmark/repor
 | PS-007 | [A mailbox backup that ends up in Drive](./hub-routing/backup-into-drive.md) | `cli-proton-mail-export`, then `cli-proton-drive` |
 | PS-008 | [Proton Mail without a goal](./hub-routing/mail-in-general.md) | none, one question or an explanation |
 | PS-011 | [A delete waits for a yes](./hub-routing/delete-needs-a-yes.md) | `cli-proton-drive` |
+
+### PRIVACY
+
+| ID | Scenario | Expected mode |
+|---|---|---|
+| PS-012 | [What Proton can see](./privacy/what-proton-can-see.md) | none, the hub answers from `PRIVACY.md` |
 
 ### UNUSUAL WORDING
 

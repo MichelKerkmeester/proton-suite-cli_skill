@@ -6,7 +6,7 @@ trigger_phrases:
   - "protonvpn connect"
   - "protonvpn disconnect"
   - "protonvpn status"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Connect and monitor the VPN (protonvpn connect, disconnect, status)

@@ -16,7 +16,7 @@ expected_leaf_resources:
     leaf_resource_id: "references/install-and-auth.md"
   - workflow_mode: "cli-proton-pass"
     leaf_resource_id: "references/command-reference.md"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # PASS-007 -- Sign in on a new laptop

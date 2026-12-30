@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton secret handling"
   - "hide a password"
   - "never print a token"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Secret Handling

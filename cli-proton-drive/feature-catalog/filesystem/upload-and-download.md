@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton-drive filesystem upload"
   - "proton-drive filesystem download"
   - "proton drive conflict strategy"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Upload and Download (proton-drive filesystem upload / download)

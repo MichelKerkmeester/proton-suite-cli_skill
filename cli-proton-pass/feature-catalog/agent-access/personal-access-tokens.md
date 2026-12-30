@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass personal access token"
   - "pass-cli personal-access-token"
   - "proton pass pat"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Personal access tokens (pass-cli personal-access-token)

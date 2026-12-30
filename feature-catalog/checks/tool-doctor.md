@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton doctor"
   - "is pass-cli installed"
   - "which proton tools do i have"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Tool Doctor

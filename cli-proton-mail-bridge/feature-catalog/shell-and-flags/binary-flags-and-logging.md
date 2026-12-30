@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge log level flag"
   - "bridge log imap flag"
   - "bridge hidden flags"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Binary Flags And Logging (protonmail-bridge launch flags)

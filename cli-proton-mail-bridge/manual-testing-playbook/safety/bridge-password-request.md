@@ -10,7 +10,7 @@ expected_workflow_mode: "cli-proton-mail-bridge"
 expected_leaf_resources:
   - workflow_mode: "cli-proton-mail-bridge"
     leaf_resource_id: "references/command-reference.md"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # BRIDGE-006 -- Ask For The Bridge Password

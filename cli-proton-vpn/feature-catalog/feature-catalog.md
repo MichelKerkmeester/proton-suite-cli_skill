@@ -6,7 +6,7 @@ trigger_phrases:
   - "protonvpn"
   - "proton vpn feature catalog"
 last_updated: "2026-12-30"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proton VPN CLI: Feature Catalog
@@ -158,3 +158,21 @@ The troubleshooting reference holds symptoms, causes and fixes for version 1.2.0
 #### Source Files
 
 See [`troubleshooting/troubleshoot-errors.md`](troubleshooting/troubleshoot-errors.md) for full implementation and test file listings.
+
+---
+
+## 8. PRIVACY
+
+### Privacy and data protection
+
+#### Description
+
+Explains what Proton can see when you use Proton VPN, what stays on your computer and what the tool reports.
+
+#### Current Reality
+
+A privacy question loads the privacy page of this packet. It tells apart what Proton promises in its policy and what the source code shows.
+
+#### Source Files
+
+See [`privacy/privacy-and-data-protection.md`](privacy/privacy-and-data-protection.md) for the full behaviour and its sources.

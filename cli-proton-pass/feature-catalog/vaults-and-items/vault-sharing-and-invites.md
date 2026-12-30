@@ -6,7 +6,7 @@ trigger_phrases:
   - "share vault"
   - "proton pass invite"
   - "pass-cli vault share"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Vault sharing and invites (pass-cli vault share / vault member / invite)

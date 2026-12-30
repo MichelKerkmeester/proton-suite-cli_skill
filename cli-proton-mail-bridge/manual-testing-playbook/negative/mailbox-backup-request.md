@@ -8,7 +8,7 @@ expected_resources:
   - "cli-proton-mail-export/SKILL.md"
 expected_workflow_mode: "cli-proton-mail-export"
 expected_leaf_resources: []
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # BRIDGE-009 -- Mailbox Backup Request

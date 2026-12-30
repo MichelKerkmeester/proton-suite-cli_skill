@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton vpn cli troubleshooting"
   - "proton vpn not connecting"
   - "proton vpn error fix"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Troubleshoot errors and tool differences (protonvpn failures)

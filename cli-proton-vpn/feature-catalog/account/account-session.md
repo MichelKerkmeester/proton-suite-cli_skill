@@ -6,7 +6,7 @@ trigger_phrases:
   - "protonvpn signout"
   - "protonvpn info"
   - "proton vpn sign out"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Manage the account session (protonvpn info, protonvpn signout)

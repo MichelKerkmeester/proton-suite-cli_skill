@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton calendar cli"
   - "proton product without cli"
   - "proton cli landscape"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Products Without A CLI

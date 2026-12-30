@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass login"
   - "pass-cli login"
   - "proton pass session lock"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Sign-in and session lock (pass-cli login / logout / info / session)

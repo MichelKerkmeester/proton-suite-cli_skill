@@ -6,7 +6,7 @@ trigger_phrases:
   - "protonvpn countries list"
   - "protonvpn cities list"
   - "protonvpn servers"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Discover servers and locations (protonvpn countries list, cities list, servers)

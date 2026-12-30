@@ -7,7 +7,7 @@ trigger_phrases:
   - "protonmail-bridge --cli"
   - "protonmail-bridge --version"
   - "bridge shell welcome banner"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Launch And Shell Entry (protonmail-bridge --cli, --version, --help)

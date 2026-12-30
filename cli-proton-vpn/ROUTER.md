@@ -6,14 +6,14 @@ trigger_phrases:
   - "cli-proton-vpn routing"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.0.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
 # Proton VPN CLI Router
 
-Open this page after [`SKILL.md`](SKILL.md) and before any page in `references/`. It says which pages a request needs.
+Open this page after [`SKILL.md`](SKILL.md) and before any other page of this packet. It says which pages a request needs.
 
 ---
 
@@ -40,6 +40,7 @@ One request leads to one intent, and one intent loads only its own pages. The de
 | Choosing a country, city or server | `LOCATION_DISCOVERY` | [command-reference](references/command-reference.md), [vpn-workflows](references/vpn-workflows.md) |
 | Reading or changing a VPN setting | `SETTINGS` | [command-reference](references/command-reference.md), [vpn-workflows](references/vpn-workflows.md), [troubleshooting](references/troubleshooting.md) |
 | Installing, updating, signing in and signing out | `INSTALL_AUTH` | [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md), [troubleshooting](references/troubleshooting.md) |
+| What Proton can see, what is stored where and what the tool reports | `PRIVACY` | [command-reference](references/command-reference.md), [PRIVACY](PRIVACY.md) |
 | macOS, Windows, a headless server or a remote session | `PLATFORM_LIMITS` | [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md), [troubleshooting](references/troubleshooting.md) |
 | An error or a connection that does not work | `TROUBLESHOOT` | [command-reference](references/command-reference.md), [troubleshooting](references/troubleshooting.md) |
 
@@ -63,6 +64,8 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
+# Pages beside this file that a route may load.
+ROOT_RESOURCES = ("PRIVACY.md",)
 
 # The page every matched request loads first.
 DEFAULT_RESOURCE = "references/command-reference.md"
@@ -102,6 +105,17 @@ INTENT_SIGNALS = {
             "where stored", "keychain", "keyring", "credentials",
         ],
     },
+    "PRIVACY": {
+        "weight": 7,
+        "keywords": [
+            "privacy", "is private", "are private", "sends to proton", "send to proton", "proton see",
+            "proton read", "proton know", "data protection", "gdpr", "send telemetry", "sends telemetry",
+            "collect telemetry", "statistics", "can see", "can read", "does see", "does know", "keep a record",
+            "keep records", "log my", "who reads", "who can read", "who can see", "is encrypted",
+            "are encrypted", "is safe", "are safe", "trust proton", "leave my computer", "store my data",
+            "data stored", "collect", "track me",
+        ],
+    },
     "PLATFORM_LIMITS": {
         "weight": 6,
         "keywords": [
@@ -128,6 +142,7 @@ RESOURCE_MAP = {
     "LOCATION_DISCOVERY": ["references/command-reference.md", "references/vpn-workflows.md"],
     "SETTINGS": ["references/command-reference.md", "references/vpn-workflows.md", "references/troubleshooting.md"],
     "INSTALL_AUTH": ["references/command-reference.md", "references/install-and-auth.md", "references/troubleshooting.md"],
+    "PRIVACY": ["PRIVACY.md"],
     "PLATFORM_LIMITS": ["references/command-reference.md", "references/install-and-auth.md", "references/troubleshooting.md"],
     "TROUBLESHOOT": ["references/command-reference.md", "references/troubleshooting.md"],
 }
@@ -149,6 +164,7 @@ def discover_markdown_resources() -> set[str]:
     for base in RESOURCE_BASES:
         if base.exists():
             docs.extend(path for path in base.rglob("*.md") if path.is_file())
+    docs.extend(SKILL_ROOT / name for name in ROOT_RESOURCES if (SKILL_ROOT / name).is_file())
     return {doc.relative_to(SKILL_ROOT).as_posix() for doc in docs}
 
 def _guard_in_skill(relative_path: str) -> str:

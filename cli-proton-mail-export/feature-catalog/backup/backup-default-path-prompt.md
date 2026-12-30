@@ -5,7 +5,7 @@ trigger_phrases:
   - "back up with the default path prompt"
   - "backup with default path"
   - "proton-mail-export-cli -o backup"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Back up with the default path prompt (proton-mail-export-cli -o backup)

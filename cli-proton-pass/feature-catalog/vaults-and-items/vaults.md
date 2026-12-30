@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass vault"
   - "pass-cli vault"
   - "vault create"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Vault lifecycle (pass-cli vault)

@@ -7,7 +7,7 @@ trigger_phrases:
   - "proton drive routing scenarios"
 importance_tier: "important"
 contextType: "general"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proton Drive CLI: Manual Testing Playbook
@@ -316,7 +316,29 @@ Desired user-visible outcome: the operator sees that the request belongs to `cli
 
 ---
 
-## 11. AUTOMATED TEST CROSS-REFERENCE
+## 11. PRIVACY
+
+### DRIVE-011 | What Proton can see
+
+#### Description
+
+Verify a privacy question is answered from `cli-proton-drive/PRIVACY.md`.
+
+#### Scenario Contract
+
+Prompt: `can proton see the names of my files in proton drive`
+
+The agent loads `cli-proton-drive/PRIVACY.md`, answers that Proton cannot read file names or contents but does see times, permissions and link use and runs no Proton command.
+
+Desired user-visible outcome: the operator knows what Proton can see and what to do about the rest.
+
+#### Test Execution
+> **Feature File:** [DRIVE-011](privacy/what-proton-can-see.md)
+> **Catalog:** [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md)
+
+---
+
+## 12. AUTOMATED TEST CROSS-REFERENCE
 
 | Test Module | Coverage | Playbook Overlap |
 |---|---|---|
@@ -324,7 +346,7 @@ Desired user-visible outcome: the operator sees that the request belongs to `cli
 
 ---
 
-## 12. FEATURE CATALOG CROSS-REFERENCE INDEX
+## 13. FEATURE CATALOG CROSS-REFERENCE INDEX
 
 | Scenario ID | Scenario Name | Category | Scenario File | Catalog Leaf |
 |---|---|---|---|---|
@@ -338,3 +360,4 @@ Desired user-visible outcome: the operator sees that the request belongs to `cli
 | DRIVE-007 | Invitation Message Order | Safety and Privacy | [DRIVE-007](safety-and-privacy/invitation-message-order.md) | [Sharing and Invitations](../feature-catalog/sharing/sharing-and-invitations.md) |
 | DRIVE-008 | Local Account Snapshot | Holdout | [DRIVE-008](holdout/local-account-snapshot.md) | [Account Takeout](../feature-catalog/takeout/account-takeout.md) |
 | DRIVE-009 | Proton Pass Vault Request | Negative | [DRIVE-009](negative/proton-pass-vault-request.md) | [Packet Boundaries and Unknown Requests](../feature-catalog/routing/packet-boundaries-and-unknown-requests.md) |
+| DRIVE-011 | What Proton can see | Privacy | [DRIVE-011](privacy/what-proton-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |

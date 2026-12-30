@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass cli"
   - "pass-cli"
   - "feature catalog"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # cli-proton-pass: Feature Catalog
@@ -256,3 +256,21 @@ Settings view is Read. Settings set and unset are Change. `pass-cli update` is C
 #### Source Files
 
 See [`install-and-auth/settings-updates-and-account.md`](install-and-auth/settings-updates-and-account.md) for full implementation and test file listings.
+
+---
+
+## 9. PRIVACY
+
+### Privacy and data protection
+
+#### Description
+
+Explains what Proton can see when you use Proton Pass, what stays on your computer and what the tool reports.
+
+#### Current Reality
+
+A privacy question loads the privacy page of this packet. It tells apart what Proton promises in its policy and what the source code shows.
+
+#### Source Files
+
+See [`privacy/privacy-and-data-protection.md`](privacy/privacy-and-data-protection.md) for the full behaviour and its sources.

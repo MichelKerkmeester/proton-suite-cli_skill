@@ -2,7 +2,7 @@
 name: cli-proton-pass
 description: "Use Proton Pass from the terminal: agent tokens, secret injection and vault management with pass-cli."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.2.0
+version: 1.0.0.0
 ---
 
 <!-- Keywords: proton pass, pass-cli, proton pass cli, proton pass vault, proton pass secret, proton pass agent token, proton pass inject, proton pass run, proton pass ssh agent, proton pass login -->
@@ -37,7 +37,7 @@ Keyword triggers: proton pass, pass-cli, proton pass cli, proton pass vault, pro
 
 ## 2. SMART ROUTING
 
-Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps the request to one intent and names the pages of that intent.
 
 - One intent loads its own pages only. Two intents that fit equally well load both.
 - When no keyword fits, choose the row in the router table that fits by meaning.
@@ -126,6 +126,7 @@ Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the re
 - [`references/install-and-auth.md`](./references/install-and-auth.md): install per system, checksum check, sign-in, credential storage, environment variables, sign-out and uninstall.
 - [`references/pass-workflows.md`](./references/pass-workflows.md): eight tasks from start to end with approval points and result checks.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and every documentation difference found.
+- [`PRIVACY.md`](./PRIVACY.md): what Proton can see, what is stored where, what the tool reports and how to turn that off.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secret handling and file rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
 - [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.

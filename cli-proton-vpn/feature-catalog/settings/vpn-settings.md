@@ -7,7 +7,7 @@ trigger_phrases:
   - "protonvpn config set"
   - "proton vpn kill switch"
   - "netshield"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Review and change VPN settings (protonvpn config list, config set)

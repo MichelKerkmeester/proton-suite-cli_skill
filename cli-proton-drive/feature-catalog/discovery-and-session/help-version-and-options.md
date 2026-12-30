@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton-drive help"
   - "proton-drive version"
   - "proton drive cli options"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Help, Version and Options (proton-drive help / version)

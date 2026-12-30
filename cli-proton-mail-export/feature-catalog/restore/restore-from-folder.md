@@ -5,7 +5,7 @@ trigger_phrases:
   - "restore from a named folder"
   - "restore proton mail backup"
   - "proton-mail-export-cli -o restore -d"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Restore from a named folder (proton-mail-export-cli -o restore -d)

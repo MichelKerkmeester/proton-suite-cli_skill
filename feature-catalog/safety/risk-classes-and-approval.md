@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton approval rules"
   - "proton risk classes"
   - "ask before delete"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Risk Classes And Approval

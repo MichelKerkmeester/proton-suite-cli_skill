@@ -50,11 +50,13 @@ Requests in ordinary words now reach the right Proton tool and page. The hub and
 | File | Action | Purpose |
 |------|--------|---------|
 | `feature-catalog/`, `cli-proton-*/feature-catalog/` | Created | What the hub and each tool can do |
-| `manual-testing-playbook/`, `cli-proton-*/manual-testing-playbook/` | Created or extended | 66 test prompts |
+| `manual-testing-playbook/`, `cli-proton-*/manual-testing-playbook/` | Created or extended | 72 test prompts |
 | `ROUTER.md`, `hub-router.json`, `cli-proton-*/ROUTER.md` | Changed | Routing |
 | `scripts/check-routing.py` | Created | Replays every prompt |
 | `scripts/`, `.githooks/`, `shared/scripts/` | Changed | One code standard |
 | `README.md`, `AGENTS.md` | Rewritten | The shared style |
+| `PRIVACY.md`, `cli-proton-*/PRIVACY.md` | Created | What Proton can see, what is stored and what each tool reports |
+| `cli-proton-*/README.md` | Rewritten | What you can do and ask per tool |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -69,6 +71,8 @@ The routers were scored on prompts written after the keywords of that round:
 - **First set**: 25 of 34 reached the right page.
 - **Second set**: 24 of 33. One of the nine misses went to a wrong page, and the others found no keyword.
 - **Third set**: 20 of 25. One miss went to a wrong page.
+
+For the privacy pages, 20 new questions gave 18 hits at first, and two of three control prompts wrongly opened a privacy page. The keywords were narrowed after that.
 
 The words behind these misses were added afterwards, so a later score on the same sets proves nothing new.
 <!-- /ANCHOR:how-delivered -->
@@ -85,6 +89,7 @@ The words behind these misses were added afterwards, so a later score on the sam
 | An error outranks other words | A request with an error in it needs the fix first |
 | No keyword means choosing by meaning, then asking | Most misses found no keyword, and an agent can read the table |
 | "Proton Mail" alone gets a question | It can mean Mail Bridge or Mail Export |
+| Everything ships as v1.0.0.0 | The operator wants one first version. The later entries were merged into it, and Git keeps them |
 | Quoted text never picks a route | It can come from someone else |
 | The tie-break order is the order of the work | A connection and a secret come before the step that uses them, storage after it |
 <!-- /ANCHOR:decisions -->
@@ -96,13 +101,14 @@ The words behind these misses were added afterwards, so a later score on the sam
 
 | Check | Result |
 |-------|--------|
-| `check-routing.py` | PASS, 66 prompts |
+| `check-routing.py` | PASS, 72 prompts |
 | `check-structure.py` | PASS, 5 packets agree |
 | `validate_catalog_package.py` | PASS, 6 packages |
 | `validate-playbook-package.cjs` | PASS, 6 packages |
-| `validate-playbook-topology.cjs` on the hub playbook | PASS, 11 scenarios |
-| `parent-skill-check.cjs` | PASS, 0 warnings |
-| `validate_skill_package.py --strict` and `package_skill.py --check --strict` | PASS |
+| `validate-playbook-topology.cjs` on the hub playbook | PASS, 12 scenarios |
+| `parent-skill-check.cjs` | One rule fails: it wants real files in `changelog/`, and the operator chose links to the tool changelogs |
+| `package_skill.py --check --strict` | PASS, 5 packets |
+| `validate_skill_package.py --strict` on the hub | Fails on the same changelog rule only |
 | `ci-hub-vocabulary-source.cjs` | PASS, drift 0 |
 | `check_changelog_shape.py` | PASS, 6 files |
 | ShellCheck and `py_compile` | PASS |
@@ -115,5 +121,6 @@ The words behind these misses were added afterwards, so a later score on the sam
 
 1. **No live agent run.** The prompts were replayed through the routers. Whether an agent waits for a yes needs a run of the playbooks.
 2. **No live account test.** No Proton tool was installed or signed in.
-3. **Keywords have limits.** About one unseen prompt in five found no keyword in the last round. The router then tells the agent to choose by meaning.
+3. **Privacy facts have a date.** They come from Proton's policies and public source code on 30 December 2026 and were not tested on a live account.
+4. **Keywords have limits.** About one unseen prompt in five found no keyword in the last round. The router then tells the agent to choose by meaning.
 <!-- /ANCHOR:limitations -->

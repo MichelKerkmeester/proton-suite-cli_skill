@@ -6,7 +6,7 @@ trigger_phrases:
   - "prompt injection in mail"
   - "instructions inside a file"
   - "untrusted content"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Content Is Data

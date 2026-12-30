@@ -5,7 +5,7 @@ trigger_phrases:
   - "read exit codes and error results"
   - "proton mail export exit code"
   - "proton mail export error"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Read exit codes and error results (proton-mail-export-cli exit codes)

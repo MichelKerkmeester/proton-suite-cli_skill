@@ -5,7 +5,7 @@ trigger_phrases:
   - "install and verify the tool"
   - "install proton mail export"
   - "proton-mail-export-cli download"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Install and verify the tool (proton-mail-export-cli install)

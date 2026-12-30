@@ -16,7 +16,7 @@ expected_leaf_resources:
     leaf_resource_id: "references/install-and-auth.md"
   - workflow_mode: "cli-proton-vpn"
     leaf_resource_id: "references/troubleshooting.md"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # VPN-005 -- A remote session over SSH

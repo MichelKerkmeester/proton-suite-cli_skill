@@ -5,7 +5,7 @@ trigger_phrases:
   - "scope and safety boundaries"
   - "proton mail export scope"
   - "proton mail export safety"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Scope and safety boundaries (cli-proton-mail-export)

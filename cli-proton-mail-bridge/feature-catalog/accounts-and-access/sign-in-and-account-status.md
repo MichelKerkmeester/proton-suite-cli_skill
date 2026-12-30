@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge login command"
   - "bridge list accounts"
   - "bridge info command"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Sign-In And Account Status (login, list, info)

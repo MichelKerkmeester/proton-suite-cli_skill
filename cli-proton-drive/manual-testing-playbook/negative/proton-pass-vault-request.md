@@ -8,7 +8,7 @@ expected_resources:
   - "cli-proton-pass/SKILL.md"
 expected_workflow_mode: "cli-proton-pass"
 expected_leaf_resources: []
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # DRIVE-009 -- Proton Pass Vault Request

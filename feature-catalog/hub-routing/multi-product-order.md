@@ -6,7 +6,7 @@ trigger_phrases:
   - "two proton tools"
   - "proton backup to drive"
   - "ordered bundle"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Multi-Product Order

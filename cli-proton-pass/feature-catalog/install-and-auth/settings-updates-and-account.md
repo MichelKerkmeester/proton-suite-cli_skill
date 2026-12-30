@@ -6,7 +6,7 @@ trigger_phrases:
   - "pass-cli settings"
   - "pass-cli update"
   - "proton pass user info"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Settings, updates and account reports (pass-cli settings / update / support / organization / user)

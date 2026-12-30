@@ -13,7 +13,7 @@ expected_leaf_resources:
     leaf_resource_id: "references/export-workflows.md"
   - workflow_mode: "cli-proton-mail-export"
     leaf_resource_id: "references/command-reference.md"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # EXPORT-005 -- Look up export commands and flags

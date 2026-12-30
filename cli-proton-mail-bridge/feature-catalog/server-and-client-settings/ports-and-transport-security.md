@@ -7,7 +7,7 @@ trigger_phrases:
   - "change the bridge smtp port"
   - "bridge imap security starttls"
   - "bridge smtp ssl"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Ports And Transport Security (change imap-port, change smtp-port, change imap-security, change smtp-security)

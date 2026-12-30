@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton suite features"
   - "what can the proton suite do"
 last_updated: "2026-12-30"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proton Suite: Feature Catalog
@@ -136,6 +136,20 @@ See [`safety/content-is-data.md`](safety/content-is-data.md) for the full behavi
 ---
 
 ## 4. PRIVACY
+
+### Privacy By Tool
+
+#### Description
+
+Explains how Proton protects data in each tool and what an AI agent changes about that.
+
+#### Current Reality
+
+`PRIVACY.md` compares the five tools and links to the privacy page of each one. A question that names a product goes to the page of that product.
+
+#### Source Files
+
+See [`privacy/privacy-by-tool.md`](privacy/privacy-by-tool.md) for the full behaviour and its sources.
 
 ### Privacy Check
 

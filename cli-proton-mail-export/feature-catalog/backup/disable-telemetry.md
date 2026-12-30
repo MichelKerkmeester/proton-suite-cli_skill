@@ -5,7 +5,7 @@ trigger_phrases:
   - "disable anonymous telemetry"
   - "proton mail export telemetry"
   - "proton-mail-export-cli -k"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Disable anonymous telemetry (proton-mail-export-cli -k)

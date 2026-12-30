@@ -16,7 +16,7 @@ expected_leaf_resources:
     leaf_resource_id: "references/command-reference.md"
   - workflow_mode: "cli-proton-mail-export"
     leaf_resource_id: "references/troubleshooting.md"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # EXPORT-002 -- Restore from a named folder

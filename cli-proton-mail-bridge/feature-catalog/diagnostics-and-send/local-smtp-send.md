@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge smtp send"
   - "proton mail bridge send"
   - "local smtp server send"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Local SMTP Send (local SMTP server)

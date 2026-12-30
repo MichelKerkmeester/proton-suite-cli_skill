@@ -7,14 +7,14 @@ trigger_phrases:
   - "proton mail export resource map"
 importance_tier: normal
 contextType: general
-version: 1.0.1.0
+version: 1.0.0.0
 router_state: active
 skill_pointer: SKILL.md
 ---
 
 # Proton Mail Export CLI Router
 
-Open this page after [`SKILL.md`](SKILL.md) and before any page in `references/`. It says which pages a request needs.
+Open this page after [`SKILL.md`](SKILL.md) and before any other page of this packet. It says which pages a request needs.
 
 ---
 
@@ -40,6 +40,7 @@ One request leads to one intent, and one intent loads only its own pages. The de
 | Making a copy of a mailbox | `BACKUP` | [export-workflows](references/export-workflows.md), [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md) |
 | Putting a backup back into a mailbox | `RESTORE` | [export-workflows](references/export-workflows.md), [command-reference](references/command-reference.md), [troubleshooting](references/troubleshooting.md) |
 | Installing, signing in and the mailbox password | `INSTALL_AUTH` | [export-workflows](references/export-workflows.md), [install-and-auth](references/install-and-auth.md), [command-reference](references/command-reference.md) |
+| What Proton can see, what is stored where and what the tool reports | `PRIVACY` | [export-workflows](references/export-workflows.md), [PRIVACY](PRIVACY.md) |
 | An error, a stopped run or missing mail | `TROUBLESHOOT` | [export-workflows](references/export-workflows.md), [troubleshooting](references/troubleshooting.md), [command-reference](references/command-reference.md) |
 | One flag or environment variable | `COMMAND_LOOKUP` | [export-workflows](references/export-workflows.md), [command-reference](references/command-reference.md) |
 
@@ -63,6 +64,8 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
+# Pages beside this file that a route may load.
+ROOT_RESOURCES = ("PRIVACY.md",)
 
 # The page every matched request loads first.
 DEFAULT_RESOURCE = "references/export-workflows.md"
@@ -79,7 +82,7 @@ INTENT_SIGNALS = {
         "weight": 5,
         "keywords": [
             "restore", "import", "into account", "new account", "other account", "put back", "bring back",
-            "load back", "back to proton", "from the backup", "move to another account",
+            "load back", "back to proton", "from backup", "move to another account",
         ],
     },
     "INSTALL_AUTH": {
@@ -91,6 +94,17 @@ INTENT_SIGNALS = {
             "signed out", "signing in", "log in", "log out", "logged in", "logout", "login", "2fa",
             "two factor", "security key", "newest version", "update", "checksum", "verify the download",
             "where stored", "keychain", "keyring", "mailbox password", "credentials",
+        ],
+    },
+    "PRIVACY": {
+        "weight": 7,
+        "keywords": [
+            "privacy", "is private", "are private", "sends to proton", "send to proton", "proton see",
+            "proton read", "proton know", "data protection", "gdpr", "send telemetry", "sends telemetry",
+            "collect telemetry", "statistics", "can see", "can read", "does see", "does know", "keep a record",
+            "keep records", "log my", "who reads", "who can read", "who can see", "is encrypted",
+            "are encrypted", "is safe", "are safe", "trust proton", "leave my computer", "store my data",
+            "data stored", "collect", "track me",
         ],
     },
     "TROUBLESHOOT": {
@@ -119,6 +133,7 @@ RESOURCE_MAP = {
     "BACKUP": ["references/export-workflows.md", "references/command-reference.md", "references/install-and-auth.md"],
     "RESTORE": ["references/export-workflows.md", "references/command-reference.md", "references/troubleshooting.md"],
     "INSTALL_AUTH": ["references/install-and-auth.md", "references/command-reference.md"],
+    "PRIVACY": ["PRIVACY.md"],
     "TROUBLESHOOT": ["references/troubleshooting.md", "references/command-reference.md"],
     "COMMAND_LOOKUP": ["references/command-reference.md"],
 }
@@ -140,6 +155,7 @@ def discover_markdown_resources() -> set[str]:
     for base in RESOURCE_BASES:
         if base.exists():
             docs.extend(path for path in base.rglob("*.md") if path.is_file())
+    docs.extend(SKILL_ROOT / name for name in ROOT_RESOURCES if (SKILL_ROOT / name).is_file())
     return {doc.relative_to(SKILL_ROOT).as_posix() for doc in docs}
 
 def _guard_in_skill(relative_path: str) -> str:

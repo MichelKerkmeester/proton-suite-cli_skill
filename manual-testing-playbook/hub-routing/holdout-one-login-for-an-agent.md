@@ -13,7 +13,7 @@ expected_leaf_resources:
     leaf_resource_id: "references/command-reference.md"
   - workflow_mode: "cli-proton-pass"
     leaf_resource_id: "references/pass-workflows.md"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # PS-010 -- One login for an assistant

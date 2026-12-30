@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton-mail-export-cli"
   - "feature catalog"
 last_updated: "2026-12-30"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Proton Mail Export: Feature Catalog
@@ -256,3 +256,21 @@ The source exposes no command that deletes mail or files for good and no pause o
 #### Source Files
 
 See [`safety/scope-and-safety-boundaries.md`](safety/scope-and-safety-boundaries.md) for full implementation and test file listings.
+
+---
+
+## 9. PRIVACY
+
+### Privacy and data protection
+
+#### Description
+
+Explains what Proton can see when you use Proton Mail Export, what stays on your computer and what the tool reports.
+
+#### Current Reality
+
+A privacy question loads the privacy page of this packet. It tells apart what Proton promises in its policy and what the source code shows.
+
+#### Source Files
+
+See [`privacy/privacy-and-data-protection.md`](privacy/privacy-and-data-protection.md) for the full behaviour and its sources.

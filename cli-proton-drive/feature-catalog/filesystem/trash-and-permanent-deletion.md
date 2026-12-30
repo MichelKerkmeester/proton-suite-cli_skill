@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton-drive filesystem trash"
   - "proton drive delete for good"
   - "proton-drive filesystem empty-trash"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Trash and Permanent Deletion (proton-drive filesystem trash / restore / delete / empty-trash)

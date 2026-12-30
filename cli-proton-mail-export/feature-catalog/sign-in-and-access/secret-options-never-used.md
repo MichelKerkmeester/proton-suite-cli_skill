@@ -5,7 +5,7 @@ trigger_phrases:
   - "never use secret options"
   - "proton mail export password flag"
   - "proton-mail-export-cli -p -m -t"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Never use secret options (proton-mail-export-cli -p, -m, -t)

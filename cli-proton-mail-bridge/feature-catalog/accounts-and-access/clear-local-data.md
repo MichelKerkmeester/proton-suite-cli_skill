@@ -7,7 +7,7 @@ trigger_phrases:
   - "bridge clear everything"
   - "reset proton mail bridge"
   - "bridge factory reset"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Clear Local Data (clear accounts, clear everything)

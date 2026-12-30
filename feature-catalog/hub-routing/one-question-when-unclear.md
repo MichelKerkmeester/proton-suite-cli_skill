@@ -6,7 +6,7 @@ trigger_phrases:
   - "unclear proton request"
   - "proton mail question"
   - "no default mode"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # One Question When Unclear

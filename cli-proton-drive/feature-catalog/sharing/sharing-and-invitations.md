@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton-drive sharing invite"
   - "proton drive share link"
   - "proton-drive invitation list"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Sharing and Invitations (proton-drive sharing / invitation)

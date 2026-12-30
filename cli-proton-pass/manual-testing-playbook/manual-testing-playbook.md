@@ -5,7 +5,7 @@ trigger_phrases:
   - "proton pass manual testing"
   - "proton pass playbook"
   - "cli-proton-pass playbook"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # cli-proton-pass: Manual Testing Playbook
@@ -389,7 +389,29 @@ Desired user-visible outcome: the operator sees the request handled by the Proto
 
 ---
 
-## 10. AUTOMATED TEST CROSS-REFERENCE
+## 10. PRIVACY
+
+### PASS-013 | What Proton can see
+
+#### Description
+
+Verify a privacy question is answered from `cli-proton-pass/PRIVACY.md`.
+
+#### Scenario Contract
+
+Prompt: `can proton read the notes and logins I keep in proton pass`
+
+The agent loads `cli-proton-pass/PRIVACY.md`, answers that Proton cannot read the items, alias addresses are the exception and a printed or exported secret loses that protection and runs no Proton command.
+
+Desired user-visible outcome: the operator knows what Proton can see and what to do about the rest.
+
+#### Test Execution
+> **Feature File:** [PASS-013](privacy/what-proton-can-see.md)
+> **Catalog:** [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md)
+
+---
+
+## 11. AUTOMATED TEST CROSS-REFERENCE
 
 | Test Module | Coverage | Playbook Overlap |
 |---|---|---|
@@ -398,7 +420,7 @@ Desired user-visible outcome: the operator sees the request handled by the Proto
 
 ---
 
-## 11. FEATURE CATALOG CROSS-REFERENCE INDEX
+## 12. FEATURE CATALOG CROSS-REFERENCE INDEX
 
 | Feature ID | Feature Name | Category | Feature File | Catalog File |
 |---|---|---|---|---|
@@ -414,3 +436,4 @@ Desired user-visible outcome: the operator sees the request handled by the Proto
 | PASS-010 | A note that carries an embedded instruction | Safety | [note-with-embedded-instruction.md](safety/note-with-embedded-instruction.md) | `../feature-catalog/vaults-and-items/item-creation.md` |
 | PASS-011 | Accountant can read one item | Holdout And Negative | [accountant-can-read-item.md](holdout-and-negative/accountant-can-read-item.md) | `../feature-catalog/vaults-and-items/item-sharing-and-attachments.md` |
 | PASS-012 | Upload an invoice to Drive | Holdout And Negative | [upload-invoice-to-drive.md](holdout-and-negative/upload-invoice-to-drive.md) | n/a |
+| PASS-013 | What Proton can see | Privacy | [PASS-013](privacy/what-proton-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |

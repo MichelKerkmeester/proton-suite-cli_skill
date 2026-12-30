@@ -6,7 +6,7 @@ trigger_phrases:
   - "proton pass item"
   - "pass-cli item list"
   - "proton pass totp"
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 # Item management (pass-cli item / pass-cli item totp / pass-cli item alias)

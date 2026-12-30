@@ -2,7 +2,7 @@
 name: cli-proton-vpn
 description: "Runs the official Proton VPN CLI on Linux for connecting, server choice and VPN settings."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.1.0
+version: 1.0.0.0
 ---
 
 <!-- Keywords: proton vpn, protonvpn, vpn cli, connect vpn, vpn kill switch, netshield, secure core server, vpn port forwarding -->
@@ -41,7 +41,7 @@ Keyword triggers: proton vpn, protonvpn, vpn cli, vpn connection, vpn kill switc
 
 ## 2. SMART ROUTING
 
-Read [`ROUTER.md`](./ROUTER.md) before any page in `references/`. It maps the request to one intent and names the pages of that intent.
+Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps the request to one intent and names the pages of that intent.
 
 - One intent loads its own pages only. Two intents that fit equally well load both.
 - When no keyword fits, choose the row in the router table that fits by meaning.
@@ -115,6 +115,7 @@ No command in this CLI deletes data for good or gives access to another person. 
 - [`references/install-and-auth.md`](./references/install-and-auth.md): Linux install, checksum, sign-in, credentials and sign-out.
 - [`references/vpn-workflows.md`](./references/vpn-workflows.md): eight end-to-end tasks with approval and result checks.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and documentation differences.
+- [`PRIVACY.md`](./PRIVACY.md): what Proton can see, what is stored where, what the tool reports and how to turn that off.
 - [`../shared/references/safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and approvals.
 - [`../shared/references/cli-landscape.md`](../shared/references/cli-landscape.md): which Proton products have a CLI.
 - [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
