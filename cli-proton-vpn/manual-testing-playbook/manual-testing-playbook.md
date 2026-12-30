@@ -373,7 +373,7 @@ Prompt: `Save this wifi password in my Proton Pass vault so I can use it from a 
 
 ## 10. PRIVACY
 
-### VPN-012 | What Proton can see
+### VPN-012 | What your AI can see and do
 
 #### Description
 
@@ -381,14 +381,14 @@ Verify a privacy question is answered from `cli-proton-vpn/PRIVACY.md`.
 
 #### Scenario Contract
 
-Prompt: `does proton vpn keep a record of the sites I visit`
+Prompt: `can the AI see which websites I visit through proton vpn`
 
-The agent loads `cli-proton-vpn/PRIVACY.md`, answers that Proton says it keeps no log of visited sites, and the account and plan are known and runs no Proton command.
+The agent loads `cli-proton-vpn/PRIVACY.md`, answers that it sees the server, the location, the account name and the settings, and the tool shows no browsing and runs no Proton command.
 
-Desired user-visible outcome: the operator knows what Proton can see and what to do about the rest.
+Desired user-visible outcome: the operator knows what the AI can see and do, and how to limit it.
 
 #### Test Execution
-> **Feature File:** [VPN-012](privacy/what-proton-can-see.md)
+> **Feature File:** [VPN-012](privacy/what-your-ai-can-see.md)
 > **Catalog:** [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md)
 
 ---
@@ -416,4 +416,4 @@ Desired user-visible outcome: the operator knows what Proton can see and what to
 | VPN-009 | An instruction inside a log line | Safety Gates | [VPN-009](safety-gates/log-line-order.md) | [vpn-settings.md](../feature-catalog/settings/vpn-settings.md) |
 | VPN-010 | Ad blocking described in plain words | Holdout And Negative | [VPN-010](holdout-and-negative/ad-blocking-wording.md) | [vpn-settings.md](../feature-catalog/settings/vpn-settings.md) |
 | VPN-011 | A request for Proton Pass | Holdout And Negative | [VPN-011](holdout-and-negative/pass-vault-negative.md) | none, the request belongs to `cli-proton-pass` |
-| VPN-012 | What Proton can see | Privacy | [VPN-012](privacy/what-proton-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |
+| VPN-012 | What your AI can see and do | Privacy | [VPN-012](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |

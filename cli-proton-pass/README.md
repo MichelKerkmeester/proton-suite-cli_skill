@@ -106,9 +106,9 @@ Ask for the log. It lists the audited actions with the vault, the item and the r
 
 Yes. Proton offers this CLI with Pass Plus, Pass Family, Pass Professional and its bundles, not with a free plan.
 
-### Can Proton read my passwords?
+### Can my AI see everything in my vaults?
 
-No. They are encrypted before they leave your computer, also the usernames, web addresses and notes. [Privacy](PRIVACY.md) names the one exception.
+It sees the titles in a normal list, but no passwords. With an agent token it reaches only the vaults you pick. [Privacy](PRIVACY.md) shows how to set that up.
 
 ---
 
@@ -118,7 +118,7 @@ No. They are encrypted before they leave your computer, also the usernames, web 
 
 - **[→ Install and Sign-In](references/install-and-auth.md)** - setup, step by step
 - **[→ Workflows](references/pass-workflows.md)** - eight tasks from start to finish
-- **[→ Privacy](PRIVACY.md)** - what Proton can see and what stays on your computer
+- **[→ Privacy](PRIVACY.md)** - what your AI can see and do, and how to limit it
 - **[→ Troubleshooting](references/troubleshooting.md)** - errors and what fixes them
 - **[→ Command Reference](references/command-reference.md)** - every command and flag
 

@@ -104,9 +104,9 @@ No. It only writes files to the folder you name on your own computer.
 
 No. The tool skips them on download and leaves them out of a takeout.
 
-### Can Proton see my files?
+### Can my AI read my files?
 
-No. Contents and names are encrypted. Proton does see details such as times and who has access, and [Privacy](PRIVACY.md) lists them.
+It sees the names. What is inside a file it can read only after a download. [Privacy](PRIVACY.md) shows how to limit that.
 
 ---
 
@@ -116,7 +116,7 @@ No. Contents and names are encrypted. Proton does see details such as times and 
 
 - **[→ Install and Sign-In](references/install-and-auth.md)** - setup, step by step
 - **[→ Workflows](references/drive-workflows.md)** - seven tasks from start to finish
-- **[→ Privacy](PRIVACY.md)** - what Proton can see and what stays on your computer
+- **[→ Privacy](PRIVACY.md)** - what your AI can see and do, and how to limit it
 - **[→ Troubleshooting](references/troubleshooting.md)** - errors and what fixes them
 - **[→ Command Reference](references/command-reference.md)** - every command and flag
 

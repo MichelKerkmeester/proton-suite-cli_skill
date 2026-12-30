@@ -1,83 +1,79 @@
 ---
-title: "Proton Mail Export: Privacy and Data Protection"
-description: "What Proton can see when you use Proton Mail Export, what stays on your computer, what the tool reports and how to stay safe."
+title: "Proton Mail Export: What Your AI Can See and Do"
+description: "What an AI agent can see of your Proton Mail Export data, what it can do with it and how to limit that."
 trigger_phrases:
-  - "proton mail export privacy"
+  - "proton mail export ai privacy"
+  - "what can the ai see in proton mail export"
   - "proton mail export data protection"
-  - "proton mail export telemetry"
 importance_tier: important
 contextType: general
 version: 1.0.0.0
 ---
 
-# Proton Mail Export: Privacy and Data Protection
+# Proton Mail Export: What Your AI Can See and Do
 
-**A backup leaves the protection of Proton on purpose. From that moment, you look after it.**
+**During the backup, your AI sees only the progress. Afterwards your whole mailbox is readable on your computer, also for your AI.**
 
 ---
 
 ## 1. OVERVIEW
 
-- The backup is not encrypted. Anyone who can open the folder can read your mail.
-- You sign in for one run. The source saves no password and no session.
-- Anonymous statistics are on until you turn them off.
-- They hold numbers, such as how many messages, and never their contents.
+- The tool shows the folder and the progress, not your messages.
+- The backup is not encrypted, so your AI can open every mail in that folder.
+- Your AI has no lasting access to your account. The sign-in ends with the run.
+- Your AI asks before it makes or restores a backup.
+
+What your AI sees goes to the company behind it. Depending on your plan and settings, that company can keep it or use it for training. Many AI tools also save the chat on your computer.
 
 ---
 
-## 2. WHAT PROTON CAN SEE
+## 2. WHAT YOUR AI CAN SEE
 
-| Data | Can Proton read it? |
+| Your data | Does your AI see it? |
 |---|---|
-| Text of a stored message | No, encrypted |
-| Subject, sender, recipients, times, attachment names | Yes |
-| Your backup folder | No, it stays on your computer |
+| Your account name, the folder and the progress | Yes, during the run |
+| Your messages | Not during the run. Afterwards your AI can open the files |
+| Subjects, senders and labels | The same, they are in the files too |
+| The log file | Only when it opens it to solve a problem |
+| Your password and codes | No, you type them in the tool |
 
 ---
 
-## 3. WHAT IS ON YOUR COMPUTER
+## 3. WHAT YOUR AI CAN DO
 
-| What | Where | Encrypted? |
-|---|---|---|
-| Messages | EML files in the folder you name | No |
-| Details and labels | JSON files beside them | No |
-| Logs | `logs` in the output folder | No |
-| Password and codes | Nowhere, only in memory during the run | Not saved |
+| Action | What your AI does |
+|---|---|
+| Check a finished backup | Does it when you ask |
+| Make a backup | Asks first and names the folder |
+| Restore a backup | Asks first, because it adds mail to your live mailbox |
+| Delete mail in your account | Cannot, the tool has no command for that |
 
----
+"Asks first" is a rule of this skill, not a lock. An AI can make a mistake. Turn on the approval prompts of your AI tool, so that it also has to ask there.
 
-## 4. WHAT THE TOOL REPORTS TO PROTON
-
-The statistics hold the kind of task, how long it took, how many messages worked or failed, your type of plan and whether you used the default folder. Crash reports hold your system type and a hash of the name of your computer.
-
-**Turn it off**
-
-- Add `-k` to the command, or set `ET_TELEMETRY_OFF`.
-- The statistics after sign-in also stop when they are off in your Proton account.
-- Proton documents `-k` for statistics only. We found no setting that stops the crash reports.
+A mail can contain text that is written to trick an AI. This skill treats mail as data and never as an order. That lowers the risk but does not remove it.
 
 ---
 
-## 5. HOW TO STAY SAFE
+## 4. HOW TO LIMIT IT
 
-- Choose a folder on an encrypted disk before you start.
-- Keep the backup out of folders that sync to another cloud.
-- Type your password in the tool. The options `-p`, `-m` and `-t` leave it in your shell history.
-- Opening the files in a mail app can load remote images, which tells the sender that you looked.
-- What your agent reads also goes to the company behind that AI. Ask for the minimum, and see [Privacy across the Proton Suite](../PRIVACY.md).
-
----
-
-## 6. CLEAN UP
-
-There is no session to sign out of. Delete the backup folder and the log folder when you no longer need them, also from the trash and from other backups of your computer.
+- Save the backup in a folder that your AI cannot open, on an encrypted disk.
+- Run the sign-in in your own terminal, so your password and codes never reach the chat.
+- Want to know who writes to you? Let a script list only the senders, so the messages stay out of the chat.
+- Delete the backup when you no longer need it, also from the trash.
 
 ---
 
-## 7. SOURCES
+## 5. WHAT PROTON SEES
 
-Checked on 30 December 2026. Proton's policies say what Proton promises. The source code shows what the tool does.
+Proton cannot read the text of your stored mail, but it does see subjects, addresses and times. Add `-k` to turn off the anonymous statistics of this tool.
 
-- [Proton Mail privacy policy](https://proton.me/mail/privacy-policy)
-- [Mail Export support page](https://proton.me/support/proton-mail-export-tool)
+---
+
+## 6. SOURCES
+
+Checked on 30 December 2026 in Proton's source code and documentation, not with a real account.
+
 - [Mail Export source](https://github.com/ProtonMail/proton-mail-export)
+- [Mail Export support page](https://proton.me/support/proton-mail-export-tool)
+- [Proton Mail privacy policy](https://proton.me/mail/privacy-policy)
+- [What Your AI Can See and Do](../PRIVACY.md), for what counts for every tool

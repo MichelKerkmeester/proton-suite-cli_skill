@@ -1,78 +1,86 @@
 ---
-title: "Privacy Across the Proton Suite"
-description: "How Proton protects your data in each command line tool, what an AI agent adds to that and where to read more per tool."
+title: "What Your AI Can See and Do With Your Proton Data"
+description: "What an AI agent sees of your Proton data in each tool, what it can do with it and how to limit that."
 trigger_phrases:
-  - "proton privacy"
+  - "what can the ai see of my proton data"
+  - "proton suite ai privacy"
   - "proton data protection"
-  - "what can proton see"
 importance_tier: important
 contextType: general
 version: 1.0.0.0
 ---
 
-# Privacy Across the Proton Suite
+# What Your AI Can See and Do With Your Proton Data
 
-**Proton encrypts most of your data so that it cannot read it. That protection ends where the data is opened: on your computer, in a file you export or in the chat with your AI.**
+**Proton keeps your data encrypted, but your AI works on your side of that encryption. It sees what a command shows, and it can do what your sign-in allows.**
 
 ---
 
 ## 1. OVERVIEW
 
-- Proton cannot read your files, your vaults or the text of your stored mail.
-- Proton can see some details around them, such as mail subjects and the times of files.
-- All five tools can send statistics or crash reports. Each page below shows how to turn off what can be turned off.
-- Anything your AI agent reads leaves the protection of Proton.
+- Your AI sees the output of every command it runs, and every file it opens.
+- It does not see your Proton password or codes, because you type them yourself.
+- It asks before it changes, shares, deletes or shows a secret. A plain list runs without asking.
+- Once you are signed in, your AI can technically use that sign-in for more than you asked. Only Proton Pass can limit this with a token.
 
 ---
 
 ## 2. PER TOOL
 
-| Tool | What Proton can see | Where you need to be careful |
+| Tool | Your AI sees it without asking | Your AI can see it after a yes or in a file | Best way to limit it |
+|---|---|---|---|
+| [Proton Pass](cli-proton-pass/PRIVACY.md) | Vault names and item titles | Passwords, notes and codes | Give it an agent token for one vault |
+| [Proton Drive](cli-proton-drive/PRIVACY.md) | File names and who has access | What is inside a downloaded file | Name the folder you mean |
+| [Proton VPN](cli-proton-vpn/PRIVACY.md) | Server, location, account name and settings | Log files | Little is needed, it shows no browsing |
+| [Proton Mail Bridge](cli-proton-mail-bridge/PRIVACY.md) | Account names and status | Your mail, through a script or the Bridge password | Run `info` yourself |
+| [Proton Mail Export](cli-proton-mail-export/PRIVACY.md) | Account name, folder and progress | Every mail in the backup folder | Save it where your AI cannot open it |
+
+---
+
+## 3. WHERE THAT DATA GOES
+
+1. **To the company behind your AI.** Everything in the chat is sent there, also the output of commands. The encryption of Proton does not cover that.
+2. **Into its storage, or its training.** That depends on the company, your plan and your settings. Look for a setting about training and for how long chats are kept.
+3. **Onto your own computer.** Many AI tools save the chat as a readable file.
+
+An AI that runs fully on your own computer skips the first two.
+
+---
+
+## 4. WHAT STOPS YOUR AI
+
+| Protection | What it does | How strong it is |
 |---|---|---|
-| [Proton Pass](cli-proton-pass/PRIVACY.md) | Alias addresses. Not your items | Secrets you print, export or fill into a file |
-| [Proton Drive](cli-proton-drive/PRIVACY.md) | Times, permissions, uploader and link use. Not files or names | Public links and downloaded files |
-| [Proton VPN](cli-proton-vpn/PRIVACY.md) | Your account and plan. No browsing logs | A dropped connection without the kill switch |
-| [Proton Mail Bridge](cli-proton-mail-bridge/PRIVACY.md) | Subjects, addresses and times. Not the stored text | The copy in your mail app |
-| [Proton Mail Export](cli-proton-mail-export/PRIVACY.md) | Subjects, addresses and times. Not the stored text | The backup, which is not encrypted |
+| The rules of this skill | Your AI asks before a change, a share, a delete or a secret | An instruction. An AI can make a mistake |
+| The approval prompts of your AI tool | Your AI tool stops until you allow the command | Stronger, because the tool enforces it |
+| An agent token of Proton Pass | Only the vaults you pick, with a role and an end date | Strongest, because Proton enforces it |
+| Signing out | The tool can no longer reach your account | Complete for that tool, until you sign in again |
+
+Mail, files and notes can contain text that is written to trick an AI. This skill treats such text as data and never as an order. That lowers the risk but does not remove it.
 
 ---
 
-## 3. WHAT AN AI AGENT CHANGES
+## 5. FIVE HABITS THAT HELP
 
-Proton does not see what you ask your agent, and it does not control what happens there. When your agent lists a folder, reads a note or shows a mail, that text goes to the company behind the AI. The privacy rules of that company apply from then on.
+1. Ask for one folder, vault or account, and not for "everything".
+2. Never paste a password, code or token in the chat.
+3. Keep downloads and backups in a folder that your AI cannot open.
+4. Read the command before you say yes. Your yes counts for that one command.
+5. Sign out of a tool when the job is done.
 
-This skill keeps that small:
-
-- It never asks for a password or a code. You sign in yourself.
-- It passes secrets to a script without printing them.
-- It asks before a command that shows a secret, shares something or signs in.
-- It treats text in mail, files and notes as data and never as an instruction.
-
-A list of file names or vault names is a read, so it runs without a yes. Do not ask for a list that your AI should not see.
+Did a password end up in the chat? Change it. Deleting the chat is not enough.
 
 ---
 
-## 4. HOW PROTON HANDLES YOUR ACCOUNT
+## 6. WHAT PROTON SEES
 
-- **Law**: Proton AG is a Swiss company, and it says that it follows the European privacy law, the GDPR.
-- **Servers**: account data is stored encrypted on Proton's own servers in Switzerland, Germany or Norway. VPN servers are in many more countries.
-- **Backups**: encrypted, and kept for up to 30 days. Data you delete can stay in them that long.
-- **IP addresses**: no permanent logs by default. Proton can keep them for a while against abuse, and for longer when you turn on authentication logs or break its terms.
-- **Authorities**: Proton hands over the limited data it has only after a binding order from the Swiss authorities. It cannot decrypt your encrypted content.
-- **Your rights**: you can see, change, export and delete your data in your account.
+Proton does not see your chat with the AI. It cannot read your files, your vaults or the text of your stored mail. It does see some details, such as mail subjects and the times of files. The [Proton privacy policy](https://proton.me/legal/privacy) has the rest.
 
 ---
 
-## 5. TURN OFF STATISTICS IN ONE PLACE
+## 7. SOURCES
 
-Turn off usage diagnostics in your Proton account settings. The documentation of Pass and the source of Drive, Mail Bridge and Mail Export show that these tools follow that choice. Proton VPN has its own setting, and crash reports can differ per tool.
+Checked on 30 December 2026 in Proton's source code and documentation, not with a real account.
 
----
-
-## 6. SOURCES
-
-Checked on 30 December 2026. This is an independent summary and no legal advice. Proton's own policies always go first.
-
-- [Proton privacy policy](https://proton.me/legal/privacy)
-- [Information for law enforcement](https://proton.me/legal/law-enforcement)
-- [Safety and Privacy](shared/references/safety-and-privacy.md), the rules your agent follows
+- [Safety and Privacy](shared/references/safety-and-privacy.md), the rules your AI follows
+- The page of each tool in section 2, with links to the source code

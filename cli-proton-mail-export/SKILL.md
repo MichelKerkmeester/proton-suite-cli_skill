@@ -109,7 +109,7 @@ The agent never types, asks for or stores a secret. The operator types every sec
 - [`references/install-and-auth.md`](./references/install-and-auth.md): downloads, checksum check, sign-in, credential storage, sign-out and uninstall.
 - [`references/export-workflows.md`](./references/export-workflows.md): real tasks from start to end with approval points and result checks.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and every online source difference.
-- [`PRIVACY.md`](./PRIVACY.md): what Proton can see, what is stored where, what the tool reports and how to turn that off.
+- [`PRIVACY.md`](./PRIVACY.md): what the AI can see and do with the data, and how the operator limits that.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and file rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
 - [Proton Mail Export support page](https://proton.me/support/proton-mail-export-tool): official product facts and downloads.

@@ -1,10 +1,10 @@
 ---
 title: "Privacy By Tool"
-description: "Explains how Proton protects data in each tool and what an AI agent changes about that."
+description: "Explains what your AI can see and do with your Proton data in each tool, and how to limit that."
 trigger_phrases:
   - "privacy by tool"
-  - "proton privacy"
-  - "what can proton see"
+  - "proton ai privacy"
+  - "what can the ai see"
   - "proton data protection"
 version: 1.0.0.0
 ---
@@ -13,7 +13,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-Explains how Proton protects data in each tool and what an AI agent changes about that.
+Explains what your AI can see and do with your Proton data in each tool, and how to limit that.
 
 ---
 
@@ -21,7 +21,7 @@ Explains how Proton protects data in each tool and what an AI agent changes abou
 
 `PRIVACY.md` compares the five tools and links to the privacy page of each one. A question that names a product goes to the page of that product.
 
-A general question gets its answer from the hub page. That page also says that text your agent reads goes to the company behind the AI, where the protection of Proton no longer applies.
+A general question gets its answer from the hub page. That page also says where the data goes and what really stops an AI.
 
 ---
 
@@ -31,14 +31,14 @@ A general question gets its answer from the hub page. That page also says that t
 
 | File | Layer | Role |
 |---|---|---|
-| `PRIVACY.md` | Reference | What Proton can see, what is stored and how to stay safe |
+| `PRIVACY.md` | Reference | What your AI can see and do, and how to limit it |
 | `ROUTER.md` | Router | Sends a privacy question to that page |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `manual-testing-playbook/privacy/what-proton-can-see.md` | Manual playbook | PS-012 |
+| `manual-testing-playbook/privacy/what-your-ai-can-see.md` | Manual playbook | PS-012 |
 | `scripts/check-routing.py` | Automated test | Replays the prompt |
 
 ---
@@ -51,4 +51,4 @@ A general question gets its answer from the hub page. That page also says that t
 
 Related references:
 
-- [PS-012](../../manual-testing-playbook/privacy/what-proton-can-see.md)
+- [PS-012](../../manual-testing-playbook/privacy/what-your-ai-can-see.md)

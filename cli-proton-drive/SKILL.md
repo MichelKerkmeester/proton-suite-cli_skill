@@ -103,7 +103,7 @@ Always set conflict strategies in scripts because the tool prompts without them.
 - [`references/install-and-auth.md`](./references/install-and-auth.md): install per system, checksum check, sign-in, storage, sign-out and removal.
 - [`references/drive-workflows.md`](./references/drive-workflows.md): end-to-end Drive, sharing, photo and takeout tasks.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and source differences.
-- [`PRIVACY.md`](./PRIVACY.md): what Proton can see, what is stored where, what the tool reports and how to turn that off.
+- [`PRIVACY.md`](./PRIVACY.md): what the AI can see and do with the data, and how the operator limits that.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and content rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and its CLI status.
 - [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.

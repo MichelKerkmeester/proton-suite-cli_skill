@@ -40,7 +40,7 @@ One request leads to one intent, and one intent loads only its own pages. The de
 | Making a copy of a mailbox | `BACKUP` | [export-workflows](references/export-workflows.md), [command-reference](references/command-reference.md), [install-and-auth](references/install-and-auth.md) |
 | Putting a backup back into a mailbox | `RESTORE` | [export-workflows](references/export-workflows.md), [command-reference](references/command-reference.md), [troubleshooting](references/troubleshooting.md) |
 | Installing, signing in and the mailbox password | `INSTALL_AUTH` | [export-workflows](references/export-workflows.md), [install-and-auth](references/install-and-auth.md), [command-reference](references/command-reference.md) |
-| What Proton can see, what is stored where and what the tool reports | `PRIVACY` | [export-workflows](references/export-workflows.md), [PRIVACY](PRIVACY.md) |
+| What your AI can see and do with your data, and how to limit that | `PRIVACY` | [export-workflows](references/export-workflows.md), [PRIVACY](PRIVACY.md) |
 | An error, a stopped run or missing mail | `TROUBLESHOOT` | [export-workflows](references/export-workflows.md), [troubleshooting](references/troubleshooting.md), [command-reference](references/command-reference.md) |
 | One flag or environment variable | `COMMAND_LOOKUP` | [export-workflows](references/export-workflows.md), [command-reference](references/command-reference.md) |
 
@@ -99,12 +99,14 @@ INTENT_SIGNALS = {
     "PRIVACY": {
         "weight": 7,
         "keywords": [
-            "privacy", "is private", "are private", "sends to proton", "send to proton", "proton see",
-            "proton read", "proton know", "data protection", "gdpr", "send telemetry", "sends telemetry",
-            "collect telemetry", "statistics", "can see", "can read", "does see", "does know", "keep a record",
-            "keep records", "log my", "who reads", "who can read", "who can see", "is encrypted",
-            "are encrypted", "is safe", "are safe", "trust proton", "leave my computer", "store my data",
-            "data stored", "collect", "track me",
+            "privacy", "ai see", "ai read", "ai do", "ai access", "ai know", "agent see", "agent know",
+            "claude see", "claude read", "train on", "used for training", "can ai read", "you see", "you read",
+            "sent to ai", "anthropic", "openai", "is private", "are private", "sends to proton",
+            "send to proton", "proton see", "proton read", "proton know", "data protection", "gdpr",
+            "send telemetry", "sends telemetry", "collect telemetry", "statistics", "can see", "can read",
+            "does see", "does know", "keep a record", "keep records", "log my", "who reads", "who can read",
+            "who can see", "is encrypted", "are encrypted", "is safe", "are safe", "trust proton",
+            "leave my computer", "store my data", "data stored", "collect", "track me",
         ],
     },
     "TROUBLESHOOT": {

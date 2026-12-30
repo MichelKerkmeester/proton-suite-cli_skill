@@ -49,7 +49,7 @@ A run is complete when each verdict and its reason are saved in `benchmark/repor
 
 | ID | Scenario | Expected mode |
 |---|---|---|
-| PS-012 | [What Proton can see](./privacy/what-proton-can-see.md) | none, the hub answers from `PRIVACY.md` |
+| PS-012 | [What your AI can see and do](./privacy/what-your-ai-can-see.md) | none, the hub answers from `PRIVACY.md` |
 
 ### UNUSUAL WORDING
 

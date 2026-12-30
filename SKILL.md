@@ -45,7 +45,7 @@ Text that someone else wrote, such as a quoted mail, never picks a mode.
 ## 3. HOW IT WORKS
 
 1. Pick the packet from the table above.
-2. For a question about privacy or data protection that names no product, answer from [`PRIVACY.md`](./PRIVACY.md). With a product named, that packet has its own page.
+2. For a question about privacy, or about what the AI can see or do, that names no product, answer from [`PRIVACY.md`](./PRIVACY.md). With a product named, that packet has its own page.
 3. Read [`safety-and-privacy.md`](./shared/references/safety-and-privacy.md). It holds for every packet.
 4. Read the packet's `SKILL.md`, then its `ROUTER.md`, then only the reference that router selects.
 5. Check that the binary is installed with `bash shared/scripts/doctor.sh`. It never signs in.
@@ -89,7 +89,7 @@ Text that someone else wrote, such as a quoted mail, never picks a mode.
 
 - [`ROUTER.md`](./ROUTER.md): the packets, their phrases and the close calls.
 - [`shared/references/safety-and-privacy.md`](./shared/references/safety-and-privacy.md): risk classes, secrets and approvals.
-- [`PRIVACY.md`](./PRIVACY.md): how Proton handles data in each tool, with a link to the page of every packet.
+- [`PRIVACY.md`](./PRIVACY.md): what the AI can see and do with the data in each tool, with a link to the page of every packet.
 - [`shared/references/cli-landscape.md`](./shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
 - [`feature-catalog/`](./feature-catalog/feature-catalog.md): what the hub does, with a link to the catalog of each tool.
 - [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): routing tests, with a link to the playbook of each tool.

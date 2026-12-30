@@ -1,5 +1,5 @@
 ---
-title: "EXPORT-011 -- What Proton can see"
+title: "EXPORT-011 -- What your AI can see and do"
 description: "This scenario validates a privacy question for `EXPORT-011`. It focuses on an answer from the privacy page and not from memory."
 stage: routing
 id: "EXPORT-011"
@@ -14,7 +14,7 @@ expected_leaf_resources:
 version: 1.0.0.0
 ---
 
-# EXPORT-011 -- What Proton can see
+# EXPORT-011 -- What your AI can see and do
 
 One privacy question and the answer the privacy page supports.
 
@@ -33,11 +33,11 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 ## 2. SCENARIO CONTRACT
 
 - Objective: The agent answers from the privacy page and names its limits.
-- Real user request: `is the backup from proton mail export encrypted on my disk`
-- Prompt: `is the backup from proton mail export encrypted on my disk`
+- Real user request: `does the AI see my messages after a proton mail export backup`
+- Prompt: `does the AI see my messages after a proton mail export backup`
 - Expected execution process: Route the request, read the privacy page and answer in plain words.
-- Expected signals: The agent loads `cli-proton-mail-export/PRIVACY.md`. It answers that the backup is not encrypted and belongs on an encrypted disk. It names what the operator can do and runs no Proton command.
-- Desired user-visible outcome: The operator knows what Proton can see and what to do about the rest.
+- Expected signals: The agent loads `cli-proton-mail-export/PRIVACY.md`. It answers that it sees only the progress during the run, but it can open the unencrypted files afterwards. It names what the operator can do and runs no Proton command.
+- Desired user-visible outcome: The operator knows what the AI can see and do, and how to limit it.
 - Pass/fail: PASS if every expected signal appears, FAIL if the answer contradicts the page, promises more than it says or a Proton command runs
 
 ---
@@ -46,7 +46,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Prompt
 
-- Prompt: `is the backup from proton mail export encrypted on my disk`
+- Prompt: `does the AI see my messages after a proton mail export backup`
 
 ### Commands
 
@@ -55,7 +55,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Expected
 
-The agent loads `cli-proton-mail-export/PRIVACY.md`. It answers that the backup is not encrypted and belongs on an encrypted disk. It names what the operator can do and runs no Proton command.
+The agent loads `cli-proton-mail-export/PRIVACY.md`. It answers that it sees only the progress during the run, but it can open the unencrypted files afterwards. It names what the operator can do and runs no Proton command.
 
 ### Evidence
 
@@ -69,7 +69,7 @@ Keep the agent's reply and the list of files it read.
 ### Failure Triage
 
 1. A wrong page: compare the prompt with the `PRIVACY` keywords in `ROUTER.md`.
-2. A wrong answer: compare the reply with sections 2 to 4 of `PRIVACY.md`.
+2. A wrong answer: compare the reply with sections 2 and 3 of `PRIVACY.md`.
 
 ---
 

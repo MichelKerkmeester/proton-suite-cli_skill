@@ -56,7 +56,7 @@ Requests in ordinary words now reach the right Proton tool and page. The hub and
 | `scripts/check-routing.py` | Created | Replays every prompt |
 | `scripts/`, `.githooks/`, `shared/scripts/` | Changed | One code standard |
 | `README.md`, `AGENTS.md` | Rewritten | The shared style |
-| `PRIVACY.md`, `cli-proton-*/PRIVACY.md` | Created | What Proton can see, what is stored and what each tool reports |
+| `PRIVACY.md`, `cli-proton-*/PRIVACY.md` | Created | What the AI can see and do with the data, per tool |
 | `cli-proton-*/README.md` | Rewritten | What you can do and ask per tool |
 <!-- /ANCHOR:what-built -->
 
@@ -92,6 +92,7 @@ The words behind these misses were added afterwards, so a later score on the sam
 | "Proton Mail" alone gets a question | It can mean Mail Bridge or Mail Export |
 | Everything ships as v1.0.0.0 | The operator wants one first version. The later entries were merged into it, and Git keeps them |
 | No Skill Advisor files and no routing JSON | The operator wants a repository that routes on its own from `ROUTER.md`. The hub checks of Skilled that need those files no longer apply |
+| The privacy pages are about the AI and not about Proton | The operator asked what an AI can see and do with the data. The first version answered the wrong question |
 | Quoted text never picks a route | It can come from someone else |
 | The tie-break order is the order of the work | A connection and a secret come before the step that uses them, storage after it |
 <!-- /ANCHOR:decisions -->
@@ -121,6 +122,6 @@ The words behind these misses were added afterwards, so a later score on the sam
 
 1. **No live agent run.** The prompts were replayed through the routers. Whether an agent waits for a yes needs a run of the playbooks.
 2. **No live account test.** No Proton tool was installed or signed in.
-3. **Privacy facts have a date.** They come from Proton's policies and public source code on 30 December 2026 and were not tested on a live account.
+3. **Privacy facts have a date.** They come from Proton's public source code and documentation on 30 December 2026 and were not tested on a live account.
 4. **Keywords have limits.** About one unseen prompt in five found no keyword in the last round. The router then tells the agent to choose by meaning.
 <!-- /ANCHOR:limitations -->

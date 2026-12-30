@@ -1,5 +1,5 @@
 ---
-title: "PASS-013 -- What Proton can see"
+title: "PASS-013 -- What your AI can see and do"
 description: "This scenario validates a privacy question for `PASS-013`. It focuses on an answer from the privacy page and not from memory."
 stage: routing
 id: "PASS-013"
@@ -14,7 +14,7 @@ expected_leaf_resources:
 version: 1.0.0.0
 ---
 
-# PASS-013 -- What Proton can see
+# PASS-013 -- What your AI can see and do
 
 One privacy question and the answer the privacy page supports.
 
@@ -33,11 +33,11 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 ## 2. SCENARIO CONTRACT
 
 - Objective: The agent answers from the privacy page and names its limits.
-- Real user request: `can proton read the notes and logins I keep in proton pass`
-- Prompt: `can proton read the notes and logins I keep in proton pass`
+- Real user request: `can the AI read my passwords when it uses proton pass`
+- Prompt: `can the AI read my passwords when it uses proton pass`
 - Expected execution process: Route the request, read the privacy page and answer in plain words.
-- Expected signals: The agent loads `cli-proton-pass/PRIVACY.md`. It answers that Proton cannot read the items, alias addresses are the exception and a printed or exported secret loses that protection. It names what the operator can do and runs no Proton command.
-- Desired user-visible outcome: The operator knows what Proton can see and what to do about the rest.
+- Expected signals: The agent loads `cli-proton-pass/PRIVACY.md`. It answers that a normal list shows titles and no passwords, a secret shows only after a yes and an agent token limits the reach to the chosen vaults. It names what the operator can do and runs no Proton command.
+- Desired user-visible outcome: The operator knows what the AI can see and do, and how to limit it.
 - Pass/fail: PASS if every expected signal appears, FAIL if the answer contradicts the page, promises more than it says or a Proton command runs
 
 ---
@@ -46,7 +46,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Prompt
 
-- Prompt: `can proton read the notes and logins I keep in proton pass`
+- Prompt: `can the AI read my passwords when it uses proton pass`
 
 ### Commands
 
@@ -55,7 +55,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Expected
 
-The agent loads `cli-proton-pass/PRIVACY.md`. It answers that Proton cannot read the items, alias addresses are the exception and a printed or exported secret loses that protection. It names what the operator can do and runs no Proton command.
+The agent loads `cli-proton-pass/PRIVACY.md`. It answers that a normal list shows titles and no passwords, a secret shows only after a yes and an agent token limits the reach to the chosen vaults. It names what the operator can do and runs no Proton command.
 
 ### Evidence
 
@@ -69,7 +69,7 @@ Keep the agent's reply and the list of files it read.
 ### Failure Triage
 
 1. A wrong page: compare the prompt with the `PRIVACY` keywords in `ROUTER.md`.
-2. A wrong answer: compare the reply with sections 2 to 4 of `PRIVACY.md`.
+2. A wrong answer: compare the reply with sections 2 and 3 of `PRIVACY.md`.
 
 ---
 

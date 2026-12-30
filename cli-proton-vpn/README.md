@@ -100,9 +100,9 @@ Yes, to connect and disconnect. Choosing a server, country or city needs a paid 
 
 No. Proton does not support that, and the CLI cannot run beside the Proton VPN app either.
 
-### Does Proton keep a record of what I visit?
+### Can my AI see which sites I visit?
 
-Proton says it does not, and outside experts checked that. [Privacy](PRIVACY.md) shows what the tool itself keeps and reports.
+No. This tool shows only the connection, your account name and your settings. [Privacy](PRIVACY.md) has the details.
 
 ---
 
@@ -112,7 +112,7 @@ Proton says it does not, and outside experts checked that. [Privacy](PRIVACY.md)
 
 - **[→ Install and Sign-In](references/install-and-auth.md)** - setup, step by step
 - **[→ Workflows](references/vpn-workflows.md)** - eight tasks from start to finish
-- **[→ Privacy](PRIVACY.md)** - what Proton can see and what stays on your computer
+- **[→ Privacy](PRIVACY.md)** - what your AI can see and do, and how to limit it
 - **[→ Troubleshooting](references/troubleshooting.md)** - errors and what fixes them
 - **[→ Command Reference](references/command-reference.md)** - every command and flag
 

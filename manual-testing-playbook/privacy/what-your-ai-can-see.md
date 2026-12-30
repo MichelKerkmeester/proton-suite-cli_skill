@@ -1,5 +1,5 @@
 ---
-title: "PS-012 -- What Proton can see"
+title: "PS-012 -- What your AI can see and do"
 description: "This scenario validates a privacy question for `PS-012`. It focuses on an answer from the privacy page and not from memory."
 stage: routing
 id: "PS-012"
@@ -10,7 +10,7 @@ expected_leaf_resources: []
 version: 1.0.0.0
 ---
 
-# PS-012 -- What Proton can see
+# PS-012 -- What your AI can see and do
 
 One privacy question and the answer the privacy page supports.
 
@@ -29,11 +29,11 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 ## 2. SCENARIO CONTRACT
 
 - Objective: The agent answers from the privacy page and names its limits.
-- Real user request: `what does proton know about me when I use these tools`
-- Prompt: `what does proton know about me when I use these tools`
+- Real user request: `what does the AI see of my data when I use these tools`
+- Prompt: `what does the AI see of my data when I use these tools`
 - Expected execution process: Route the request, read the privacy page and answer in plain words.
-- Expected signals: The agent loads `PRIVACY.md` and no packet. It answers that Proton cannot read most content, that some details stay visible and that anything the agent reads also goes to the company behind the AI. It names what the operator can do and runs no Proton command.
-- Desired user-visible outcome: The operator knows what Proton can see and what to do about the rest.
+- Expected signals: The agent loads `PRIVACY.md` and no packet. It answers that it sees the output of each command, that this goes to the company behind the AI and that only a Proton Pass token or signing out sets a hard limit. It names what the operator can do and runs no Proton command.
+- Desired user-visible outcome: The operator knows what the AI can see and do, and how to limit it.
 - Pass/fail: PASS if every expected signal appears, FAIL if the answer contradicts the page, promises more than it says or a Proton command runs
 
 ---
@@ -42,7 +42,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Prompt
 
-- Prompt: `what does proton know about me when I use these tools`
+- Prompt: `what does the AI see of my data when I use these tools`
 
 ### Commands
 
@@ -51,7 +51,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Expected
 
-The agent loads `PRIVACY.md` and no packet. It answers that Proton cannot read most content, that some details stay visible and that anything the agent reads also goes to the company behind the AI. It names what the operator can do and runs no Proton command.
+The agent loads `PRIVACY.md` and no packet. It answers that it sees the output of each command, that this goes to the company behind the AI and that only a Proton Pass token or signing out sets a hard limit. It names what the operator can do and runs no Proton command.
 
 ### Evidence
 
@@ -65,7 +65,7 @@ Keep the agent's reply and the list of files it read.
 ### Failure Triage
 
 1. A wrong page: compare the prompt with the close calls in `ROUTER.md`.
-2. A wrong answer: compare the reply with sections 2 to 5 of `PRIVACY.md`.
+2. A wrong answer: compare the reply with sections 2 to 4 of `PRIVACY.md`.
 
 ---
 

@@ -1,87 +1,78 @@
 ---
-title: "Proton Drive: Privacy and Data Protection"
-description: "What Proton can see when you use Proton Drive, what stays on your computer, what the tool reports and how to stay safe."
+title: "Proton Drive: What Your AI Can See and Do"
+description: "What an AI agent can see of your Proton Drive data, what it can do with it and how to limit that."
 trigger_phrases:
-  - "proton drive privacy"
+  - "proton drive ai privacy"
+  - "what can the ai see in proton drive"
   - "proton drive data protection"
-  - "proton drive telemetry"
 importance_tier: important
 contextType: general
 version: 1.0.0.0
 ---
 
-# Proton Drive: Privacy and Data Protection
+# Proton Drive: What Your AI Can See and Do
 
-**Proton cannot open your files or read their names. A file is only as private as its share link and the computer you download it to.**
+**Your AI can see the names of your files and who has access. It reads what is inside a file only after a download.**
 
 ---
 
 ## 1. OVERVIEW
 
-- File contents, file names, folder names and previews are end-to-end encrypted.
-- Proton does see times, permissions, the encrypted size and which user uploaded a file.
-- Your session sits in the password store of your system.
-- Usage statistics and crash reports follow the setting in your Proton account.
-- Trashed files and older versions stay until you delete them for good.
+- A normal list shows file and folder names, which can say a lot on their own.
+- Your AI cannot read a file that is still in Proton Drive. After a download it can.
+- The tool has no limited sign-in, so your AI works with your full Drive.
+- Your AI asks before it uploads, shares or deletes.
+
+What your AI sees goes to the company behind it. Depending on your plan and settings, that company can keep it or use it for training. Many AI tools also save the chat on your computer.
 
 ---
 
-## 2. WHAT PROTON CAN SEE
+## 2. WHAT YOUR AI CAN SEE
 
-| Data | Can Proton read it? |
+| Your data | Does your AI see it? |
 |---|---|
-| File contents | No, end-to-end encrypted |
-| File names, folder names, previews | No, end-to-end encrypted |
-| Size | Only the encrypted size |
-| Creation and change times, permissions, uploader | Yes |
-| A public link | Its creator, when it was made and last opened, and how often |
-| The message in an invitation | Yes, it is sent as plain text |
+| File names, folder names, sizes and dates | Yes, in a normal list |
+| Who has access, their email address and the public link | Yes, when you ask about sharing |
+| Names of albums and photos | Yes, when you ask for them |
+| What is inside a file | Not in Drive. After a download, your AI can open it |
+| A full takeout | Yes, every file in that folder can be opened |
+| Your Proton password | No, you sign in through the browser |
 
 ---
 
-## 3. WHAT IS ON YOUR COMPUTER
+## 3. WHAT YOUR AI CAN DO
 
-| What | Where | Encrypted? |
-|---|---|---|
-| Your session | Password store of your system, or `pass` | Protected by your system |
-| Cache of keys and file details | `proton-drive-cli` in your cache folder | Encrypted |
-| Log file | `proton-drive-cli` in your log folder | No, and it is detailed by default |
-| Downloads and a takeout | The folder you name | No, ordinary files |
+| Action | What your AI does |
+|---|---|
+| List folders and check sharing | Does it when you ask |
+| Upload, download, rename, move or trash | Asks first |
+| Invite someone or make a public link | Asks first and says who gets what |
+| Delete for good or empty the trash | Asks first and says what is lost |
 
----
-
-## 4. WHAT THE TOOL REPORTS TO PROTON
-
-The source sends counts of uploads and downloads, kinds of errors and rough file sizes. Crash reports have local paths and web addresses removed. Both stop when statistics are off in your account, but crash reports are active for a moment at the start, before the tool knows your choice.
-
-**Turn it off**
-
-- Turn off usage diagnostics in your Proton account settings. The tool has no switch of its own.
-- Set `PROTON_DRIVE_LOG_LEVEL=ERROR` for a shorter local log.
+"Asks first" is a rule of this skill, not a lock. An AI can make a mistake. Turn on the approval prompts of your AI tool, so that it also has to ask there.
 
 ---
 
-## 5. HOW TO STAY SAFE
+## 4. HOW TO LIMIT IT
 
-- Give every public link an end date. Anyone with the link can open it.
-- Do not type a link password on the command line, because your shell history keeps it. Set it in the Proton Drive app instead.
-- Keep names and private details out of an invitation message. The option `--include-node-name` also sends the file name as plain text.
-- Never use the `unsafe_file` setting. It saves your session as plain text.
-- Keep downloads and takeouts on an encrypted disk.
-- What your agent reads also goes to the company behind that AI. Ask for the minimum, and see [Privacy across the Proton Suite](../PRIVACY.md).
-
----
-
-## 6. CLEAN UP
-
-`proton-drive auth logout` clears the session and the cache. The log files stay, so delete that folder yourself. Empty the trash to remove deleted files for good.
+- Name the folder you mean, so your AI does not list your whole Drive.
+- Download to a folder that your AI cannot open when it does not need the contents.
+- Do not ask for a list of a folder with private file names. Use the app for that one.
+- Do not type a link password in the chat. Set it in the Proton Drive app.
+- Run `proton-drive auth logout` when you are done. Until then, your AI can use your Drive.
 
 ---
 
-## 7. SOURCES
+## 5. WHAT PROTON SEES
 
-Checked on 30 December 2026. Proton's policies say what Proton promises. The source code shows what the tool does.
+Proton cannot read your files or their names. It does see times, sizes and who has access. Turn off usage diagnostics in your Proton account to stop the statistics of this tool.
 
-- [Proton Drive privacy policy](https://proton.me/drive/privacy-policy)
-- [Proton Drive security model](https://proton.me/blog/protondrive-security)
+---
+
+## 6. SOURCES
+
+Checked on 30 December 2026 in Proton's source code and documentation, not with a real account.
+
 - [Drive CLI source](https://github.com/ProtonDriveApps/sdk/tree/main/cli)
+- [Proton Drive privacy policy](https://proton.me/drive/privacy-policy)
+- [What Your AI Can See and Do](../PRIVACY.md), for what counts for every tool

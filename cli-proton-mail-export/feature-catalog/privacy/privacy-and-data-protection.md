@@ -1,11 +1,11 @@
 ---
 title: "Privacy and data protection"
-description: "Explains what Proton can see when you use Proton Mail Export, what stays on your computer and what the tool reports."
+description: "Explains what your AI can see and do with your Proton Mail Export data, and how to limit that."
 trigger_phrases:
   - "privacy and data protection"
   - "proton mail export privacy"
-  - "proton mail export telemetry"
-  - "what can proton see"
+  - "proton mail export ai access"
+  - "what can the ai see"
 version: 1.0.0.0
 ---
 
@@ -13,15 +13,15 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-Explains what Proton can see when you use Proton Mail Export, what stays on your computer and what the tool reports.
+Explains what your AI can see and do with your Proton Mail Export data, and how to limit that.
 
 ---
 
 ## 2. HOW IT WORKS
 
-A privacy question loads the privacy page of this packet. It tells apart what Proton promises in its policy and what the source code shows.
+A privacy question loads the privacy page of this packet. It lists what your AI sees in the output, what it asks you first and what it never sees.
 
-A backup leaves the protection of Proton on purpose. From that moment, you look after it. The page also lists the settings that stop the reports, the habits that keep your data safe and how to clean up.
+The page also says how to limit your AI and where the chat goes. It ends with a short note on what Proton itself sees.
 
 ---
 
@@ -31,14 +31,14 @@ A backup leaves the protection of Proton on purpose. From that moment, you look 
 
 | File | Layer | Role |
 |---|---|---|
-| `cli-proton-mail-export/PRIVACY.md` | Reference | What Proton can see, what is stored and how to stay safe |
+| `cli-proton-mail-export/PRIVACY.md` | Reference | What your AI can see and do, and how to limit it |
 | `cli-proton-mail-export/ROUTER.md` | Router | Sends a privacy question to that page |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `cli-proton-mail-export/manual-testing-playbook/privacy/what-proton-can-see.md` | Manual playbook | EXPORT-011 |
+| `cli-proton-mail-export/manual-testing-playbook/privacy/what-your-ai-can-see.md` | Manual playbook | EXPORT-011 |
 | `scripts/check-routing.py` | Automated test | Replays the prompt |
 
 ---
@@ -51,4 +51,4 @@ A backup leaves the protection of Proton on purpose. From that moment, you look 
 
 Related references:
 
-- [EXPORT-011](../../manual-testing-playbook/privacy/what-proton-can-see.md)
+- [EXPORT-011](../../manual-testing-playbook/privacy/what-your-ai-can-see.md)

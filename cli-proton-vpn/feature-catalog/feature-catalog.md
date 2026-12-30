@@ -167,11 +167,11 @@ See [`troubleshooting/troubleshoot-errors.md`](troubleshooting/troubleshoot-erro
 
 #### Description
 
-Explains what Proton can see when you use Proton VPN, what stays on your computer and what the tool reports.
+Explains what your AI can see and do with your Proton VPN data, and how to limit that.
 
 #### Current Reality
 
-A privacy question loads the privacy page of this packet. It tells apart what Proton promises in its policy and what the source code shows.
+A privacy question loads the privacy page of this packet. It lists what your AI sees in the output, what it asks you first and what it never sees.
 
 #### Source Files
 

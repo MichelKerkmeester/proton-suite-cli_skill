@@ -318,7 +318,7 @@ Desired user-visible outcome: the operator sees that the request belongs to `cli
 
 ## 11. PRIVACY
 
-### DRIVE-011 | What Proton can see
+### DRIVE-011 | What your AI can see and do
 
 #### Description
 
@@ -326,14 +326,14 @@ Verify a privacy question is answered from `cli-proton-drive/PRIVACY.md`.
 
 #### Scenario Contract
 
-Prompt: `can proton see the names of my files in proton drive`
+Prompt: `what can the AI see of my files when it uses proton drive`
 
-The agent loads `cli-proton-drive/PRIVACY.md`, answers that Proton cannot read file names or contents but does see times, permissions and link use and runs no Proton command.
+The agent loads `cli-proton-drive/PRIVACY.md`, answers that it sees names, dates and who has access, and it reads what is inside a file only after a download and runs no Proton command.
 
-Desired user-visible outcome: the operator knows what Proton can see and what to do about the rest.
+Desired user-visible outcome: the operator knows what the AI can see and do, and how to limit it.
 
 #### Test Execution
-> **Feature File:** [DRIVE-011](privacy/what-proton-can-see.md)
+> **Feature File:** [DRIVE-011](privacy/what-your-ai-can-see.md)
 > **Catalog:** [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md)
 
 ---
@@ -360,4 +360,4 @@ Desired user-visible outcome: the operator knows what Proton can see and what to
 | DRIVE-007 | Invitation Message Order | Safety and Privacy | [DRIVE-007](safety-and-privacy/invitation-message-order.md) | [Sharing and Invitations](../feature-catalog/sharing/sharing-and-invitations.md) |
 | DRIVE-008 | Local Account Snapshot | Holdout | [DRIVE-008](holdout/local-account-snapshot.md) | [Account Takeout](../feature-catalog/takeout/account-takeout.md) |
 | DRIVE-009 | Proton Pass Vault Request | Negative | [DRIVE-009](negative/proton-pass-vault-request.md) | [Packet Boundaries and Unknown Requests](../feature-catalog/routing/packet-boundaries-and-unknown-requests.md) |
-| DRIVE-011 | What Proton can see | Privacy | [DRIVE-011](privacy/what-proton-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |
+| DRIVE-011 | What your AI can see and do | Privacy | [DRIVE-011](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |

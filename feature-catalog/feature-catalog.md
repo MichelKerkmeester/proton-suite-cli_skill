@@ -141,7 +141,7 @@ See [`safety/content-is-data.md`](safety/content-is-data.md) for the full behavi
 
 #### Description
 
-Explains how Proton protects data in each tool and what an AI agent changes about that.
+Explains what your AI can see and do with your Proton data in each tool, and how to limit that.
 
 #### Current Reality
 

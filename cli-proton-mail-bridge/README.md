@@ -100,9 +100,9 @@ The Bridge password from `info`, not your Proton password. Read it yourself and 
 
 That is a job for [Proton Mail Export](../cli-proton-mail-export/README.md), which saves your mail as files.
 
-### Is my mail still private with Bridge?
+### Can my AI read my mail?
 
-At Proton, yes. On your computer, your mail app keeps a copy that Proton does not protect. [Privacy](PRIVACY.md) explains where everything is.
+Not through the Bridge commands. With the Bridge password it could, so keep that out of the chat. [Privacy](PRIVACY.md) explains how.
 
 ---
 
@@ -112,7 +112,7 @@ At Proton, yes. On your computer, your mail app keeps a copy that Proton does no
 
 - **[→ Install and Sign-In](references/install-and-auth.md)** - setup, step by step
 - **[→ Workflows](references/bridge-workflows.md)** - seven tasks from start to finish
-- **[→ Privacy](PRIVACY.md)** - what Proton can see and what stays on your computer
+- **[→ Privacy](PRIVACY.md)** - what your AI can see and do, and how to limit it
 - **[→ Troubleshooting](references/troubleshooting.md)** - errors and what fixes them
 - **[→ Command Reference](references/command-reference.md)** - every command and flag
 

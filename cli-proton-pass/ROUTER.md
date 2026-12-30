@@ -44,7 +44,7 @@ One request leads to one intent, and one intent loads only its own pages. The de
 | SSH keys and the SSH agent | `SSH_KEYS` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
 | A copy of all vaults outside Proton Pass | `EXPORT_BACKUP` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
 | Installing, updating, signing in and signing out | `INSTALL_AUTH` | [pass-workflows](references/pass-workflows.md), [install-and-auth](references/install-and-auth.md), [command-reference](references/command-reference.md) |
-| What Proton can see, what is stored where and what the tool reports | `PRIVACY` | [pass-workflows](references/pass-workflows.md), [PRIVACY](PRIVACY.md) |
+| What your AI can see and do with your data, and how to limit that | `PRIVACY` | [pass-workflows](references/pass-workflows.md), [PRIVACY](PRIVACY.md) |
 | An error or a difference from the documentation | `TROUBLESHOOT` | [pass-workflows](references/pass-workflows.md), [troubleshooting](references/troubleshooting.md), [command-reference](references/command-reference.md) |
 | One command, flag or small tool | `COMMAND_LOOKUP` | [pass-workflows](references/pass-workflows.md), [command-reference](references/command-reference.md) |
 
@@ -133,7 +133,9 @@ INTENT_SIGNALS = {
     "PRIVACY": {
         "weight": 7,
         "keywords": [
-            "privacy", "is private", "are private", "sends to proton", "send to proton", "proton see",
+            "privacy", "ai see", "ai do", "ai know", "agent see", "agent know", "claude see", "claude read",
+            "train on", "used for training", "can ai read", "you see", "you read", "sent to ai", "anthropic",
+            "openai", "is private", "are private", "sends to proton", "send to proton", "proton see",
             "proton read", "proton know", "data protection", "gdpr", "send telemetry", "sends telemetry",
             "collect telemetry", "statistics", "keep a record", "keep records", "log my", "who reads",
             "is encrypted", "are encrypted", "is safe", "are safe", "trust proton", "leave my computer",

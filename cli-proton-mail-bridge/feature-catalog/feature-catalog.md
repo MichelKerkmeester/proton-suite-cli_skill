@@ -229,11 +229,11 @@ See [`diagnostics-and-send/local-smtp-send.md`](diagnostics-and-send/local-smtp-
 
 #### Description
 
-Explains what Proton can see when you use Proton Mail Bridge, what stays on your computer and what the tool reports.
+Explains what your AI can see and do with your Proton Mail Bridge data, and how to limit that.
 
 #### Current Reality
 
-A privacy question loads the privacy page of this packet. It tells apart what Proton promises in its policy and what the source code shows.
+A privacy question loads the privacy page of this packet. It lists what your AI sees in the output, what it asks you first and what it never sees.
 
 #### Source Files
 

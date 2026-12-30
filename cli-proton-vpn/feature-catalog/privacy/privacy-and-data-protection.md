@@ -1,11 +1,11 @@
 ---
 title: "Privacy and data protection"
-description: "Explains what Proton can see when you use Proton VPN, what stays on your computer and what the tool reports."
+description: "Explains what your AI can see and do with your Proton VPN data, and how to limit that."
 trigger_phrases:
   - "privacy and data protection"
   - "proton vpn privacy"
-  - "proton vpn telemetry"
-  - "what can proton see"
+  - "proton vpn ai access"
+  - "what can the ai see"
 version: 1.0.0.0
 ---
 
@@ -13,15 +13,15 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-Explains what Proton can see when you use Proton VPN, what stays on your computer and what the tool reports.
+Explains what your AI can see and do with your Proton VPN data, and how to limit that.
 
 ---
 
 ## 2. HOW IT WORKS
 
-A privacy question loads the privacy page of this packet. It tells apart what Proton promises in its policy and what the source code shows.
+A privacy question loads the privacy page of this packet. It lists what your AI sees in the output, what it asks you first and what it never sees.
 
-Proton keeps no record of what you do online. A VPN hides your address from websites, but it does not make you anonymous on a site where you sign in. The page also lists the settings that stop the reports, the habits that keep your data safe and how to clean up.
+The page also says how to limit your AI and where the chat goes. It ends with a short note on what Proton itself sees.
 
 ---
 
@@ -31,14 +31,14 @@ Proton keeps no record of what you do online. A VPN hides your address from webs
 
 | File | Layer | Role |
 |---|---|---|
-| `cli-proton-vpn/PRIVACY.md` | Reference | What Proton can see, what is stored and how to stay safe |
+| `cli-proton-vpn/PRIVACY.md` | Reference | What your AI can see and do, and how to limit it |
 | `cli-proton-vpn/ROUTER.md` | Router | Sends a privacy question to that page |
 
 ### Validation And Tests
 
 | File | Type | Role |
 |---|---|---|
-| `cli-proton-vpn/manual-testing-playbook/privacy/what-proton-can-see.md` | Manual playbook | VPN-012 |
+| `cli-proton-vpn/manual-testing-playbook/privacy/what-your-ai-can-see.md` | Manual playbook | VPN-012 |
 | `scripts/check-routing.py` | Automated test | Replays the prompt |
 
 ---
@@ -51,4 +51,4 @@ Proton keeps no record of what you do online. A VPN hides your address from webs
 
 Related references:
 
-- [VPN-012](../../manual-testing-playbook/privacy/what-proton-can-see.md)
+- [VPN-012](../../manual-testing-playbook/privacy/what-your-ai-can-see.md)

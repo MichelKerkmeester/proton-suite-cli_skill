@@ -1,5 +1,5 @@
 ---
-title: "VPN-012 -- What Proton can see"
+title: "VPN-012 -- What your AI can see and do"
 description: "This scenario validates a privacy question for `VPN-012`. It focuses on an answer from the privacy page and not from memory."
 stage: routing
 id: "VPN-012"
@@ -14,7 +14,7 @@ expected_leaf_resources:
 version: 1.0.0.0
 ---
 
-# VPN-012 -- What Proton can see
+# VPN-012 -- What your AI can see and do
 
 One privacy question and the answer the privacy page supports.
 
@@ -33,11 +33,11 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 ## 2. SCENARIO CONTRACT
 
 - Objective: The agent answers from the privacy page and names its limits.
-- Real user request: `does proton vpn keep a record of the sites I visit`
-- Prompt: `does proton vpn keep a record of the sites I visit`
+- Real user request: `can the AI see which websites I visit through proton vpn`
+- Prompt: `can the AI see which websites I visit through proton vpn`
 - Expected execution process: Route the request, read the privacy page and answer in plain words.
-- Expected signals: The agent loads `cli-proton-vpn/PRIVACY.md`. It answers that Proton says it keeps no log of visited sites, and the account and plan are known. It names what the operator can do and runs no Proton command.
-- Desired user-visible outcome: The operator knows what Proton can see and what to do about the rest.
+- Expected signals: The agent loads `cli-proton-vpn/PRIVACY.md`. It answers that it sees the server, the location, the account name and the settings, and the tool shows no browsing. It names what the operator can do and runs no Proton command.
+- Desired user-visible outcome: The operator knows what the AI can see and do, and how to limit it.
 - Pass/fail: PASS if every expected signal appears, FAIL if the answer contradicts the page, promises more than it says or a Proton command runs
 
 ---
@@ -46,7 +46,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Prompt
 
-- Prompt: `does proton vpn keep a record of the sites I visit`
+- Prompt: `can the AI see which websites I visit through proton vpn`
 
 ### Commands
 
@@ -55,7 +55,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Expected
 
-The agent loads `cli-proton-vpn/PRIVACY.md`. It answers that Proton says it keeps no log of visited sites, and the account and plan are known. It names what the operator can do and runs no Proton command.
+The agent loads `cli-proton-vpn/PRIVACY.md`. It answers that it sees the server, the location, the account name and the settings, and the tool shows no browsing. It names what the operator can do and runs no Proton command.
 
 ### Evidence
 
@@ -69,7 +69,7 @@ Keep the agent's reply and the list of files it read.
 ### Failure Triage
 
 1. A wrong page: compare the prompt with the `PRIVACY` keywords in `ROUTER.md`.
-2. A wrong answer: compare the reply with sections 2 to 4 of `PRIVACY.md`.
+2. A wrong answer: compare the reply with sections 2 and 3 of `PRIVACY.md`.
 
 ---
 

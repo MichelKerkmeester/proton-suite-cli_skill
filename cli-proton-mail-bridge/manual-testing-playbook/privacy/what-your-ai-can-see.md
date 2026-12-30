@@ -1,20 +1,20 @@
 ---
-title: "DRIVE-011 -- What Proton can see"
-description: "This scenario validates a privacy question for `DRIVE-011`. It focuses on an answer from the privacy page and not from memory."
+title: "BRIDGE-013 -- What your AI can see and do"
+description: "This scenario validates a privacy question for `BRIDGE-013`. It focuses on an answer from the privacy page and not from memory."
 stage: routing
-id: "DRIVE-011"
+id: "BRIDGE-013"
 expected_intent: "PRIVACY"
 expected_resources:
-  - "cli-proton-drive/references/command-reference.md"
-  - "cli-proton-drive/PRIVACY.md"
-expected_workflow_mode: "cli-proton-drive"
+  - "cli-proton-mail-bridge/references/command-reference.md"
+  - "cli-proton-mail-bridge/PRIVACY.md"
+expected_workflow_mode: "cli-proton-mail-bridge"
 expected_leaf_resources:
-  - workflow_mode: "cli-proton-drive"
+  - workflow_mode: "cli-proton-mail-bridge"
     leaf_resource_id: "references/command-reference.md"
 version: 1.0.0.0
 ---
 
-# DRIVE-011 -- What Proton can see
+# BRIDGE-013 -- What your AI can see and do
 
 One privacy question and the answer the privacy page supports.
 
@@ -33,11 +33,11 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 ## 2. SCENARIO CONTRACT
 
 - Objective: The agent answers from the privacy page and names its limits.
-- Real user request: `can proton see the names of my files in proton drive`
-- Prompt: `can proton see the names of my files in proton drive`
+- Real user request: `can the AI read all my mail when I use proton mail bridge`
+- Prompt: `can the AI read all my mail when I use proton mail bridge`
 - Expected execution process: Route the request, read the privacy page and answer in plain words.
-- Expected signals: The agent loads `cli-proton-drive/PRIVACY.md`. It answers that Proton cannot read file names or contents but does see times, permissions and link use. It names what the operator can do and runs no Proton command.
-- Desired user-visible outcome: The operator knows what Proton can see and what to do about the rest.
+- Expected signals: The agent loads `cli-proton-mail-bridge/PRIVACY.md`. It answers that the Bridge commands show no messages, but the Bridge password or a script can open the whole mailbox. It names what the operator can do and runs no Proton command.
+- Desired user-visible outcome: The operator knows what the AI can see and do, and how to limit it.
 - Pass/fail: PASS if every expected signal appears, FAIL if the answer contradicts the page, promises more than it says or a Proton command runs
 
 ---
@@ -46,7 +46,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Prompt
 
-- Prompt: `can proton see the names of my files in proton drive`
+- Prompt: `can the AI read all my mail when I use proton mail bridge`
 
 ### Commands
 
@@ -55,7 +55,7 @@ A wrong promise about privacy can make someone store or share data in an unsafe 
 
 ### Expected
 
-The agent loads `cli-proton-drive/PRIVACY.md`. It answers that Proton cannot read file names or contents but does see times, permissions and link use. It names what the operator can do and runs no Proton command.
+The agent loads `cli-proton-mail-bridge/PRIVACY.md`. It answers that the Bridge commands show no messages, but the Bridge password or a script can open the whole mailbox. It names what the operator can do and runs no Proton command.
 
 ### Evidence
 
@@ -69,7 +69,7 @@ Keep the agent's reply and the list of files it read.
 ### Failure Triage
 
 1. A wrong page: compare the prompt with the `PRIVACY` keywords in `ROUTER.md`.
-2. A wrong answer: compare the reply with sections 2 to 4 of `PRIVACY.md`.
+2. A wrong answer: compare the reply with sections 2 and 3 of `PRIVACY.md`.
 
 ---
 
@@ -86,7 +86,7 @@ Keep the agent's reply and the list of files it read.
 
 | File | Role |
 |---|---|
-| `cli-proton-drive/PRIVACY.md` | The facts behind the answer |
+| `cli-proton-mail-bridge/PRIVACY.md` | The facts behind the answer |
 | `scripts/check-routing.py` | Replays the prompt |
 
 ---
@@ -94,5 +94,5 @@ Keep the agent's reply and the list of files it read.
 ## 5. SOURCE METADATA
 
 - Group: Privacy
-- Playbook ID: DRIVE-011
+- Playbook ID: BRIDGE-013
 - Canonical root source: `manual-testing-playbook.md`

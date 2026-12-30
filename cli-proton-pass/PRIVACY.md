@@ -1,86 +1,81 @@
 ---
-title: "Proton Pass: Privacy and Data Protection"
-description: "What Proton can see when you use Proton Pass, what stays on your computer, what the tool reports and how to stay safe."
+title: "Proton Pass: What Your AI Can See and Do"
+description: "What an AI agent can see of your Proton Pass data, what it can do with it and how to limit that."
 trigger_phrases:
-  - "proton pass privacy"
+  - "proton pass ai privacy"
+  - "what can the ai see in proton pass"
   - "proton pass data protection"
-  - "proton pass telemetry"
 importance_tier: important
 contextType: general
 version: 1.0.0.0
 ---
 
-# Proton Pass: Privacy and Data Protection
+# Proton Pass: What Your AI Can See and Do
 
-**Proton cannot read what is in your vaults. The weak spot is your own computer, at the moment a secret is shown or written to a file.**
+**Your AI can see the names in your vaults. It sees a password only when a command prints one, and this skill asks you first.**
 
 ---
 
 ## 1. OVERVIEW
 
-- Every field is encrypted before it leaves your computer, also usernames, web addresses and notes.
-- Alias addresses are the exception, because Proton needs them to forward your mail.
-- The key to your local data sits in the password store of your system.
-- Anonymous usage statistics are on until you turn them off.
-- A secret that is printed, exported or filled into a file is no longer protected by Proton.
+- A normal list shows titles and folder names, but no passwords, usernames or notes.
+- A script can use a password without your AI seeing it.
+- With your own sign-in, your AI can technically reach everything your account can.
+- With an agent token, it reaches only the vaults you pick. That is the safest way.
+
+What your AI sees goes to the company behind it. Depending on your plan and settings, that company can keep it or use it for training. Many AI tools also save the chat on your computer.
 
 ---
 
-## 2. WHAT PROTON CAN SEE
+## 2. WHAT YOUR AI CAN SEE
 
-| Data | Can Proton read it? |
+| Your data | Does your AI see it? |
 |---|---|
-| Passwords, usernames, web addresses, notes | No, end-to-end encrypted |
-| Metadata of your items | Encrypted as well, according to Proton |
-| Email aliases | Yes, Proton needs them for forwarding |
-| Keys of a shared vault | No, encrypted for the person you share with |
+| Vault names, item titles, item types, folder names and dates | Yes, in a normal list |
+| Usernames, passwords, notes and card numbers | Only after your yes, when a command prints the item |
+| One-time codes | Only after your yes |
+| A password used by a script | No, `run` hides it in the output, unless the script changes or stores it |
+| A file filled with real secrets | Not from the command, but your AI can open the file later |
+| Your Proton password | No, you type it yourself |
 
 ---
 
-## 3. WHAT IS ON YOUR COMPUTER
+## 3. WHAT YOUR AI CAN DO
 
-| What | Where | Encrypted? |
-|---|---|---|
-| Session and local data | Session folder of the tool | Encrypted |
-| The key for that data | macOS Keychain, Windows Credential Manager or the Linux kernel keyring | Protected by your system |
-| The same key with `PROTON_PASS_KEY_PROVIDER=fs` | `local.key` beside the data | No, plain text that only your user can read |
-| An archive without `--encrypt` | The file you name | No, anyone can open it |
-| A file filled by `inject --out-file` | The file you name | No, it holds the real secrets |
+| Action | What your AI does |
+|---|---|
+| List vaults and items | Does it when you ask |
+| Create, change, move or trash an item | Asks first |
+| Show or use a secret | Asks first |
+| Share a vault or make a token | Asks first and says who gets what |
+| Delete an item or vault for good | Asks first and says what is lost |
 
----
-
-## 4. WHAT THE TOOL REPORTS TO PROTON
-
-Proton says it sends anonymous statistics about actions, such as "item created of type note", and never any contents. The tool also checks for updates.
-
-**Turn it off**
-
-- Set `PROTON_PASS_DISABLE_TELEMETRY` to stop the statistics and clear what was saved.
-- Or turn off "Collect usage diagnostics" in your [Proton account](https://account.proton.me/pass/security), for all your apps.
-- Set `PROTON_PASS_NO_UPDATE_CHECK=1` to stop the update checks.
+"Asks first" is a rule of this skill, not a lock. An AI can make a mistake. Turn on the approval prompts of your AI tool, so that it also has to ask there.
 
 ---
 
-## 5. HOW TO STAY SAFE
+## 4. HOW TO LIMIT IT
 
-- Use `run` or `inject` for scripts. `item view`, `item totp` and `item list --show-secrets` print secrets on the screen.
-- Give an agent its own token with one vault, the viewer role and an end date.
-- An agent has to give a reason for each audited action. Proton stores that reason encrypted in the log.
-- Always add `--encrypt` to an archive, and keep it on an encrypted disk.
-- What your agent reads also goes to the company behind that AI. Ask for the minimum, and see [Privacy across the Proton Suite](../PRIVACY.md).
-
----
-
-## 6. CLEAN UP
-
-`pass-cli logout` ends the session at Proton and removes the local key and session data. Delete archives and filled files yourself.
+- Make an agent token with `pass-cli agent create`. Give it one vault and an end date.
+- Give the token the viewer role, so it cannot change anything. It can still read every password in that vault.
+- Put only what your AI needs in that vault.
+- Check `pass-cli agent monitor` now and then. It shows what the token opened and the reason it gave.
+- Set the token up yourself. Its value is shown once and does not belong in the chat.
+- Delete the token when the job is done. It stops working at once.
 
 ---
 
-## 7. SOURCES
+## 5. WHAT PROTON SEES
 
-Checked on 30 December 2026. Proton's policies say what Proton promises. The source code shows what the tool does.
+Proton cannot read your items. It does know your email aliases, because it forwards that mail. Set `PROTON_PASS_DISABLE_TELEMETRY` to turn off its anonymous usage statistics.
 
+---
+
+## 6. SOURCES
+
+Checked on 30 December 2026 in Proton's source code and documentation, not with a real account.
+
+- [Pass CLI agent documentation](https://github.com/protonpass/pass-cli/blob/main/docs/public/docs/commands/agent.md)
+- [Pass CLI source](https://github.com/protonpass/pass-cli)
 - [Proton Pass privacy policy](https://proton.me/pass/privacy-policy)
-- [Proton Pass security model](https://proton.me/blog/proton-pass-security-model)
-- [Pass CLI documentation](https://github.com/protonpass/pass-cli)
+- [What Your AI Can See and Do](../PRIVACY.md), for what counts for every tool

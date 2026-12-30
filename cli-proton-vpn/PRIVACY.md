@@ -1,85 +1,77 @@
 ---
-title: "Proton VPN: Privacy and Data Protection"
-description: "What Proton can see when you use Proton VPN, what stays on your computer, what the tool reports and how to stay safe."
+title: "Proton VPN: What Your AI Can See and Do"
+description: "What an AI agent can see of your Proton VPN data, what it can do with it and how to limit that."
 trigger_phrases:
-  - "proton vpn privacy"
+  - "proton vpn ai privacy"
+  - "what can the ai see in proton vpn"
   - "proton vpn data protection"
-  - "proton vpn telemetry"
 importance_tier: important
 contextType: general
 version: 1.0.0.0
 ---
 
-# Proton VPN: Privacy and Data Protection
+# Proton VPN: What Your AI Can See and Do
 
-**Proton keeps no record of what you do online. A VPN hides your address from websites, but it does not make you anonymous on a site where you sign in.**
+**Your AI can see whether you are connected and to which server. This tool shows it nothing about the websites you visit.**
 
 ---
 
 ## 1. OVERVIEW
 
-- Proton says it logs no traffic, no connection times and no IP addresses, and outside experts checked that.
-- Proton does know your account and your plan.
-- Crash reports are on until you turn them off.
-- The kill switch is off until you turn it on.
-- Your internet provider sees that you use a VPN, not what you do with it.
+- Your AI sees your account name, the server, its location and your VPN settings.
+- The tool has no command that shows your browsing.
+- Your AI asks before it connects, disconnects or changes a setting.
+- The VPN does not hide your chat. The company behind your AI still knows your account there.
+
+What your AI sees goes to the company behind it. Depending on your plan and settings, that company can keep it or use it for training. Many AI tools also save the chat on your computer.
 
 ---
 
-## 2. WHAT PROTON CAN SEE
+## 2. WHAT YOUR AI CAN SEE
 
-| Data | Can Proton read it? |
+| Your data | Does your AI see it? |
 |---|---|
-| Websites you visit and your traffic | Not logged, according to the no-logs policy |
-| Your IP address and connection times | Not logged, according to the no-logs policy |
-| DNS requests | Handled inside the tunnel on Proton servers, unless you set custom DNS |
-| Your account and plan | Yes |
+| Connected or not, server, location and protocol | Yes, when it checks the status |
+| Your Proton account name | Yes, when it asks which account is signed in |
+| Your VPN settings | Yes |
+| The websites you visit | No, the tool does not show them |
+| Log files of the tool | Only when it opens them to solve a problem |
+| Your Proton password | No, you type it yourself |
 
 ---
 
-## 3. WHAT IS ON YOUR COMPUTER
+## 3. WHAT YOUR AI CAN DO
 
-| What | Where | Encrypted? |
-|---|---|---|
-| Sign-in details | Password store of your Linux desktop | Protected by your system |
-| Sign-in details when no password store works | A file in the Proton settings folder | No, the source falls back to plain text |
-| Settings | `~/.config/Proton/VPN/` | No |
-| Logs | `~/.cache/Proton/VPN/logs/` | No |
+| Action | What your AI does |
+|---|---|
+| Check the status or list countries | Does it when you ask |
+| Connect, disconnect or change a setting | Asks first and warns when a remote session can drop |
+| Sign out | Asks first, because it also resets your settings |
+| Delete data for good | Cannot, the tool has no command for that |
 
----
-
-## 4. WHAT THE TOOL REPORTS TO PROTON
-
-Crash reports go to a Proton address. The source removes email addresses and your user name in folder paths, and it identifies your computer by a hash. The shared VPN library also counts connections, on by default: whether it worked, the protocol, your type of plan and how long connecting took. It holds no server or address.
-
-**Turn it off**
-
-- Run `protonvpn config set anonymous-crash-reports off`.
-- The connection statistics have no command in this version of the CLI.
+"Asks first" is a rule of this skill, not a lock. An AI can make a mistake. Turn on the approval prompts of your AI tool, so that it also has to ask there.
 
 ---
 
-## 5. HOW TO STAY SAFE
+## 4. HOW TO LIMIT IT
 
-- Turn on the kill switch with `protonvpn config set kill-switch standard`. Without it, your real address shows when the VPN drops.
-- Custom DNS sends your lookups to the server you choose, so that provider can see them.
-- A site where you sign in still knows who you are.
-- Look through a log before you send it to someone.
-- What your agent reads also goes to the company behind that AI. Ask for the minimum, and see [Privacy across the Proton Suite](../PRIVACY.md).
-
----
-
-## 6. CLEAN UP
-
-`protonvpn signout` clears the sign-in details and resets your settings, so the crash report choice and the kill switch go back to their defaults. Delete the log folder yourself.
+- Leave out your account name when you paste an error in the chat.
+- Read a log yourself before your AI opens it.
+- Check the kill switch yourself when it matters. Your AI could turn it off after your yes.
+- Run `protonvpn signout` when nobody should use the VPN from this computer.
 
 ---
 
-## 7. SOURCES
+## 5. WHAT PROTON SEES
 
-Checked on 30 December 2026. Proton's policies say what Proton promises. The source code shows what the tool does.
+Proton says it keeps no logs of what you do online. Run `protonvpn config set anonymous-crash-reports off` to stop the crash reports.
 
-- [Proton VPN privacy policy](https://protonvpn.com/privacy-policy)
-- [No-logs policy](https://protonvpn.com/support/no-logs-vpn)
+---
+
+## 6. SOURCES
+
+Checked on 30 December 2026 in Proton's source code and documentation, not with a real account.
+
 - [VPN CLI source](https://github.com/ProtonVPN/proton-vpn-cli)
-- [VPN library source](https://github.com/ProtonVPN/python-proton-vpn-api-core)
+- [No-logs policy](https://protonvpn.com/support/no-logs-vpn)
+- [What Your AI Can See and Do](../PRIVACY.md), for what counts for every tool

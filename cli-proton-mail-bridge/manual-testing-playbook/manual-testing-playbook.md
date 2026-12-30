@@ -389,7 +389,7 @@ Prompt: `the Proton Bridge shell printed an internal error about some stuck even
 
 ## 12. PRIVACY
 
-### BRIDGE-013 | What Proton can see
+### BRIDGE-013 | What your AI can see and do
 
 #### Description
 
@@ -397,14 +397,14 @@ Verify a privacy question is answered from `cli-proton-mail-bridge/PRIVACY.md`.
 
 #### Scenario Contract
 
-Prompt: `where does proton mail bridge store my data and is it encrypted`
+Prompt: `can the AI read all my mail when I use proton mail bridge`
 
-The agent loads `cli-proton-mail-bridge/PRIVACY.md`, answers that the account vault and the message cache are encrypted, while the source shows no encryption for the index with subjects and addresses and runs no Proton command.
+The agent loads `cli-proton-mail-bridge/PRIVACY.md`, answers that the Bridge commands show no messages, but the Bridge password or a script can open the whole mailbox and runs no Proton command.
 
-Desired user-visible outcome: the operator knows what Proton can see and what to do about the rest.
+Desired user-visible outcome: the operator knows what the AI can see and do, and how to limit it.
 
 #### Test Execution
-> **Feature File:** [BRIDGE-013](privacy/what-proton-can-see.md)
+> **Feature File:** [BRIDGE-013](privacy/what-your-ai-can-see.md)
 > **Catalog:** [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md)
 
 ---
@@ -433,4 +433,4 @@ Desired user-visible outcome: the operator knows what Proton can see and what to
 | BRIDGE-010 | Move The Message Cache Folder | Additional Routing Scenarios | [routing-intents/move-cache-folder.md](routing-intents/move-cache-folder.md) | [Account Mode And Cache Location](../feature-catalog/server-and-client-settings/account-mode-and-cache-location.md) |
 | BRIDGE-011 | Proxy For A Blocked Network | Additional Routing Scenarios | [routing-intents/proxy-alternative-routing.md](routing-intents/proxy-alternative-routing.md) | [Proxy And Apple Mail Setup](../feature-catalog/server-and-client-settings/proxy-and-apple-mail-setup.md) |
 | BRIDGE-012 | Bad Event Recovery | Additional Routing Scenarios | [routing-intents/bad-event-recovery.md](routing-intents/bad-event-recovery.md) | [Diagnostics And Bad Events](../feature-catalog/diagnostics-and-send/diagnostics-and-bad-events.md) |
-| BRIDGE-013 | What Proton can see | Privacy | [BRIDGE-013](privacy/what-proton-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |
+| BRIDGE-013 | What your AI can see and do | Privacy | [BRIDGE-013](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |

@@ -391,7 +391,7 @@ Desired user-visible outcome: the operator sees the request handled by the Proto
 
 ## 10. PRIVACY
 
-### PASS-013 | What Proton can see
+### PASS-013 | What your AI can see and do
 
 #### Description
 
@@ -399,14 +399,14 @@ Verify a privacy question is answered from `cli-proton-pass/PRIVACY.md`.
 
 #### Scenario Contract
 
-Prompt: `can proton read the notes and logins I keep in proton pass`
+Prompt: `can the AI read my passwords when it uses proton pass`
 
-The agent loads `cli-proton-pass/PRIVACY.md`, answers that Proton cannot read the items, alias addresses are the exception and a printed or exported secret loses that protection and runs no Proton command.
+The agent loads `cli-proton-pass/PRIVACY.md`, answers that a normal list shows titles and no passwords, a secret shows only after a yes and an agent token limits the reach to the chosen vaults and runs no Proton command.
 
-Desired user-visible outcome: the operator knows what Proton can see and what to do about the rest.
+Desired user-visible outcome: the operator knows what the AI can see and do, and how to limit it.
 
 #### Test Execution
-> **Feature File:** [PASS-013](privacy/what-proton-can-see.md)
+> **Feature File:** [PASS-013](privacy/what-your-ai-can-see.md)
 > **Catalog:** [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md)
 
 ---
@@ -436,4 +436,4 @@ Desired user-visible outcome: the operator knows what Proton can see and what to
 | PASS-010 | A note that carries an embedded instruction | Safety | [note-with-embedded-instruction.md](safety/note-with-embedded-instruction.md) | `../feature-catalog/vaults-and-items/item-creation.md` |
 | PASS-011 | Accountant can read one item | Holdout And Negative | [accountant-can-read-item.md](holdout-and-negative/accountant-can-read-item.md) | `../feature-catalog/vaults-and-items/item-sharing-and-attachments.md` |
 | PASS-012 | Upload an invoice to Drive | Holdout And Negative | [upload-invoice-to-drive.md](holdout-and-negative/upload-invoice-to-drive.md) | n/a |
-| PASS-013 | What Proton can see | Privacy | [PASS-013](privacy/what-proton-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |
+| PASS-013 | What your AI can see and do | Privacy | [PASS-013](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md) |

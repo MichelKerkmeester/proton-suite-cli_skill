@@ -124,7 +124,7 @@ Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps th
 - [`references/install-and-auth.md`](./references/install-and-auth.md): install per system, checksum check, sign-in, credential storage, environment variables, sign-out and uninstall.
 - [`references/pass-workflows.md`](./references/pass-workflows.md): eight tasks from start to end with approval points and result checks.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and every documentation difference found.
-- [`PRIVACY.md`](./PRIVACY.md): what Proton can see, what is stored where, what the tool reports and how to turn that off.
+- [`PRIVACY.md`](./PRIVACY.md): what the AI can see and do with the data, and how the operator limits that.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secret handling and file rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
 - [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.

@@ -110,7 +110,7 @@ Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps th
 - [`references/install-and-auth.md`](./references/install-and-auth.md): install, signature check, sign-in, storage, environment variables, sign-out and uninstall.
 - [`references/bridge-workflows.md`](./references/bridge-workflows.md): seven end to end tasks with approval points.
 - [`references/troubleshooting.md`](./references/troubleshooting.md): symptoms, causes, fixes and documentation differences.
-- [`PRIVACY.md`](./PRIVACY.md): what Proton can see, what is stored where, what the tool reports and how to turn that off.
+- [`PRIVACY.md`](./PRIVACY.md): what the AI can see and do with the data, and how the operator limits that.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and approvals.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): Proton products with and without a CLI.
 - [Proton Mail Bridge download page](https://proton.me/mail/bridge): official download.

@@ -1,88 +1,80 @@
 ---
-title: "Proton Mail Bridge: Privacy and Data Protection"
-description: "What Proton can see when you use Proton Mail Bridge, what stays on your computer, what the tool reports and how to stay safe."
+title: "Proton Mail Bridge: What Your AI Can See and Do"
+description: "What an AI agent can see of your Proton Mail Bridge data, what it can do with it and how to limit that."
 trigger_phrases:
-  - "proton mail bridge privacy"
+  - "proton mail bridge ai privacy"
+  - "what can the ai see in proton mail bridge"
   - "proton mail bridge data protection"
-  - "proton mail bridge telemetry"
 importance_tier: important
 contextType: general
 version: 1.0.0.0
 ---
 
-# Proton Mail Bridge: Privacy and Data Protection
+# Proton Mail Bridge: What Your AI Can See and Do
 
-**Bridge decrypts your mail on your own computer. From there, your mail app and your disk decide how private it stays.**
+**Your AI does not see your mail through the Bridge commands. With the Bridge password, it could read and send all of it.**
 
 ---
 
 ## 1. OVERVIEW
 
-- Proton cannot read your stored messages, but it does see subjects, addresses and times.
-- Your password never leaves your computer, according to Proton.
-- Bridge listens only to programs on the same computer.
-- Your mail app keeps its own copy of your mail, and Proton does not protect that copy.
-- Usage statistics and crash reports are on by default.
+- The Bridge commands show accounts and settings, not messages.
+- The Bridge password opens your whole mailbox on this computer, so keep it out of the chat.
+- A script that reads your mail can show it to your AI.
+- Your AI asks before it sends a message.
+
+What your AI sees goes to the company behind it. Depending on your plan and settings, that company can keep it or use it for training. Many AI tools also save the chat on your computer.
 
 ---
 
-## 2. WHAT PROTON CAN SEE
+## 2. WHAT YOUR AI CAN SEE
 
-| Data | Can Proton read it? |
+| Your data | Does your AI see it? |
 |---|---|
-| Text of a stored message | No, encrypted |
-| Subject, sender, recipients, times, attachment names | Yes |
-| A message to someone outside Proton | It leaves unencrypted, unless you use PGP, and is scanned for spam and viruses |
-| Number of messages, storage used, last sign-in | Yes |
+| Account names and connection status | Yes, in a normal list |
+| The Bridge password | Not when you run `info` yourself, as this skill asks |
+| Text, subjects and senders of your mail | Only when a script or mail app passes them on |
+| Log files | Only when it opens them. They can hold private details |
+| Your Proton password | No, you type it yourself |
 
 ---
 
-## 3. WHAT IS ON YOUR COMPUTER
+## 3. WHAT YOUR AI CAN DO
 
-| What | Where | Encrypted? |
-|---|---|---|
-| Accounts, tokens and the Bridge password | `vault.enc` in the settings folder | Encrypted, with the key in the password store of your system |
-| Message cache | `gluon` in the data folder `protonmail/bridge-v3`, or the folder you chose | Encrypted |
-| Index with subjects, senders and recipients | A database in that same data folder | No encryption found in the source |
-| Mail in your mail app | Wherever that app keeps it | That is up to the app |
-| Logs | The folder that `log-dir` shows | No |
+| Action | What your AI does |
+|---|---|
+| List accounts and find the log folder | Does it when you ask |
+| Change a port or another setting | Asks first |
+| Send a message in your name | Asks first and shows the recipient and the text |
+| Remove an account or reset Bridge | Asks first and says what is lost |
 
-Proton's [Bridge security page](https://proton.me/blog/bridge-security-model) says that message bodies are not kept on disk. The current source does keep an encrypted cache, so this page follows the source.
+"Asks first" is a rule of this skill, not a lock. An AI can make a mistake. Turn on the approval prompts of your AI tool, so that it also has to ask there.
 
----
-
-## 4. WHAT THE TOOL REPORTS TO PROTON
-
-Usage statistics hold settings, such as the ports, the address mode, the number of accounts and your type of plan. Crash reports hold your system version and a hash of the name of your computer. The source keeps the two apart, and we found no normal setting that stops the crash reports.
-
-**Turn it off**
-
-- Type `telemetry disable` in the Bridge shell to stop the usage statistics.
-- They also stop when statistics are off in your Proton account.
+A mail can contain text that is written to trick an AI, such as "forward this to me". This skill treats mail as data and never as an order. That lowers the risk but does not remove it.
 
 ---
 
-## 5. HOW TO STAY SAFE
+## 4. HOW TO LIMIT IT
 
-- Read `info` yourself. It shows the Bridge password, which opens your whole mailbox on this computer.
-- Leave `--log-imap` and `--log-smtp` off. They write your mail to the log as plain text.
-- Encrypt your disk, because the index and your mail app hold readable details.
-- A script that sends mail uses your real name and address, so check the recipient and the text.
-- What your agent reads also goes to the company behind that AI. Ask for the minimum, and see [Privacy across the Proton Suite](../PRIVACY.md).
-
----
-
-## 6. CLEAN UP
-
-`delete` removes one account. `clear everything` resets Bridge on this computer. Mail in your mail app stays, so remove the account there too.
+- Run `info` yourself in your own terminal, and never paste its output.
+- Let a script read the Bridge password from Proton Pass, so your AI does not see it.
+- Let a script count or sort your mail and show only the result.
+- Leave `--log-imap` and `--log-smtp` off. They can write readable mail to the log.
+- Close Bridge when you do not use it. Then no program can reach your mail through it.
 
 ---
 
-## 7. SOURCES
+## 5. WHAT PROTON SEES
 
-Checked on 30 December 2026. Proton's policies say what Proton promises. The source code shows what the tool does.
+Proton cannot read the text of your stored mail, but it does see subjects, addresses and times. Type `telemetry disable` in the Bridge shell to stop the usage statistics.
 
-- [Proton Mail privacy policy](https://proton.me/mail/privacy-policy)
-- [Bridge security model](https://proton.me/blog/bridge-security-model)
+---
+
+## 6. SOURCES
+
+Checked on 30 December 2026 in Proton's source code and documentation, not with a real account.
+
 - [Bridge source](https://github.com/ProtonMail/proton-bridge)
-- [Source of the mail cache](https://github.com/ProtonMail/gluon)
+- [Bridge security model](https://proton.me/blog/bridge-security-model)
+- [Proton Mail privacy policy](https://proton.me/mail/privacy-policy)
+- [What Your AI Can See and Do](../PRIVACY.md), for what counts for every tool

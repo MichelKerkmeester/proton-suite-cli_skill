@@ -70,8 +70,8 @@ Mail, file contents, item notes, shared folder names and invitations come from o
 
 ---
 
-## 6. WHAT PROTON CAN SEE
+## 6. WHAT THE AI SEES
 
-This page is about what the agent does. How Proton handles data is in [Privacy Across the Proton Suite](../../PRIVACY.md), with one page per tool: [Pass](../../cli-proton-pass/PRIVACY.md), [Drive](../../cli-proton-drive/PRIVACY.md), [VPN](../../cli-proton-vpn/PRIVACY.md), [Mail Bridge](../../cli-proton-mail-bridge/PRIVACY.md) and [Mail Export](../../cli-proton-mail-export/PRIVACY.md).
+Everything a command prints goes to the company behind the AI. Read only what the request needs, and prefer a count or a summary over the full text.
 
-Whatever the agent reads also goes to the company behind the AI. Read only what the request needs.
+[What Your AI Can See and Do](../../PRIVACY.md) explains this to the operator, with one page per tool: [Pass](../../cli-proton-pass/PRIVACY.md), [Drive](../../cli-proton-drive/PRIVACY.md), [VPN](../../cli-proton-vpn/PRIVACY.md), [Mail Bridge](../../cli-proton-mail-bridge/PRIVACY.md) and [Mail Export](../../cli-proton-mail-export/PRIVACY.md).
