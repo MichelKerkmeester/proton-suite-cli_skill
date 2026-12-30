@@ -40,9 +40,10 @@ This repository is public.
 
 ---
 
-## 4. EXPORT AND REPLY
+## 4. FILES AND REPLY
 
-- Deliverables go to `export/`. Notes about one person's own setup go to `specs/personal/`. Git ignores both
+- Files go to the folder the operator names, outside this repository. Ask for one when the request names none
+- Notes about one person's own setup go to `specs/personal/`, which Git ignores
 - Start with the result. Name the command that ran and what the tool returned, without secret values
 - Say what was not checked. An upload, a backup or a connection counts as done only when the tool's own output shows it
 - End with what the operator has to do, or say that nothing is

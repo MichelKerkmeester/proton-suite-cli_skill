@@ -5,7 +5,7 @@ trigger_phrases:
   - "personal track"
   - "personal proton notes"
   - "private spec folder"
-  - "export folder"
+  - "notes that stay on this machine"
 version: 1.0.1.0
 ---
 
@@ -19,7 +19,7 @@ Keeps notes about your own Proton account on your own machine.
 
 ## 2. HOW IT WORKS
 
-`specs/personal/` holds plans and notes about one person's setup, and `export/` holds files the agent makes. Git ignores both. The privacy check also refuses a commit that adds a file there by force.
+`specs/personal/` holds plans and notes about one person's setup. Git ignores it, and the privacy check refuses a commit that adds a file there by force. Backups and downloads go to a folder the operator names, outside this repository.
 
 ---
 
@@ -30,7 +30,7 @@ Keeps notes about your own Proton account on your own machine.
 | File | Layer | Role |
 |---|---|---|
 | `specs/personal/README.md` | Guide | What belongs there |
-| `.gitignore` | Config | Keeps both folders out of git |
+| `.gitignore` | Config | Keeps the folder out of git |
 
 ### Validation And Tests
 

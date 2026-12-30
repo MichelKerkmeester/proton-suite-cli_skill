@@ -2,7 +2,7 @@
 name: cli-proton-pass
 description: "Use Proton Pass from the terminal: agent tokens, secret injection and vault management with pass-cli."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 <!-- Keywords: proton pass, pass-cli, proton pass cli, proton pass vault, proton pass secret, proton pass agent token, proton pass inject, proton pass run, proton pass ssh agent, proton pass login -->

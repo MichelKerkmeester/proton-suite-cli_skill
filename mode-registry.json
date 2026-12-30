@@ -1,6 +1,6 @@
 {
   "skill": "skilled-proton-suite",
-  "version": "1.0.1.0",
+  "version": "1.0.2.0",
   "resourceContractVersion": 1,
   "description": "One mode per official Proton command line tool. Each mode maps to the packet that owns the tool's contract.",
   "discriminator": {

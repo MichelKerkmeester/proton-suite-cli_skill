@@ -23,7 +23,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent
 PACKET_FILES = ("SKILL.md", "ROUTER.md", "README.md")
 PACKAGES = ("feature-catalog", "manual-testing-playbook")
-SKIP = {".git", ".claude", ".codex", ".opencode", ".pi", ".skilled", ".vibe", "scratch", "export"}
+SKIP = {".git", ".claude", ".codex", ".opencode", ".pi", ".skilled", ".vibe", "scratch"}
 
 # ───────────────────────────────────────────────────────────────
 # 2. CHECKS

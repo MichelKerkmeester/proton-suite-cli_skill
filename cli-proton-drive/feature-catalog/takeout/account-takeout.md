@@ -39,7 +39,7 @@ Photo timeline files go under `photos/timeline/<year>/<month>/`. Photos without 
 
 `takeout run` is Change because it writes local files. Show the local folder and the selected sections and wait for a yes on the exact command and target. State that it never changes the account. `revisions` needs `my-files` or `devices`. Takeout never prompts.
 
-Check the result with exit code 0, the JSON manifest on stdout and `./export/drive-takeout/manifest.json`. Read `included`, `sections` and each section `manifest.json`.
+Check the result with exit code 0, the JSON manifest on stdout and `~/Documents/drive-takeout/manifest.json`. Read `included`, `sections` and each section `manifest.json`.
 
 ### Known gaps
 

@@ -2,7 +2,7 @@
 name: cli-proton-drive
 description: "Operates the Proton Drive CLI: files, folders, sharing, photos, albums and takeout with exact flags and risk classes."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 <!-- Keywords: proton drive, proton-drive, proton drive cli, upload to proton drive, download from proton drive, proton drive share link, proton drive takeout, proton photos -->
@@ -127,7 +127,7 @@ Always set conflict strategies in scripts because the tool prompts without them.
 - Suite hub [`SKILL.md`](../SKILL.md) routes `cli-proton-drive` through `mode-registry.json`.
 - Shared rules live in [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md) and [`cli-landscape.md`](../shared/references/cli-landscape.md).
 - [`cli-proton-pass`](../cli-proton-pass/SKILL.md) owns `run` and `inject` when a secret must reach script input without printing.
-- Deliverables go to `export/`. Notes about one operator's own setup go to `specs/personal/`.
+- Files go to the folder the operator names, outside this repository. Notes about one operator's own setup go to `specs/personal/`.
 
 ---
 
@@ -153,4 +153,4 @@ Always set conflict strategies in scripts because the tool prompts without them.
 | List the photo timeline | `proton-drive photo timeline` |
 | Upload photos safely | `proton-drive photo upload -c rename ./photos` |
 | Create an album | `proton-drive album create "Trip"` |
-| Run an account takeout | `proton-drive takeout run -i my-files -i photos -i revisions ./export/drive-takeout` |
+| Run an account takeout | `proton-drive takeout run -i my-files -i photos -i revisions ~/Documents/drive-takeout` |

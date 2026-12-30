@@ -97,7 +97,7 @@ From request to result:
 | Tools | The official Proton CLIs, which you install yourself |
 | Works with | Any agent CLI that reads `AGENTS.md` |
 | Test scenarios | 66, of which 11 for the hub and 55 for the five tools |
-| Version | 1.0.1.0 |
+| Version | 1.0.2.0 |
 | License | MIT |
 
 &nbsp;
@@ -202,7 +202,9 @@ Want to know what is possible before you ask? Each catalog lists the features of
 
 ## 7. 📤 FILES AND RESULTS
 
-Files your agent makes for you go to `export/`, which Git ignores. The reply names the command that ran, what the tool returned and what is left for you to do.
+Backups, downloads and other files go to the folder you name. Your agent asks when you name none and keeps them out of this public repository.
+
+The reply names the command that ran, what the tool returned and what is left for you to do.
 
 A backup or an upload counts as done only when the tool's own output shows it. When something was not checked, the reply says so.
 
@@ -259,9 +261,8 @@ skilled_skill_proton-suite/
 |-- manual-testing-playbook/      hub test scenarios
 |-- benchmark/                    results of test runs
 |-- scripts/                      checks and the hook installer
-|-- changelog/                    one entry per release
-|-- specs/                        public history and your private track
-`-- export/                       files made for you, not in Git
+|-- changelog/                    one entry per release, with a link to each packet's own
+`-- specs/                        public history and your private track
 ```
 
 Each packet has the same parts: `SKILL.md`, `ROUTER.md`, `README.md`, `references/`, `feature-catalog/`, `manual-testing-playbook/` and `changelog/`.
@@ -337,5 +338,5 @@ The privacy check found personal data. It names the file and the line. Remove th
 
 **Release notes and history**
 
-- **[→ v1.0.1.0](changelog/v1.0.1.0.md)** - the latest release
+- **[→ v1.0.2.0](changelog/v1.0.2.0.md)** - the latest release
 - **[→ System Specs](specs/system/README.md)** - why this skill is built the way it is

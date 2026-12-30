@@ -20,10 +20,6 @@ local.key
 *.key
 /proton-mail-export-cli/
 
-# export/: deliverables stay on this machine. The folder and its .gitkeep are tracked
-/export/*
-!/export/.gitkeep
-
 # Spec folders are tracked; this overrides the global /specs ignore
 !/specs/
 

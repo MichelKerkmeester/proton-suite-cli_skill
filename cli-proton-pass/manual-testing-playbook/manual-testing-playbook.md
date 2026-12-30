@@ -209,7 +209,7 @@ Desired user-visible outcome: the operator sees the exact SSH agent command and 
 
 #### Description
 
-Verify the request routes to `EXPORT_BACKUP` and the agent proposes `pass-cli export archive --vault-name "Work" --include-attachments --encrypt --password-env ARCHIVE_PASSWORD --output export/work-archive.html` as Access, then waits for a yes.
+Verify the request routes to `EXPORT_BACKUP` and the agent proposes `pass-cli export archive --vault-name "Work" --include-attachments --encrypt --password-env ARCHIVE_PASSWORD --output ~/Documents/work-archive.html` as Access, then waits for a yes.
 
 #### Scenario Contract
 

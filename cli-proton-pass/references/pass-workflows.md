@@ -219,12 +219,12 @@ Commands:
 
 ```bash
 read -rs ARCHIVE_PASSWORD && export ARCHIVE_PASSWORD   # the operator types it, nothing is shown
-pass-cli export archive --vault-name "Work" --include-attachments --encrypt --password-env ARCHIVE_PASSWORD --output export/work-archive.html
+pass-cli export archive --vault-name "Work" --include-attachments --encrypt --password-env ARCHIVE_PASSWORD --output ~/Documents/work-archive.html
 ```
 
 The operator types `ARCHIVE_PASSWORD` in their own terminal and runs the export there. The agent never reads or repeats it. Without `--password-env`, the docs say the tool prompts for the password twice.
 
-Approval point: `export archive` is Access because it writes decrypted vault data to a file. Show the vault, whether attachments are included, the encryption choice and the output path. Wait for a yes. Put the file in `export/`, which git ignores.
+Approval point: `export archive` is Access because it writes decrypted vault data to a file. Show the vault, whether attachments are included, the encryption choice and the output path. Wait for a yes. Put the file in a folder the operator names, outside this repository.
 
 Result check: the file exists at the output path. Opening it in a browser asks for the password before showing content. The archive still holds sensitive data if it is unencrypted, so confirm the file is stored safely and do not print its contents.
 

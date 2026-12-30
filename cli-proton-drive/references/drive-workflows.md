@@ -133,16 +133,16 @@ proton-drive filesystem delete /trash/old.txt
 
 ## 7. RUN AN ACCOUNT TAKEOUT
 
-**Goal**: export My files with older versions and photos into `./export/drive-takeout`.
+**Goal**: export My files with older versions and photos into `~/Documents/drive-takeout`.
 
 ```bash
-mkdir -p ./export/drive-takeout
-proton-drive takeout run -i my-files -i photos -i revisions --json ./export/drive-takeout
+mkdir -p ~/Documents/drive-takeout
+proton-drive takeout run -i my-files -i photos -i revisions --json ~/Documents/drive-takeout
 ```
 
 **Approval point**: Change, because it writes local files. Show the local folder and the sections. It never changes the account. Takeout never prompts. The source forces `rename` for files and `merge` for folders. `revisions` requires `my-files` or `devices`.
 
-**Check**: exit code 0, the JSON manifest on stdout and `./export/drive-takeout/manifest.json`. Read `included`, `sections` and each section `manifest.json`. Any failed item makes the command exit 1 after the manifests are written. Proton Docs or Sheets are skipped. Photos go under `photos/timeline/<year>/<month>/` and `photos/albums/<album>/`.
+**Check**: exit code 0, the JSON manifest on stdout and `~/Documents/drive-takeout/manifest.json`. Read `included`, `sections` and each section `manifest.json`. Any failed item makes the command exit 1 after the manifests are written. Proton Docs or Sheets are skipped. Photos go under `photos/timeline/<year>/<month>/` and `photos/albums/<album>/`.
 
 ---
 

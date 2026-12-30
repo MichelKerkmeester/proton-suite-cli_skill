@@ -64,6 +64,6 @@ Mail, file contents, item notes, shared folder names and invitations come from o
 
 ## 5. WHERE FILES GO
 
-- Deliverables go to `export/`, which git ignores.
+- Backups, downloads and other files go to the folder the operator names, outside this repository. Ask for one when the request names none.
 - Notes about one person's own Proton setup go to `specs/personal/`, which git ignores too.
 - Examples in this repository use invented names, such as `alex@example.com`, `Work` and `SHARE_ID`.

@@ -2,7 +2,7 @@
 name: skilled-proton-suite
 description: "Proton Suite hub: picks the packet for Proton Pass, Drive, VPN, Mail Bridge or Mail Export and its official CLI."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 <!-- Keywords: proton suite, proton cli, proton pass, pass-cli, proton drive, proton-drive, proton vpn, protonvpn, proton mail bridge, protonmail-bridge, proton mail export, proton-mail-export-cli -->

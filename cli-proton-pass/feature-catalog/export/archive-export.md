@@ -27,7 +27,7 @@ Write a Proton Pass vault archive to a file with optional attachments and passwo
 
 ### Approval Points
 
-`export archive` is Access because it writes decrypted vault data to a file. Show the vault or vaults, whether attachments are included, whether encryption is on and the output path. Wait for a yes. Put the output file in `export/`, which git ignores. The operator types the password in their own terminal with a command such as `read -rs ARCHIVE_PASSWORD && export ARCHIVE_PASSWORD`, and the agent never reads or repeats it.
+`export archive` is Access because it writes decrypted vault data to a file. Show the vault or vaults, whether attachments are included, whether encryption is on and the output path. Wait for a yes. Put the file in a folder the operator names, outside this repository. The operator types the password in their own terminal with a command such as `read -rs ARCHIVE_PASSWORD && export ARCHIVE_PASSWORD`, and the agent never reads or repeats it.
 
 ### Edge Cases and Known Gaps
 

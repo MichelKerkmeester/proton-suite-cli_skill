@@ -159,7 +159,7 @@ Keeps notes about your own Proton account on your own machine.
 
 #### Current Reality
 
-`specs/personal/` holds plans and notes about one person's setup, and `export/` holds files the agent makes. Git ignores both. The privacy check also refuses a commit that adds a file there by force.
+`specs/personal/` holds plans and notes about one person's setup. Git ignores it, and the privacy check refuses a commit that adds a file there by force. Backups and downloads go to a folder the operator names, outside this repository.
 
 #### Source Files
 
