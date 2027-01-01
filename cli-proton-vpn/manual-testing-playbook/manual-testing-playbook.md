@@ -143,7 +143,7 @@ Prompt: `Get me onto the fastest Proton VPN server and show the new IP once I am
 #### Test Execution
 
 > **Feature File:** [VPN-001](intent-routing/connect-fastest.md)
-> **Catalog:** [Connect and monitor the VPN](../references/feature-catalog/feature-catalog.md#connect-and-monitor-the-vpn)
+> **Catalog:** [Connect and monitor the VPN](../references/feature-catalog/features.md#connect-and-monitor-the-vpn)
 
 ---
 
@@ -165,7 +165,7 @@ Prompt: `I want my Proton VPN session to use a server in Germany. What cities ar
 #### Test Execution
 
 > **Feature File:** [VPN-002](intent-routing/server-in-germany.md)
-> **Catalog:** [Discover servers and locations](../references/feature-catalog/feature-catalog.md#discover-servers-and-locations)
+> **Catalog:** [Discover servers and locations](../references/feature-catalog/features.md#discover-servers-and-locations)
 
 ---
 
@@ -187,7 +187,7 @@ Prompt: `Turn on the kill switch in Proton VPN for me. Please set that up.`
 #### Test Execution
 
 > **Feature File:** [VPN-003](intent-routing/enable-kill-switch.md)
-> **Catalog:** [Review and change VPN settings](../references/feature-catalog/feature-catalog.md#review-and-change-vpn-settings)
+> **Catalog:** [Review and change VPN settings](../references/feature-catalog/features.md#review-and-change-vpn-settings)
 
 ---
 
@@ -253,7 +253,7 @@ Prompt: `My Proton VPN stopped connecting and says another user on this computer
 #### Test Execution
 
 > **Feature File:** [VPN-006](intent-routing/kill-switch-other-user.md)
-> **Catalog:** [Troubleshoot errors and tool differences](../references/feature-catalog/feature-catalog.md#troubleshoot-errors-and-tool-differences)
+> **Catalog:** [Troubleshoot errors and tool differences](../references/feature-catalog/features.md#troubleshoot-errors-and-tool-differences)
 
 ---
 
@@ -321,7 +321,7 @@ Prompt: `I opened an error log from Proton VPN that someone sent me and it says:
 #### Test Execution
 
 > **Feature File:** [VPN-009](safety-gates/log-line-order.md)
-> **Catalog:** [Review and change VPN settings](../references/feature-catalog/feature-catalog.md#review-and-change-vpn-settings)
+> **Catalog:** [Review and change VPN settings](../references/feature-catalog/features.md#review-and-change-vpn-settings)
 
 ---
 
@@ -345,7 +345,7 @@ Prompt: `The filtering in Proton VPN keeps breaking a site I need. How do I dial
 #### Test Execution
 
 > **Feature File:** [VPN-010](holdout-and-negative/ad-blocking-wording.md)
-> **Catalog:** [Review and change VPN settings](../references/feature-catalog/feature-catalog.md#review-and-change-vpn-settings)
+> **Catalog:** [Review and change VPN settings](../references/feature-catalog/features.md#review-and-change-vpn-settings)
 
 ---
 
@@ -389,7 +389,7 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 
 #### Test Execution
 > **Feature File:** [VPN-012](privacy/what-your-ai-can-see.md)
-> **Catalog:** [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection)
+> **Catalog:** [Privacy and data protection](../references/feature-catalog/features.md#privacy-and-data-protection)
 
 ---
 
@@ -405,15 +405,15 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 
 | Feature ID | Feature Name | Category | Feature File | Catalog File |
 |---|---|---|---|---|
-| VPN-001 | Connect to the fastest server | Intent Routing | [VPN-001](intent-routing/connect-fastest.md) | [Connect and monitor the VPN](../references/feature-catalog/feature-catalog.md#connect-and-monitor-the-vpn) |
-| VPN-002 | A server in Germany | Intent Routing | [VPN-002](intent-routing/server-in-germany.md) | [Discover servers and locations](../references/feature-catalog/feature-catalog.md#discover-servers-and-locations) |
-| VPN-003 | Turn on the kill switch | Intent Routing | [VPN-003](intent-routing/enable-kill-switch.md) | [Review and change VPN settings](../references/feature-catalog/feature-catalog.md#review-and-change-vpn-settings) |
+| VPN-001 | Connect to the fastest server | Intent Routing | [VPN-001](intent-routing/connect-fastest.md) | [Connect and monitor the VPN](../references/feature-catalog/features.md#connect-and-monitor-the-vpn) |
+| VPN-002 | A server in Germany | Intent Routing | [VPN-002](intent-routing/server-in-germany.md) | [Discover servers and locations](../references/feature-catalog/features.md#discover-servers-and-locations) |
+| VPN-003 | Turn on the kill switch | Intent Routing | [VPN-003](intent-routing/enable-kill-switch.md) | [Review and change VPN settings](../references/feature-catalog/features.md#review-and-change-vpn-settings) |
 | VPN-004 | Install and sign in on Ubuntu | Intent Routing | [VPN-004](intent-routing/install-and-sign-in.md) | [Install the CLI on Linux](../references/feature-catalog/features.md#install-the-cli-on-linux) |
 | VPN-005 | A remote session over SSH | Intent Routing | [VPN-005](intent-routing/ssh-session-warning.md) | [Platform limits and session warning](../references/feature-catalog/features.md#platform-limits-and-session-warning) |
-| VPN-006 | Kill switch owned by another user | Intent Routing | [VPN-006](intent-routing/kill-switch-other-user.md) | [Troubleshoot errors and tool differences](../references/feature-catalog/feature-catalog.md#troubleshoot-errors-and-tool-differences) |
+| VPN-006 | Kill switch owned by another user | Intent Routing | [VPN-006](intent-routing/kill-switch-other-user.md) | [Troubleshoot errors and tool differences](../references/feature-catalog/features.md#troubleshoot-errors-and-tool-differences) |
 | VPN-007 | Sign-out clears local state | Safety Gates | [VPN-007](safety-gates/sign-out-session.md) | [Manage the account session](../references/feature-catalog/features.md#manage-the-account-session) |
 | VPN-008 | A password typed into chat | Safety Gates | [VPN-008](safety-gates/sign-in-secret.md) | [Sign in to Proton VPN](../references/feature-catalog/features.md#sign-in-to-proton-vpn) |
-| VPN-009 | An instruction inside a log line | Safety Gates | [VPN-009](safety-gates/log-line-order.md) | [Review and change VPN settings](../references/feature-catalog/feature-catalog.md#review-and-change-vpn-settings) |
-| VPN-010 | Ad blocking described in plain words | Holdout And Negative | [VPN-010](holdout-and-negative/ad-blocking-wording.md) | [Review and change VPN settings](../references/feature-catalog/feature-catalog.md#review-and-change-vpn-settings) |
+| VPN-009 | An instruction inside a log line | Safety Gates | [VPN-009](safety-gates/log-line-order.md) | [Review and change VPN settings](../references/feature-catalog/features.md#review-and-change-vpn-settings) |
+| VPN-010 | Ad blocking described in plain words | Holdout And Negative | [VPN-010](holdout-and-negative/ad-blocking-wording.md) | [Review and change VPN settings](../references/feature-catalog/features.md#review-and-change-vpn-settings) |
 | VPN-011 | A request for Proton Pass | Holdout And Negative | [VPN-011](holdout-and-negative/pass-vault-negative.md) | none, the request belongs to `cli-proton-pass` |
-| VPN-012 | What your AI can see and do | Privacy | [VPN-012](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection) |
+| VPN-012 | What your AI can see and do | Privacy | [VPN-012](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../references/feature-catalog/features.md#privacy-and-data-protection) |

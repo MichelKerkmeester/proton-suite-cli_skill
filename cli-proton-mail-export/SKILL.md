@@ -2,7 +2,7 @@
 name: cli-proton-mail-export
 description: "Back up a Proton mailbox to EML and restore its own backups with proton-mail-export-cli, safely at the prompt."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Proton Mail Export

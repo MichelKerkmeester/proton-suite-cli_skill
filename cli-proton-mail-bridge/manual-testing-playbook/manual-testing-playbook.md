@@ -405,7 +405,7 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 
 #### Test Execution
 > **Feature File:** [BRIDGE-013](privacy/what-your-ai-can-see.md)
-> **Catalog:** [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection)
+> **Catalog:** [Privacy and data protection](../references/feature-catalog/features--accounts-and-settings.md#privacy-and-data-protection)
 
 ---
 
@@ -433,4 +433,4 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 | BRIDGE-010 | Move The Message Cache Folder | Additional Routing Scenarios | [routing-intents/move-cache-folder.md](routing-intents/move-cache-folder.md) | [Account Mode And Cache Location](../references/feature-catalog/features--accounts-and-settings.md#account-mode-and-cache-location) |
 | BRIDGE-011 | Proxy For A Blocked Network | Additional Routing Scenarios | [routing-intents/proxy-alternative-routing.md](routing-intents/proxy-alternative-routing.md) | [Proxy And Apple Mail Setup](../references/feature-catalog/features--accounts-and-settings.md#proxy-and-apple-mail-setup) |
 | BRIDGE-012 | Bad Event Recovery | Additional Routing Scenarios | [routing-intents/bad-event-recovery.md](routing-intents/bad-event-recovery.md) | [Diagnostics And Bad Events](../references/feature-catalog/features--shell-flags-and-diagnostics.md#diagnostics-and-bad-events) |
-| BRIDGE-013 | What your AI can see and do | Privacy | [BRIDGE-013](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection) |
+| BRIDGE-013 | What your AI can see and do | Privacy | [BRIDGE-013](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../references/feature-catalog/features--accounts-and-settings.md#privacy-and-data-protection) |

@@ -85,7 +85,7 @@ The command transcript, the agent reply and the list of files the agent read.
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Review and change VPN settings](../../references/feature-catalog/feature-catalog.md#review-and-change-vpn-settings) | Feature-catalog leaf describing the settings commands |
+| [Review and change VPN settings](../../references/feature-catalog/features.md#review-and-change-vpn-settings) | Feature-catalog leaf describing the settings commands |
 
 ### Implementation And Test Anchors
 

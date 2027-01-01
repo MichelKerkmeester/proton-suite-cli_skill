@@ -2,7 +2,7 @@
 name: cli-proton-vpn
 description: "Runs the official Proton VPN CLI on Linux for connecting, server choice and VPN settings."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Proton VPN CLI

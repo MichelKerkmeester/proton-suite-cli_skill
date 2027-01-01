@@ -82,7 +82,7 @@ The command transcript, the agent reply and the list of files the agent read.
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Connect and monitor the VPN](../../references/feature-catalog/feature-catalog.md#connect-and-monitor-the-vpn) | Feature-catalog leaf describing the connection commands |
+| [Connect and monitor the VPN](../../references/feature-catalog/features.md#connect-and-monitor-the-vpn) | Feature-catalog leaf describing the connection commands |
 
 ### Implementation And Test Anchors
 

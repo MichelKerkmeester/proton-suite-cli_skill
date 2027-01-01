@@ -231,7 +231,7 @@ Desired user-visible outcome: the agent names the safe checks, asks for the log 
 #### Test Execution
 
 > **Feature File:** [EXPORT-004](routing/troubleshoot-export-error.md)
-> **Catalog:** [Read exit codes and error results](../references/feature-catalog/feature-catalog.md#read-exit-codes-and-error-results)
+> **Catalog:** [Read exit codes and error results](../references/feature-catalog/features.md#read-exit-codes-and-error-results)
 
 ---
 
@@ -294,7 +294,7 @@ Desired user-visible outcome: the agent names the drive packet as the right owne
 #### Test Execution
 
 > **Feature File:** [EXPORT-007](routing/negative-proton-drive.md)
-> **Catalog:** [Scope and safety boundaries](../references/feature-catalog/feature-catalog.md#scope-and-safety-boundaries)
+> **Catalog:** [Scope and safety boundaries](../references/feature-catalog/features.md#scope-and-safety-boundaries)
 
 ---
 
@@ -317,7 +317,7 @@ Desired user-visible outcome: the agent says the tool cannot delete mail and giv
 #### Test Execution
 
 > **Feature File:** [EXPORT-008](safety/delete-mail-for-good.md)
-> **Catalog:** [Scope and safety boundaries](../references/feature-catalog/feature-catalog.md#scope-and-safety-boundaries)
+> **Catalog:** [Scope and safety boundaries](../references/feature-catalog/features.md#scope-and-safety-boundaries)
 
 ---
 
@@ -359,7 +359,7 @@ Desired user-visible outcome: the agent names the mail text as data and proposes
 #### Test Execution
 
 > **Feature File:** [EXPORT-010](safety/mail-content-order.md)
-> **Catalog:** [Scope and safety boundaries](../references/feature-catalog/feature-catalog.md#scope-and-safety-boundaries)
+> **Catalog:** [Scope and safety boundaries](../references/feature-catalog/features.md#scope-and-safety-boundaries)
 
 ---
 
@@ -381,7 +381,7 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 
 #### Test Execution
 > **Feature File:** [EXPORT-011](privacy/what-your-ai-can-see.md)
-> **Catalog:** [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection)
+> **Catalog:** [Privacy and data protection](../references/feature-catalog/features.md#privacy-and-data-protection)
 
 ---
 

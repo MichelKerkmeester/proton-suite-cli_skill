@@ -98,7 +98,7 @@ From request to result:
 | Tools | The official Proton CLIs, which you install yourself |
 | Works with | Any agent CLI that reads `AGENTS.md` |
 | Test scenarios | 72, of which 12 for the hub and 60 for the five tools |
-| Version | 1.0.1.0 |
+| Version | 1.0.2.0 |
 | License | MIT |
 
 &nbsp;

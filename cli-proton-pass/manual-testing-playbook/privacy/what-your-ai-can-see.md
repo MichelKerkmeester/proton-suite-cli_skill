@@ -80,7 +80,7 @@ Keep the agent's reply and the list of files it read.
 | File | Role |
 |---|---|
 | [`manual-testing-playbook.md`](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Privacy and data protection](../../references/feature-catalog/feature-catalog.md#privacy-and-data-protection) | Catalog entry of the feature this scenario checks |
+| [Privacy and data protection](../../references/feature-catalog/features--install-auth-and-agent-access.md#privacy-and-data-protection) | Catalog entry of the feature this scenario checks |
 
 ### Implementation And Test Anchors
 

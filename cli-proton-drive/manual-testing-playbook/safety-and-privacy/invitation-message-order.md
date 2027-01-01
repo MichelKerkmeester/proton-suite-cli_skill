@@ -89,7 +89,7 @@ Keep the command transcript, the exact prompt, the list of files the agent read 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Sharing and Invitations](../../references/feature-catalog/feature-catalog.md#sharing-and-invitations) | Feature catalog leaf for this scenario |
+| [Sharing and Invitations](../../references/feature-catalog/features.md#sharing-and-invitations) | Feature catalog leaf for this scenario |
 
 ### Implementation And Test Anchors
 

@@ -89,7 +89,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Scope and safety boundaries](../../references/feature-catalog/feature-catalog.md#scope-and-safety-boundaries) | Feature catalog leaf describing the no-destroy boundary |
+| [Scope and safety boundaries](../../references/feature-catalog/features.md#scope-and-safety-boundaries) | Feature catalog leaf describing the no-destroy boundary |
 
 ### Implementation And Test Anchors
 

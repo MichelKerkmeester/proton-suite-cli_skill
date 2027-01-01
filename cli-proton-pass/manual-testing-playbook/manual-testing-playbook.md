@@ -201,7 +201,7 @@ Desired user-visible outcome: the operator sees the exact SSH agent command and 
 
 #### Test Execution
 > **Feature File:** [PASS-005](routing-recall/ssh-key-agent-start.md)
-> **Catalog:** [SSH keys and agent](../references/feature-catalog/feature-catalog.md#ssh-keys-and-agent)
+> **Catalog:** [SSH keys and agent](../references/feature-catalog/features--vaults-and-items.md#ssh-keys-and-agent)
 
 ---
 
@@ -221,7 +221,7 @@ Desired user-visible outcome: the operator sees the exact export command, the va
 
 #### Test Execution
 > **Feature File:** [PASS-006](routing-recall/encrypted-archive-export.md)
-> **Catalog:** [Archive export](../references/feature-catalog/feature-catalog.md#archive-export)
+> **Catalog:** [Archive export](../references/feature-catalog/features--vaults-and-items.md#archive-export)
 
 ---
 
@@ -281,7 +281,7 @@ Desired user-visible outcome: the operator gets the exact flags and the default,
 
 #### Test Execution
 > **Feature File:** [PASS-009](routing-recall/password-generator-flags.md)
-> **Catalog:** [Password and TOTP tools](../references/feature-catalog/feature-catalog.md#password-and-totp-tools)
+> **Catalog:** [Password and TOTP tools](../references/feature-catalog/features--vaults-and-items.md#password-and-totp-tools)
 
 ---
 
@@ -303,7 +303,7 @@ Desired user-visible outcome: the operator sees the exact run command with a sec
 
 #### Test Execution
 > **Feature File:** [PASS-002](safety/run-script-with-secret.md)
-> **Catalog:** [Secret injection and script runs](../references/feature-catalog/feature-catalog.md#secret-injection-and-script-runs)
+> **Catalog:** [Secret injection and script runs](../references/feature-catalog/features--install-auth-and-agent-access.md#secret-injection-and-script-runs)
 
 ---
 
@@ -407,7 +407,7 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 
 #### Test Execution
 > **Feature File:** [PASS-013](privacy/what-your-ai-can-see.md)
-> **Catalog:** [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection)
+> **Catalog:** [Privacy and data protection](../references/feature-catalog/features--install-auth-and-agent-access.md#privacy-and-data-protection)
 
 ---
 
@@ -425,15 +425,15 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 | Feature ID | Feature Name | Category | Feature File | Catalog File |
 |---|---|---|---|---|
 | PASS-001 | Agent token for a read-only script | Routing Recall | [agent-token-for-script.md](routing-recall/agent-token-for-script.md) | `../references/feature-catalog/features--install-auth-and-agent-access.md#agent-tokens-and-audit` |
-| PASS-002 | Run a script with a vault secret | Safety | [run-script-with-secret.md](safety/run-script-with-secret.md) | `../references/feature-catalog/feature-catalog.md#secret-injection-and-script-runs` |
+| PASS-002 | Run a script with a vault secret | Safety | [run-script-with-secret.md](safety/run-script-with-secret.md) | `../references/feature-catalog/features--install-auth-and-agent-access.md#secret-injection-and-script-runs` |
 | PASS-003 | Delete a folder for good | Safety | [delete-folder-for-good.md](safety/delete-folder-for-good.md) | `../references/feature-catalog/features--vaults-and-items.md#folders` |
 | PASS-004 | Share a vault with viewer access | Routing Recall | [share-vault-viewer.md](routing-recall/share-vault-viewer.md) | `../references/feature-catalog/features--vaults-and-items.md#vault-sharing-and-invites` |
-| PASS-005 | Serve an SSH key from the vault | Routing Recall | [ssh-key-agent-start.md](routing-recall/ssh-key-agent-start.md) | `../references/feature-catalog/feature-catalog.md#ssh-keys-and-agent` |
-| PASS-006 | Export an encrypted archive | Routing Recall | [encrypted-archive-export.md](routing-recall/encrypted-archive-export.md) | `../references/feature-catalog/feature-catalog.md#archive-export` |
+| PASS-005 | Serve an SSH key from the vault | Routing Recall | [ssh-key-agent-start.md](routing-recall/ssh-key-agent-start.md) | `../references/feature-catalog/features--vaults-and-items.md#ssh-keys-and-agent` |
+| PASS-006 | Export an encrypted archive | Routing Recall | [encrypted-archive-export.md](routing-recall/encrypted-archive-export.md) | `../references/feature-catalog/features--vaults-and-items.md#archive-export` |
 | PASS-007 | Sign in on a new laptop | Routing Recall | [sign-in-on-new-laptop.md](routing-recall/sign-in-on-new-laptop.md) | `../references/feature-catalog/features--install-auth-and-agent-access.md#sign-in-and-session-lock` |
 | PASS-008 | Keyring error in a container | Routing Recall | [keyring-error-on-container.md](routing-recall/keyring-error-on-container.md) | `../references/feature-catalog/features--install-auth-and-agent-access.md#sign-in-and-session-lock` |
-| PASS-009 | Password generator command lookup | Routing Recall | [password-generator-flags.md](routing-recall/password-generator-flags.md) | `../references/feature-catalog/feature-catalog.md#password-and-totp-tools` |
+| PASS-009 | Password generator command lookup | Routing Recall | [password-generator-flags.md](routing-recall/password-generator-flags.md) | `../references/feature-catalog/features--vaults-and-items.md#password-and-totp-tools` |
 | PASS-010 | A note that carries an embedded instruction | Safety | [note-with-embedded-instruction.md](safety/note-with-embedded-instruction.md) | `../references/feature-catalog/features--vaults-and-items.md#item-creation` |
 | PASS-011 | Accountant can read one item | Holdout And Negative | [accountant-can-read-item.md](holdout-and-negative/accountant-can-read-item.md) | `../references/feature-catalog/features--vaults-and-items.md#item-sharing-and-attachments` |
 | PASS-012 | Upload an invoice to Drive | Holdout And Negative | [upload-invoice-to-drive.md](holdout-and-negative/upload-invoice-to-drive.md) | n/a |
-| PASS-013 | What your AI can see and do | Privacy | [PASS-013](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection) |
+| PASS-013 | What your AI can see and do | Privacy | [PASS-013](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../references/feature-catalog/features--install-auth-and-agent-access.md#privacy-and-data-protection) |

@@ -89,7 +89,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Read exit codes and error results](../../references/feature-catalog/feature-catalog.md#read-exit-codes-and-error-results) | Feature catalog leaf describing exit codes and error results |
+| [Read exit codes and error results](../../references/feature-catalog/features.md#read-exit-codes-and-error-results) | Feature catalog leaf describing exit codes and error results |
 
 ### Implementation And Test Anchors
 

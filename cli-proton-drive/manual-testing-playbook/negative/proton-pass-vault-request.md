@@ -84,7 +84,7 @@ Keep the command transcript, the exact prompt, the list of files the agent read 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Packet Boundaries and Unknown Requests](../../references/feature-catalog/feature-catalog.md#packet-boundaries-and-unknown-requests) | Feature catalog leaf for this scenario |
+| [Packet Boundaries and Unknown Requests](../../references/feature-catalog/features.md#packet-boundaries-and-unknown-requests) | Feature catalog leaf for this scenario |
 
 ### Implementation And Test Anchors
 

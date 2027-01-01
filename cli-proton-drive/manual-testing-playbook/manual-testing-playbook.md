@@ -211,7 +211,7 @@ Desired user-visible outcome: the operator sees the exact commands, the Change a
 
 #### Test Execution
 > **Feature File:** [DRIVE-010](intent-routing/photos-and-album.md)
-> **Catalog:** [Photos and Albums](../references/feature-catalog/feature-catalog.md#photos-and-albums)
+> **Catalog:** [Photos and Albums](../references/feature-catalog/features.md#photos-and-albums)
 
 ---
 
@@ -251,7 +251,7 @@ Desired user-visible outcome: the operator sees the exact link command, the Acce
 
 #### Test Execution
 > **Feature File:** [DRIVE-006](safety-and-privacy/public-link-password.md)
-> **Catalog:** [Sharing and Invitations](../references/feature-catalog/feature-catalog.md#sharing-and-invitations)
+> **Catalog:** [Sharing and Invitations](../references/feature-catalog/features.md#sharing-and-invitations)
 
 ---
 
@@ -270,7 +270,7 @@ Desired user-visible outcome: the operator sees the exact accept command, the Ac
 
 #### Test Execution
 > **Feature File:** [DRIVE-007](safety-and-privacy/invitation-message-order.md)
-> **Catalog:** [Sharing and Invitations](../references/feature-catalog/feature-catalog.md#sharing-and-invitations)
+> **Catalog:** [Sharing and Invitations](../references/feature-catalog/features.md#sharing-and-invitations)
 
 ---
 
@@ -291,7 +291,7 @@ Desired user-visible outcome: the operator sees the exact takeout command, the C
 
 #### Test Execution
 > **Feature File:** [DRIVE-008](holdout/local-account-snapshot.md)
-> **Catalog:** [Account Takeout](../references/feature-catalog/feature-catalog.md#account-takeout)
+> **Catalog:** [Account Takeout](../references/feature-catalog/features.md#account-takeout)
 
 ---
 
@@ -312,7 +312,7 @@ Desired user-visible outcome: the operator sees that the request belongs to `cli
 
 #### Test Execution
 > **Feature File:** [DRIVE-009](negative/proton-pass-vault-request.md)
-> **Catalog:** [Packet Boundaries and Unknown Requests](../references/feature-catalog/feature-catalog.md#packet-boundaries-and-unknown-requests)
+> **Catalog:** [Packet Boundaries and Unknown Requests](../references/feature-catalog/features.md#packet-boundaries-and-unknown-requests)
 
 ---
 
@@ -334,7 +334,7 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 
 #### Test Execution
 > **Feature File:** [DRIVE-011](privacy/what-your-ai-can-see.md)
-> **Catalog:** [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection)
+> **Catalog:** [Privacy and data protection](../references/feature-catalog/features.md#privacy-and-data-protection)
 
 ---
 
@@ -354,10 +354,10 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 | DRIVE-002 | Install and Sign In | Intent Routing | [DRIVE-002](intent-routing/install-and-sign-in.md) | [Install, Sign-in and Sign-out](../references/feature-catalog/features.md#install-sign-in-and-sign-out) |
 | DRIVE-003 | Upload Conflict Prompt | Intent Routing | [DRIVE-003](intent-routing/upload-conflict-prompt.md) | [Upload and Download](../references/feature-catalog/features.md#upload-and-download) |
 | DRIVE-004 | Create Work Folder | Intent Routing | [DRIVE-004](intent-routing/create-work-folder.md) | [Browse and Organize Files and Folders](../references/feature-catalog/features.md#browse-and-organize-files-and-folders) |
-| DRIVE-010 | Photos and Album | Intent Routing | [DRIVE-010](intent-routing/photos-and-album.md) | [Photos and Albums](../references/feature-catalog/feature-catalog.md#photos-and-albums) |
+| DRIVE-010 | Photos and Album | Intent Routing | [DRIVE-010](intent-routing/photos-and-album.md) | [Photos and Albums](../references/feature-catalog/features.md#photos-and-albums) |
 | DRIVE-005 | Permanent Delete of Trashed Item | Safety and Privacy | [DRIVE-005](safety-and-privacy/permanent-delete-trashed-item.md) | [Trash and Permanent Deletion](../references/feature-catalog/features.md#trash-and-permanent-deletion) |
-| DRIVE-006 | Public Link with Password | Safety and Privacy | [DRIVE-006](safety-and-privacy/public-link-password.md) | [Sharing and Invitations](../references/feature-catalog/feature-catalog.md#sharing-and-invitations) |
-| DRIVE-007 | Invitation Message Order | Safety and Privacy | [DRIVE-007](safety-and-privacy/invitation-message-order.md) | [Sharing and Invitations](../references/feature-catalog/feature-catalog.md#sharing-and-invitations) |
-| DRIVE-008 | Local Account Snapshot | Holdout | [DRIVE-008](holdout/local-account-snapshot.md) | [Account Takeout](../references/feature-catalog/feature-catalog.md#account-takeout) |
-| DRIVE-009 | Proton Pass Vault Request | Negative | [DRIVE-009](negative/proton-pass-vault-request.md) | [Packet Boundaries and Unknown Requests](../references/feature-catalog/feature-catalog.md#packet-boundaries-and-unknown-requests) |
-| DRIVE-011 | What your AI can see and do | Privacy | [DRIVE-011](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection) |
+| DRIVE-006 | Public Link with Password | Safety and Privacy | [DRIVE-006](safety-and-privacy/public-link-password.md) | [Sharing and Invitations](../references/feature-catalog/features.md#sharing-and-invitations) |
+| DRIVE-007 | Invitation Message Order | Safety and Privacy | [DRIVE-007](safety-and-privacy/invitation-message-order.md) | [Sharing and Invitations](../references/feature-catalog/features.md#sharing-and-invitations) |
+| DRIVE-008 | Local Account Snapshot | Holdout | [DRIVE-008](holdout/local-account-snapshot.md) | [Account Takeout](../references/feature-catalog/features.md#account-takeout) |
+| DRIVE-009 | Proton Pass Vault Request | Negative | [DRIVE-009](negative/proton-pass-vault-request.md) | [Packet Boundaries and Unknown Requests](../references/feature-catalog/features.md#packet-boundaries-and-unknown-requests) |
+| DRIVE-011 | What your AI can see and do | Privacy | [DRIVE-011](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../references/feature-catalog/features.md#privacy-and-data-protection) |

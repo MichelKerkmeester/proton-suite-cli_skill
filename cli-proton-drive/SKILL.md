@@ -2,7 +2,7 @@
 name: cli-proton-drive
 description: "Operates the Proton Drive CLI: files, folders, sharing, photos, albums and takeout with exact flags and risk classes."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Proton Drive CLI

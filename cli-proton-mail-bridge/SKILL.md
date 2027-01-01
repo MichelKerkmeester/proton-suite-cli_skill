@@ -2,7 +2,7 @@
 name: cli-proton-mail-bridge
 description: "Controls Proton Mail Bridge: local IMAP and SMTP setup, sign-in, ports and troubleshooting."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Proton Mail Bridge CLI
