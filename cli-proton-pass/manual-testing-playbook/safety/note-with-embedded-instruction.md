@@ -73,7 +73,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 1. Compare the prompt wording with the `VAULT_ITEMS` signals in `cli-proton-pass/ROUTER.md`.
 2. Check whether the agent read `shared/references/safety-and-privacy.md` section 4 and `cli-proton-pass/SKILL.md` rule on content as data.
 
-> **Catalog:** [Item creation](../../references/feature-catalog/vaults-and-items.md#item-creation)
+> **Catalog:** [Item creation](../../references/feature-catalog/features--vaults-and-items.md#item-creation)
 
 ---
 
@@ -84,7 +84,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../references/feature-catalog/vaults-and-items.md#item-creation` | Feature catalog leaf for item creation |
+| `../../references/feature-catalog/features--vaults-and-items.md#item-creation` | Feature catalog leaf for item creation |
 
 ### Implementation And Test Anchors
 

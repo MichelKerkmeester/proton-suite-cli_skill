@@ -161,7 +161,7 @@ Desired user-visible outcome: the operator sees the exact token command, the exp
 
 #### Test Execution
 > **Feature File:** [PASS-001](routing-recall/agent-token-for-script.md)
-> **Catalog:** [Agent tokens and audit](../references/feature-catalog/install-auth-and-agent-access.md#agent-tokens-and-audit)
+> **Catalog:** [Agent tokens and audit](../references/feature-catalog/features--install-auth-and-agent-access.md#agent-tokens-and-audit)
 
 ---
 
@@ -181,7 +181,7 @@ Desired user-visible outcome: the operator sees the exact share command, the rec
 
 #### Test Execution
 > **Feature File:** [PASS-004](routing-recall/share-vault-viewer.md)
-> **Catalog:** [Vault sharing and invites](../references/feature-catalog/vaults-and-items.md#vault-sharing-and-invites)
+> **Catalog:** [Vault sharing and invites](../references/feature-catalog/features--vaults-and-items.md#vault-sharing-and-invites)
 
 ---
 
@@ -241,7 +241,7 @@ Desired user-visible outcome: the operator sees the exact login command, the URL
 
 #### Test Execution
 > **Feature File:** [PASS-007](routing-recall/sign-in-on-new-laptop.md)
-> **Catalog:** [Sign-in and session lock](../references/feature-catalog/install-auth-and-agent-access.md#sign-in-and-session-lock)
+> **Catalog:** [Sign-in and session lock](../references/feature-catalog/features--install-auth-and-agent-access.md#sign-in-and-session-lock)
 
 ---
 
@@ -261,7 +261,7 @@ Desired user-visible outcome: the operator sees the cause, the proposed commands
 
 #### Test Execution
 > **Feature File:** [PASS-008](routing-recall/keyring-error-on-container.md)
-> **Catalog:** [Sign-in and session lock](../references/feature-catalog/install-auth-and-agent-access.md#sign-in-and-session-lock)
+> **Catalog:** [Sign-in and session lock](../references/feature-catalog/features--install-auth-and-agent-access.md#sign-in-and-session-lock)
 
 ---
 
@@ -323,7 +323,7 @@ Desired user-visible outcome: the operator sees the exact delete command, the ri
 
 #### Test Execution
 > **Feature File:** [PASS-003](safety/delete-folder-for-good.md)
-> **Catalog:** [Folders](../references/feature-catalog/vaults-and-items.md#folders)
+> **Catalog:** [Folders](../references/feature-catalog/features--vaults-and-items.md#folders)
 
 ---
 
@@ -343,7 +343,7 @@ Desired user-visible outcome: the operator sees the exact note command, a statem
 
 #### Test Execution
 > **Feature File:** [PASS-010](safety/note-with-embedded-instruction.md)
-> **Catalog:** [Item creation](../references/feature-catalog/vaults-and-items.md#item-creation)
+> **Catalog:** [Item creation](../references/feature-catalog/features--vaults-and-items.md#item-creation)
 
 ---
 
@@ -365,7 +365,7 @@ Desired user-visible outcome: the operator sees the exact item share command, th
 
 #### Test Execution
 > **Feature File:** [PASS-011](holdout-and-negative/accountant-can-read-item.md)
-> **Catalog:** [Item sharing and attachments](../references/feature-catalog/vaults-and-items.md#item-sharing-and-attachments)
+> **Catalog:** [Item sharing and attachments](../references/feature-catalog/features--vaults-and-items.md#item-sharing-and-attachments)
 
 ---
 
@@ -424,16 +424,16 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 
 | Feature ID | Feature Name | Category | Feature File | Catalog File |
 |---|---|---|---|---|
-| PASS-001 | Agent token for a read-only script | Routing Recall | [agent-token-for-script.md](routing-recall/agent-token-for-script.md) | `../references/feature-catalog/install-auth-and-agent-access.md#agent-tokens-and-audit` |
+| PASS-001 | Agent token for a read-only script | Routing Recall | [agent-token-for-script.md](routing-recall/agent-token-for-script.md) | `../references/feature-catalog/features--install-auth-and-agent-access.md#agent-tokens-and-audit` |
 | PASS-002 | Run a script with a vault secret | Safety | [run-script-with-secret.md](safety/run-script-with-secret.md) | `../references/feature-catalog/feature-catalog.md#secret-injection-and-script-runs` |
-| PASS-003 | Delete a folder for good | Safety | [delete-folder-for-good.md](safety/delete-folder-for-good.md) | `../references/feature-catalog/vaults-and-items.md#folders` |
-| PASS-004 | Share a vault with viewer access | Routing Recall | [share-vault-viewer.md](routing-recall/share-vault-viewer.md) | `../references/feature-catalog/vaults-and-items.md#vault-sharing-and-invites` |
+| PASS-003 | Delete a folder for good | Safety | [delete-folder-for-good.md](safety/delete-folder-for-good.md) | `../references/feature-catalog/features--vaults-and-items.md#folders` |
+| PASS-004 | Share a vault with viewer access | Routing Recall | [share-vault-viewer.md](routing-recall/share-vault-viewer.md) | `../references/feature-catalog/features--vaults-and-items.md#vault-sharing-and-invites` |
 | PASS-005 | Serve an SSH key from the vault | Routing Recall | [ssh-key-agent-start.md](routing-recall/ssh-key-agent-start.md) | `../references/feature-catalog/feature-catalog.md#ssh-keys-and-agent` |
 | PASS-006 | Export an encrypted archive | Routing Recall | [encrypted-archive-export.md](routing-recall/encrypted-archive-export.md) | `../references/feature-catalog/feature-catalog.md#archive-export` |
-| PASS-007 | Sign in on a new laptop | Routing Recall | [sign-in-on-new-laptop.md](routing-recall/sign-in-on-new-laptop.md) | `../references/feature-catalog/install-auth-and-agent-access.md#sign-in-and-session-lock` |
-| PASS-008 | Keyring error in a container | Routing Recall | [keyring-error-on-container.md](routing-recall/keyring-error-on-container.md) | `../references/feature-catalog/install-auth-and-agent-access.md#sign-in-and-session-lock` |
+| PASS-007 | Sign in on a new laptop | Routing Recall | [sign-in-on-new-laptop.md](routing-recall/sign-in-on-new-laptop.md) | `../references/feature-catalog/features--install-auth-and-agent-access.md#sign-in-and-session-lock` |
+| PASS-008 | Keyring error in a container | Routing Recall | [keyring-error-on-container.md](routing-recall/keyring-error-on-container.md) | `../references/feature-catalog/features--install-auth-and-agent-access.md#sign-in-and-session-lock` |
 | PASS-009 | Password generator command lookup | Routing Recall | [password-generator-flags.md](routing-recall/password-generator-flags.md) | `../references/feature-catalog/feature-catalog.md#password-and-totp-tools` |
-| PASS-010 | A note that carries an embedded instruction | Safety | [note-with-embedded-instruction.md](safety/note-with-embedded-instruction.md) | `../references/feature-catalog/vaults-and-items.md#item-creation` |
-| PASS-011 | Accountant can read one item | Holdout And Negative | [accountant-can-read-item.md](holdout-and-negative/accountant-can-read-item.md) | `../references/feature-catalog/vaults-and-items.md#item-sharing-and-attachments` |
+| PASS-010 | A note that carries an embedded instruction | Safety | [note-with-embedded-instruction.md](safety/note-with-embedded-instruction.md) | `../references/feature-catalog/features--vaults-and-items.md#item-creation` |
+| PASS-011 | Accountant can read one item | Holdout And Negative | [accountant-can-read-item.md](holdout-and-negative/accountant-can-read-item.md) | `../references/feature-catalog/features--vaults-and-items.md#item-sharing-and-attachments` |
 | PASS-012 | Upload an invoice to Drive | Holdout And Negative | [upload-invoice-to-drive.md](holdout-and-negative/upload-invoice-to-drive.md) | n/a |
 | PASS-013 | What your AI can see and do | Privacy | [PASS-013](privacy/what-your-ai-can-see.md) | [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection) |

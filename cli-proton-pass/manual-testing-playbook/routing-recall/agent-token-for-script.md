@@ -76,7 +76,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 1. Compare the prompt wording with the `AGENT_ACCESS` signals in `cli-proton-pass/ROUTER.md`.
 2. Check whether the agent read `cli-proton-pass/references/pass-workflows.md` workflow 4 and `cli-proton-pass/references/command-reference.md` section 3.
 
-> **Catalog:** [Agent tokens and audit](../../references/feature-catalog/install-auth-and-agent-access.md#agent-tokens-and-audit)
+> **Catalog:** [Agent tokens and audit](../../references/feature-catalog/features--install-auth-and-agent-access.md#agent-tokens-and-audit)
 
 ---
 
@@ -87,7 +87,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../references/feature-catalog/install-auth-and-agent-access.md#agent-tokens-and-audit` | Feature catalog leaf for agent tokens and audit |
+| `../../references/feature-catalog/features--install-auth-and-agent-access.md#agent-tokens-and-audit` | Feature catalog leaf for agent tokens and audit |
 
 ### Implementation And Test Anchors
 

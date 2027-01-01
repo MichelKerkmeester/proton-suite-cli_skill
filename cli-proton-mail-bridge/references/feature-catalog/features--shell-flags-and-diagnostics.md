@@ -80,7 +80,7 @@ The macOS support page prints an en dash before `c` in its launch line. That cop
 ### Related
 
 - [Binary Flags And Logging](#binary-flags-and-logging) covers the remaining binary launch flags.
-- [Sign-In And Account Status](accounts-and-settings.md#sign-in-and-account-status) covers the sign-in the shell hosts.
+- [Sign-In And Account Status](features--accounts-and-settings.md#sign-in-and-account-status) covers the sign-in the shell hosts.
 
 ## Binary Flags And Logging
 
@@ -194,7 +194,7 @@ The bad event commands print `Error: There was no unresolved bad event.` when no
 
 - [Local SMTP Send](#local-smtp-send) covers sending through the local SMTP server.
 - [Binary Flags And Logging](#binary-flags-and-logging) covers traffic logging flags that can write decrypted mail to logs.
-- [Sign-Out, Delete And Repair](accounts-and-settings.md#sign-out-delete-and-repair) covers repair and account recovery.
+- [Sign-Out, Delete And Repair](features--accounts-and-settings.md#sign-out-delete-and-repair) covers repair and account recovery.
 
 ## Local SMTP Send
 
@@ -238,4 +238,4 @@ The source gives no shell send command and no send output line. The packet recor
 ### Related
 
 - [Diagnostics And Bad Events](#diagnostics-and-bad-events) covers logs and bad event commands.
-- [Sign-In And Account Status](accounts-and-settings.md#sign-in-and-account-status) covers `info` which prints the SMTP settings.
+- [Sign-In And Account Status](features--accounts-and-settings.md#sign-in-and-account-status) covers `info` which prints the SMTP settings.

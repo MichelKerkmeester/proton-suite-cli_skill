@@ -98,7 +98,7 @@ Bridge can ask for a human verification URL, a two factor code, a security key a
 
 - [Sign-Out, Delete And Repair](#sign-out-delete-and-repair) covers logout, delete and repair.
 - [Clear Local Data](#clear-local-data) covers removing every stored account.
-- [Local SMTP Send](shell-flags-and-diagnostics.md#local-smtp-send) covers sending through the local server whose settings `info` prints.
+- [Local SMTP Send](features--shell-flags-and-diagnostics.md#local-smtp-send) covers sending through the local server whose settings `info` prints.
 
 ## Sign-Out, Delete And Repair
 
@@ -148,7 +148,7 @@ Show the exact command and target and wait for a yes before each command. A yes 
 
 - [Sign-In And Account Status](#sign-in-and-account-status) covers login, list and info.
 - [Clear Local Data](#clear-local-data) covers clearing every account or all local data.
-- [Diagnostics And Bad Events](shell-flags-and-diagnostics.md#diagnostics-and-bad-events) covers bad event commands.
+- [Diagnostics And Bad Events](features--shell-flags-and-diagnostics.md#diagnostics-and-bad-events) covers bad event commands.
 
 ## Clear Local Data
 
@@ -435,4 +435,4 @@ Automatic updates and Show All Mail default to true. Alternative routing default
 ### Related
 
 - [Account Mode And Cache Location](#account-mode-and-cache-location) covers account mode and cache folder changes.
-- [Diagnostics And Bad Events](shell-flags-and-diagnostics.md#diagnostics-and-bad-events) covers logs and diagnostics.
+- [Diagnostics And Bad Events](features--shell-flags-and-diagnostics.md#diagnostics-and-bad-events) covers logs and diagnostics.

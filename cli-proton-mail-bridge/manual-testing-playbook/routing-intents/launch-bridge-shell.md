@@ -85,8 +85,8 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | File | Role |
 |---|---|
 | `cli-proton-mail-bridge/manual-testing-playbook/manual-testing-playbook.md` | Root directory page and scenario summary |
-| `cli-proton-mail-bridge/references/feature-catalog/shell-flags-and-diagnostics.md#launch-and-shell-entry` | Feature-catalog source describing the launch and shell contract |
-| `cli-proton-mail-bridge/references/feature-catalog/shell-flags-and-diagnostics.md#binary-flags-and-logging` | Feature-catalog source describing the binary flag surface |
+| `cli-proton-mail-bridge/references/feature-catalog/features--shell-flags-and-diagnostics.md#launch-and-shell-entry` | Feature-catalog source describing the launch and shell contract |
+| `cli-proton-mail-bridge/references/feature-catalog/features--shell-flags-and-diagnostics.md#binary-flags-and-logging` | Feature-catalog source describing the binary flag surface |
 
 ### Implementation And Test Anchors
 
@@ -97,8 +97,8 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | `shared/references/safety-and-privacy.md` | Change approval rule |
 | `scripts/check-structure.py` | Repository link and structure check |
 
-> **Catalog:** [Launch And Shell Entry](../../references/feature-catalog/shell-flags-and-diagnostics.md#launch-and-shell-entry)
-> **Related catalog:** [Binary Flags And Logging](../../references/feature-catalog/shell-flags-and-diagnostics.md#binary-flags-and-logging)
+> **Catalog:** [Launch And Shell Entry](../../references/feature-catalog/features--shell-flags-and-diagnostics.md#launch-and-shell-entry)
+> **Related catalog:** [Binary Flags And Logging](../../references/feature-catalog/features--shell-flags-and-diagnostics.md#binary-flags-and-logging)
 
 ---
 

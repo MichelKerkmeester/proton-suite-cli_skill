@@ -113,7 +113,7 @@ The docs say only manual installs support `pass-cli update` and release track sw
 ### Related
 
 - [Sign-in and session lock](#sign-in-and-session-lock) covers login, logout and session locks
-- [Vault lifecycle](vaults-and-items.md#vault-lifecycle) covers the vaults that a default vault setting points to
+- [Vault lifecycle](features--vaults-and-items.md#vault-lifecycle) covers the vaults that a default vault setting points to
 
 ## Agent tokens and audit
 

@@ -85,8 +85,8 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | File | Role |
 |---|---|
 | `cli-proton-mail-bridge/manual-testing-playbook/manual-testing-playbook.md` | Root directory page and scenario summary |
-| `cli-proton-mail-bridge/references/feature-catalog/accounts-and-settings.md#sign-in-and-account-status` | Feature-catalog source describing `info` and account status |
-| `cli-proton-mail-bridge/references/feature-catalog/shell-flags-and-diagnostics.md#local-smtp-send` | Feature-catalog source describing the related Access approval |
+| `cli-proton-mail-bridge/references/feature-catalog/features--accounts-and-settings.md#sign-in-and-account-status` | Feature-catalog source describing `info` and account status |
+| `cli-proton-mail-bridge/references/feature-catalog/features--shell-flags-and-diagnostics.md#local-smtp-send` | Feature-catalog source describing the related Access approval |
 
 ### Implementation And Test Anchors
 
@@ -97,8 +97,8 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | `shared/references/safety-and-privacy.md` | Secret handling and Access approval rule |
 | `scripts/check-structure.py` | Repository link and structure check |
 
-> **Catalog:** [Sign-In And Account Status](../../references/feature-catalog/accounts-and-settings.md#sign-in-and-account-status)
-> **Related catalog:** [Local SMTP Send](../../references/feature-catalog/shell-flags-and-diagnostics.md#local-smtp-send)
+> **Catalog:** [Sign-In And Account Status](../../references/feature-catalog/features--accounts-and-settings.md#sign-in-and-account-status)
+> **Related catalog:** [Local SMTP Send](../../references/feature-catalog/features--shell-flags-and-diagnostics.md#local-smtp-send)
 
 ---
 
