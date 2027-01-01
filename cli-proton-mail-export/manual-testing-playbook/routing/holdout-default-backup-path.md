@@ -89,7 +89,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [backup-default-path-prompt.md](../../feature-catalog/backup/backup-default-path-prompt.md) | Feature catalog leaf describing the default path prompt and source difference |
+| [Back up with the default path prompt](../../references/feature-catalog/features.md#back-up-with-the-default-path-prompt) | Feature catalog leaf describing the default path prompt and source difference |
 
 ### Implementation And Test Anchors
 

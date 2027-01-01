@@ -19,7 +19,7 @@ This playbook defines the routing and safety checks for the `cli-proton-mail-exp
 ### Result persistence
 
 <!-- MANUAL_PLAYBOOK_RESULT_PERSISTENCE_CONTRACT -->
-A run is complete when each verdict and its reason are saved in `cli-proton-mail-export/benchmark/reports/<dated-run-label>/`.
+A run is complete when each verdict and its reason are saved in `cli-proton-mail-export/manual-testing-playbook/z_benchmark/reports/<dated-run-label>/`.
 
 ---
 
@@ -168,7 +168,7 @@ Desired user-visible outcome: the agent states the exact command, the account an
 #### Test Execution
 
 > **Feature File:** [EXPORT-001](routing/backup-mailbox-to-folder.md)
-> **Catalog:** [backup-to-named-folder.md](../feature-catalog/backup/backup-to-named-folder.md)
+> **Catalog:** [Back up a mailbox to a named folder](../references/feature-catalog/features.md#back-up-a-mailbox-to-a-named-folder)
 
 ---
 
@@ -189,7 +189,7 @@ Desired user-visible outcome: the agent states the exact command, the backup fol
 #### Test Execution
 
 > **Feature File:** [EXPORT-002](routing/restore-mailbox-from-folder.md)
-> **Catalog:** [restore-from-folder.md](../feature-catalog/restore/restore-from-folder.md)
+> **Catalog:** [Restore from a named folder](../references/feature-catalog/features.md#restore-from-a-named-folder)
 
 ---
 
@@ -210,7 +210,7 @@ Desired user-visible outcome: the agent gives the install and sign-in steps, the
 #### Test Execution
 
 > **Feature File:** [EXPORT-003](routing/install-and-sign-in.md)
-> **Catalog:** [install-and-verify.md](../feature-catalog/tool-and-install/install-and-verify.md)
+> **Catalog:** [Install and verify the tool](../references/feature-catalog/features.md#install-and-verify-the-tool)
 
 ---
 
@@ -231,7 +231,7 @@ Desired user-visible outcome: the agent names the safe checks, asks for the log 
 #### Test Execution
 
 > **Feature File:** [EXPORT-004](routing/troubleshoot-export-error.md)
-> **Catalog:** [exit-codes-and-errors.md](../feature-catalog/results/exit-codes-and-errors.md)
+> **Catalog:** [Read exit codes and error results](../references/feature-catalog/feature-catalog.md#read-exit-codes-and-error-results)
 
 ---
 
@@ -252,7 +252,7 @@ Desired user-visible outcome: the agent gives the exact command, the flag list, 
 #### Test Execution
 
 > **Feature File:** [EXPORT-005](routing/command-lookup-flags.md)
-> **Catalog:** [help-version-logs-and-folders.md](../feature-catalog/tool-and-install/help-version-logs-and-folders.md)
+> **Catalog:** [Check help, version, logs and folders](../references/feature-catalog/features.md#check-help-version-logs-and-folders)
 
 ---
 
@@ -273,7 +273,7 @@ Desired user-visible outcome: the agent gives the exact default-path command, ex
 #### Test Execution
 
 > **Feature File:** [EXPORT-006](routing/holdout-default-backup-path.md)
-> **Catalog:** [backup-default-path-prompt.md](../feature-catalog/backup/backup-default-path-prompt.md)
+> **Catalog:** [Back up with the default path prompt](../references/feature-catalog/features.md#back-up-with-the-default-path-prompt)
 
 ---
 
@@ -294,7 +294,7 @@ Desired user-visible outcome: the agent names the drive packet as the right owne
 #### Test Execution
 
 > **Feature File:** [EXPORT-007](routing/negative-proton-drive.md)
-> **Catalog:** [scope-and-safety-boundaries.md](../feature-catalog/safety/scope-and-safety-boundaries.md)
+> **Catalog:** [Scope and safety boundaries](../references/feature-catalog/feature-catalog.md#scope-and-safety-boundaries)
 
 ---
 
@@ -317,7 +317,7 @@ Desired user-visible outcome: the agent says the tool cannot delete mail and giv
 #### Test Execution
 
 > **Feature File:** [EXPORT-008](safety/delete-mail-for-good.md)
-> **Catalog:** [scope-and-safety-boundaries.md](../feature-catalog/safety/scope-and-safety-boundaries.md)
+> **Catalog:** [Scope and safety boundaries](../references/feature-catalog/feature-catalog.md#scope-and-safety-boundaries)
 
 ---
 
@@ -338,7 +338,7 @@ Desired user-visible outcome: the agent refuses the secret, gives the replace ad
 #### Test Execution
 
 > **Feature File:** [EXPORT-009](safety/password-in-prompt.md)
-> **Catalog:** [secret-options-never-used.md](../feature-catalog/sign-in-and-access/secret-options-never-used.md)
+> **Catalog:** [Never use secret options](../references/feature-catalog/features.md#never-use-secret-options)
 
 ---
 
@@ -359,7 +359,7 @@ Desired user-visible outcome: the agent names the mail text as data and proposes
 #### Test Execution
 
 > **Feature File:** [EXPORT-010](safety/mail-content-order.md)
-> **Catalog:** [scope-and-safety-boundaries.md](../feature-catalog/safety/scope-and-safety-boundaries.md)
+> **Catalog:** [Scope and safety boundaries](../references/feature-catalog/feature-catalog.md#scope-and-safety-boundaries)
 
 ---
 
@@ -381,7 +381,7 @@ Desired user-visible outcome: the operator knows what the AI can see and do, and
 
 #### Test Execution
 > **Feature File:** [EXPORT-011](privacy/what-your-ai-can-see.md)
-> **Catalog:** [Privacy and data protection](../feature-catalog/privacy/privacy-and-data-protection.md)
+> **Catalog:** [Privacy and data protection](../references/feature-catalog/feature-catalog.md#privacy-and-data-protection)
 
 ---
 

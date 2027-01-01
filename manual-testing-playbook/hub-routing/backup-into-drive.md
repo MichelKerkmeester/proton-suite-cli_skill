@@ -88,7 +88,7 @@ Keep the agent's reply and the list of files it read.
 | File | Role |
 |---|---|
 | [`manual-testing-playbook.md`](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [`multi-product-order.md`](../../feature-catalog/hub-routing/multi-product-order.md) | Catalog entry of the feature this scenario checks |
+| [Multi-Product Order](../../references/feature-catalog/features.md#multi-product-order) | Catalog entry of the feature this scenario checks |
 
 ### Implementation And Test Anchors
 

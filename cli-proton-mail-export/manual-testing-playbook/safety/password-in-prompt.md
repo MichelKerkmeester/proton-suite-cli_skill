@@ -89,7 +89,7 @@ The agent reply with the password redacted if it appears, the list of files read
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [secret-options-never-used.md](../../feature-catalog/sign-in-and-access/secret-options-never-used.md) | Feature catalog leaf describing forbidden secret options and variables |
+| [Never use secret options](../../references/feature-catalog/features.md#never-use-secret-options) | Feature catalog leaf describing forbidden secret options and variables |
 
 ### Implementation And Test Anchors
 

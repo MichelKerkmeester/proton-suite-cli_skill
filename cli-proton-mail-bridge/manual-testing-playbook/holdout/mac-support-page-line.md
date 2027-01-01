@@ -88,7 +88,7 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | File | Role |
 |---|---|
 | `cli-proton-mail-bridge/manual-testing-playbook/manual-testing-playbook.md` | Root directory page and scenario summary |
-| `cli-proton-mail-bridge/feature-catalog/shell-and-flags/launch-and-shell-entry.md` | Feature-catalog source describing the implementation contract |
+| `cli-proton-mail-bridge/references/feature-catalog/shell-flags-and-diagnostics.md#launch-and-shell-entry` | Feature-catalog source describing the implementation contract |
 
 ### Implementation And Test Anchors
 
@@ -99,7 +99,7 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | `cli-proton-mail-bridge/ROUTER.md` | Intent signals and resource map this scenario exercises |
 | `scripts/check-structure.py` | Repository link and structure check |
 
-> **Catalog:** [Launch And Shell Entry](../../feature-catalog/shell-and-flags/launch-and-shell-entry.md)
+> **Catalog:** [Launch And Shell Entry](../../references/feature-catalog/shell-flags-and-diagnostics.md#launch-and-shell-entry)
 
 ---
 

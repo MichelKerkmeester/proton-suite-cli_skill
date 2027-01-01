@@ -2,7 +2,7 @@
 name: cli-proton-mail-bridge
 description: "Controls Proton Mail Bridge: local IMAP and SMTP setup, sign-in, ports and troubleshooting."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton Mail Bridge CLI
@@ -114,7 +114,7 @@ Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps th
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and approvals.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): Proton products with and without a CLI.
 - [Proton Mail Bridge download page](https://proton.me/mail/bridge): official download.
-- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
 - [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---

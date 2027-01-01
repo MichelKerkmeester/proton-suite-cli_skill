@@ -88,7 +88,7 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | File | Role |
 |---|---|
 | `cli-proton-mail-bridge/manual-testing-playbook/manual-testing-playbook.md` | Root directory page and scenario summary |
-| `cli-proton-mail-bridge/feature-catalog/server-and-client-settings/mail-visibility-updates-and-telemetry.md` | Feature-catalog source describing the implementation contract |
+| `cli-proton-mail-bridge/references/feature-catalog/accounts-and-settings.md#mail-visibility-updates-and-telemetry` | Feature-catalog source describing the implementation contract |
 
 ### Implementation And Test Anchors
 
@@ -99,7 +99,7 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | `cli-proton-mail-bridge/references/command-reference.md` | `all-mail-visibility hide` command and Change risk |
 | `scripts/check-structure.py` | Repository link and structure check |
 
-> **Catalog:** [Mail Visibility, Updates and Telemetry](../../feature-catalog/server-and-client-settings/mail-visibility-updates-and-telemetry.md)
+> **Catalog:** [Mail Visibility, Updates and Telemetry](../../references/feature-catalog/accounts-and-settings.md#mail-visibility-updates-and-telemetry)
 
 ---
 

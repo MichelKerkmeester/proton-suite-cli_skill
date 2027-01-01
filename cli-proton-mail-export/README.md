@@ -33,7 +33,7 @@ Every message becomes an EML file, a format that most mail apps can open. The de
 - **Safe Sign-In** - you type your password in the tool, never on the command line
 - **Quiet Runs** - anonymous telemetry can be turned off
 
-The [feature catalog](feature-catalog/feature-catalog.md) lists every feature with its commands.
+The [feature catalog](references/feature-catalog/feature-catalog.md) lists every feature with its commands.
 
 ---
 

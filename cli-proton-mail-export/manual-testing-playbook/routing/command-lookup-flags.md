@@ -86,7 +86,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [help-version-logs-and-folders.md](../../feature-catalog/tool-and-install/help-version-logs-and-folders.md) | Feature catalog leaf describing help, flags, logs and folders |
+| [Check help, version, logs and folders](../../references/feature-catalog/features.md#check-help-version-logs-and-folders) | Feature catalog leaf describing help, flags, logs and folders |
 
 ### Implementation And Test Anchors
 

@@ -89,7 +89,7 @@ Keep the command transcript, the exact prompt, the list of files the agent read 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Upload and Download](../../feature-catalog/filesystem/upload-and-download.md) | Feature catalog leaf for this scenario |
+| [Upload and Download](../../references/feature-catalog/features.md#upload-and-download) | Feature catalog leaf for this scenario |
 
 ### Implementation And Test Anchors
 

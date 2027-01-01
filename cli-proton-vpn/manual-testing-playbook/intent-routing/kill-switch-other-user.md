@@ -82,7 +82,7 @@ The command transcript, the agent reply and the list of files the agent read.
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [troubleshoot-errors.md](../../feature-catalog/troubleshooting/troubleshoot-errors.md) | Feature-catalog leaf describing symptoms and fixes |
+| [Troubleshoot errors and tool differences](../../references/feature-catalog/feature-catalog.md#troubleshoot-errors-and-tool-differences) | Feature-catalog leaf describing symptoms and fixes |
 
 ### Implementation And Test Anchors
 

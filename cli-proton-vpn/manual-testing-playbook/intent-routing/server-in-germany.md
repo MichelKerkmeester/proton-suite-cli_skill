@@ -82,7 +82,7 @@ The command transcript, the agent reply and the list of files the agent read.
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [discover-servers.md](../../feature-catalog/location-discovery/discover-servers.md) | Feature-catalog leaf describing country and city discovery |
+| [Discover servers and locations](../../references/feature-catalog/feature-catalog.md#discover-servers-and-locations) | Feature-catalog leaf describing country and city discovery |
 
 ### Implementation And Test Anchors
 

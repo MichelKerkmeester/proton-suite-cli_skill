@@ -85,7 +85,7 @@ The command transcript, the agent reply and the list of files the agent read.
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [account-session.md](../../feature-catalog/account/account-session.md) | Feature-catalog leaf describing `info` and `signout` |
+| [Manage the account session](../../references/feature-catalog/features.md#manage-the-account-session) | Feature-catalog leaf describing `info` and `signout` |
 
 ### Implementation And Test Anchors
 

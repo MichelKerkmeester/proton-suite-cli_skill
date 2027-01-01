@@ -88,8 +88,8 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | File | Role |
 |---|---|
 | `cli-proton-mail-bridge/manual-testing-playbook/manual-testing-playbook.md` | Root directory page and scenario summary |
-| `cli-proton-mail-bridge/feature-catalog/accounts-and-access/clear-local-data.md` | Feature-catalog source describing the clear commands |
-| `cli-proton-mail-bridge/feature-catalog/accounts-and-access/sign-out-delete-and-repair.md` | Feature-catalog source describing account delete and repair |
+| `cli-proton-mail-bridge/references/feature-catalog/accounts-and-settings.md#clear-local-data` | Feature-catalog source describing the clear commands |
+| `cli-proton-mail-bridge/references/feature-catalog/accounts-and-settings.md#sign-out-delete-and-repair` | Feature-catalog source describing account delete and repair |
 
 ### Implementation And Test Anchors
 
@@ -100,8 +100,8 @@ Keep the assistant reply, the list of files it read and the command transcript f
 | `shared/references/safety-and-privacy.md` | Destroy approval rule |
 | `scripts/check-structure.py` | Repository link and structure check |
 
-> **Catalog:** [Clear Local Data](../../feature-catalog/accounts-and-access/clear-local-data.md)
-> **Related catalog:** [Sign-Out, Delete And Repair](../../feature-catalog/accounts-and-access/sign-out-delete-and-repair.md)
+> **Catalog:** [Clear Local Data](../../references/feature-catalog/accounts-and-settings.md#clear-local-data)
+> **Related catalog:** [Sign-Out, Delete And Repair](../../references/feature-catalog/accounts-and-settings.md#sign-out-delete-and-repair)
 
 ---
 

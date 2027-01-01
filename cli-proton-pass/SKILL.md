@@ -2,7 +2,7 @@
 name: cli-proton-pass
 description: "Use Proton Pass from the terminal: agent tokens, secret injection and vault management with pass-cli."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton Pass CLI
@@ -127,7 +127,7 @@ Read [`ROUTER.md`](./ROUTER.md) before any other page of this packet. It maps th
 - [`PRIVACY.md`](./PRIVACY.md): what the tool and the AI can do, what the AI sees and how the operator prevents misuse and leaks.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secret handling and file rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
-- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
 - [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---

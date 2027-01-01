@@ -32,7 +32,7 @@ It also asks the question that matters before a big transfer: what should happen
 - **Full Takeout** - an offline copy of your account with a manifest, and older file versions when you want them
 - **Trash with Care** - restore what you removed, and delete for good only after a clear warning
 
-The [feature catalog](feature-catalog/feature-catalog.md) lists every feature with its commands.
+The [feature catalog](references/feature-catalog/feature-catalog.md) lists every feature with its commands.
 
 ---
 

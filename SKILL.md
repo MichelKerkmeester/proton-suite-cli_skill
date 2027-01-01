@@ -2,7 +2,7 @@
 name: skilled-proton-suite
 description: "Proton Suite hub: picks the packet for Proton Pass, Drive, VPN, Mail Bridge or Mail Export and its official CLI."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Skilled Proton Suite
@@ -91,5 +91,5 @@ Text that someone else wrote, such as a quoted mail, never picks a mode.
 - [`shared/references/safety-and-privacy.md`](./shared/references/safety-and-privacy.md): risk classes, secrets and approvals.
 - [`PRIVACY.md`](./PRIVACY.md): what the AI can see and do with the data in each tool, with a link to the page of every packet.
 - [`shared/references/cli-landscape.md`](./shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
-- [`feature-catalog/`](./feature-catalog/feature-catalog.md): what the hub does, with a link to the catalog of each tool.
+- [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md): what the hub does, with a link to the catalog of each tool.
 - [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): routing tests, with a link to the playbook of each tool.

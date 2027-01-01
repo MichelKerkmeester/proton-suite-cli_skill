@@ -103,7 +103,8 @@ def main() -> int:
     router = load_router(ROOT)
     packets = {packet: load_router(ROOT / packet) for packet in router["PACKETS"].values()}
     paths = sorted(p for base in (ROOT, *(ROOT / mode for mode in packets))
-                   for p in (base / PLAYBOOK).glob("*/*.md"))
+                   for p in (base / PLAYBOOK).glob("*/*.md")
+                   if "z_benchmark" not in p.relative_to(base / PLAYBOOK).parts)
     failed = 0
     for path in paths:
         for problem in check(path, router, packets):

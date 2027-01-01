@@ -98,7 +98,7 @@ From request to result:
 | Tools | The official Proton CLIs, which you install yourself |
 | Works with | Any agent CLI that reads `AGENTS.md` |
 | Test scenarios | 72, of which 12 for the hub and 60 for the five tools |
-| Version | 1.0.0.0 |
+| Version | 1.0.1.0 |
 | License | MIT |
 
 &nbsp;
@@ -202,12 +202,12 @@ Want to know what is possible before you ask? Each catalog lists the features of
 
 | Catalog | What it lists |
 |---|---|
-| [Hub](feature-catalog/feature-catalog.md) | Routing, safety, privacy and checks |
-| [Proton Pass](cli-proton-pass/feature-catalog/feature-catalog.md) | Vaults, items, secrets, sharing, agents and SSH |
-| [Proton Drive](cli-proton-drive/feature-catalog/feature-catalog.md) | Files, sharing, photos and takeout |
-| [Proton VPN](cli-proton-vpn/feature-catalog/feature-catalog.md) | Connection, locations and settings |
-| [Proton Mail Bridge](cli-proton-mail-bridge/feature-catalog/feature-catalog.md) | Accounts, server settings and diagnostics |
-| [Proton Mail Export](cli-proton-mail-export/feature-catalog/feature-catalog.md) | Backup, restore and sign-in |
+| [Hub](references/feature-catalog/feature-catalog.md) | Routing, safety, privacy and checks |
+| [Proton Pass](cli-proton-pass/references/feature-catalog/feature-catalog.md) | Vaults, items, secrets, sharing, agents and SSH |
+| [Proton Drive](cli-proton-drive/references/feature-catalog/feature-catalog.md) | Files, sharing, photos and takeout |
+| [Proton VPN](cli-proton-vpn/references/feature-catalog/feature-catalog.md) | Connection, locations and settings |
+| [Proton Mail Bridge](cli-proton-mail-bridge/references/feature-catalog/feature-catalog.md) | Accounts, server settings and diagnostics |
+| [Proton Mail Export](cli-proton-mail-export/references/feature-catalog/feature-catalog.md) | Backup, restore and sign-in |
 
 &nbsp;
 
@@ -267,15 +267,14 @@ proton-suite-cli_skill/
 |-- cli-proton-mail-bridge/       Proton Mail Bridge
 |-- cli-proton-mail-export/       Proton Mail Export
 |-- shared/                       safety rules, product overview and the doctor
-|-- feature-catalog/              what the hub does
-|-- manual-testing-playbook/      hub test scenarios
-|-- benchmark/                    results of test runs
+|-- references/                   hub feature catalog and shared references
+|-- manual-testing-playbook/      hub test scenarios and run reports
 |-- scripts/                      checks and the hook installer
 |-- changelog/                    one entry per release, with a link to each packet's own
 `-- specs/                        public history and your private track
 ```
 
-Each packet has the same parts: `SKILL.md`, `ROUTER.md`, `README.md`, `PRIVACY.md`, `references/`, `feature-catalog/`, `manual-testing-playbook/` and `changelog/`.
+Each packet has the same parts: `SKILL.md`, `ROUTER.md`, `README.md`, `PRIVACY.md`, `references/` with the feature catalog, `manual-testing-playbook/` and `changelog/`.
 
 &nbsp;
 
@@ -349,5 +348,5 @@ The privacy check found personal data. It names the file and the line. Remove th
 
 **Release notes and history**
 
-- **[→ v1.0.0.0](changelog/v1.0.0.0.md)** - the latest release
+- **[→ v1.0.1.0](changelog/v1.0.1.0.md)** - the latest release
 - **[→ System Specs](specs/system/README.md)** - why this skill is built the way it is

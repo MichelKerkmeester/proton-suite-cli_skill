@@ -34,7 +34,7 @@ Most tools make you copy a password to use it. Here a script gets a reference su
 - **Password Tools** - generate strong passwords and passphrases, and read one-time codes
 - **Encrypted Archive** - take an offline copy of your vaults, attachments included
 
-The [feature catalog](feature-catalog/feature-catalog.md) lists every feature with its commands.
+The [feature catalog](references/feature-catalog/feature-catalog.md) lists every feature with its commands.
 
 ---
 

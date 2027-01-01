@@ -34,7 +34,7 @@ It also looks out for you: a new connection can cut an SSH session, so it warns 
 - **More Settings** - custom DNS, port forwarding, VPN Accelerator, moderate NAT and IPv6
 - **Clear Status** - see whether you are connected, to which server and how busy it is
 
-The [feature catalog](feature-catalog/feature-catalog.md) lists every feature with its commands.
+The [feature catalog](references/feature-catalog/feature-catalog.md) lists every feature with its commands.
 
 ---
 

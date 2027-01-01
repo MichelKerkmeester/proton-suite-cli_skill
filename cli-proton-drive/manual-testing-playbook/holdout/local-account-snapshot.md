@@ -89,7 +89,7 @@ Keep the command transcript, the exact prompt, the list of files the agent read 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Account Takeout](../../feature-catalog/takeout/account-takeout.md) | Feature catalog leaf for this scenario |
+| [Account Takeout](../../references/feature-catalog/feature-catalog.md#account-takeout) | Feature catalog leaf for this scenario |
 
 ### Implementation And Test Anchors
 

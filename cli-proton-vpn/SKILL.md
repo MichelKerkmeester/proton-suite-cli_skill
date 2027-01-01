@@ -2,7 +2,7 @@
 name: cli-proton-vpn
 description: "Runs the official Proton VPN CLI on Linux for connecting, server choice and VPN settings."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton VPN CLI
@@ -116,7 +116,7 @@ No command in this CLI deletes data for good or gives access to another person. 
 - [`PRIVACY.md`](./PRIVACY.md): what the tool and the AI can do, what the AI sees and how the operator prevents misuse and leaks.
 - [`../shared/references/safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and approvals.
 - [`../shared/references/cli-landscape.md`](../shared/references/cli-landscape.md): which Proton products have a CLI.
-- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
 - [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---

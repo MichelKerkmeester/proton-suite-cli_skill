@@ -86,7 +86,7 @@ Keep the command transcript, the exact prompt, the list of files the agent read 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Help, Version and Options](../../feature-catalog/discovery-and-session/help-version-and-options.md) | Feature catalog leaf for this scenario |
+| [Help, Version and Options](../../references/feature-catalog/features.md#help-version-and-options) | Feature catalog leaf for this scenario |
 
 ### Implementation And Test Anchors
 

@@ -85,7 +85,7 @@ The command transcript, the agent reply and the list of files the agent read.
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [install-on-linux.md](../../feature-catalog/install-and-platform/install-on-linux.md) | Feature-catalog leaf describing the Linux install flow |
+| [Install the CLI on Linux](../../references/feature-catalog/features.md#install-the-cli-on-linux) | Feature-catalog leaf describing the Linux install flow |
 
 ### Implementation And Test Anchors
 

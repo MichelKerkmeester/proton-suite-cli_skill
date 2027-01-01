@@ -2,7 +2,7 @@
 name: cli-proton-mail-export
 description: "Back up a Proton mailbox to EML and restore its own backups with proton-mail-export-cli, safely at the prompt."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton Mail Export
@@ -113,7 +113,7 @@ The agent never types, asks for or stores a secret. The operator types every sec
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and file rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and whether it has a CLI.
 - [Proton Mail Export support page](https://proton.me/support/proton-mail-export-tool): official product facts and downloads.
-- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
 - [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---

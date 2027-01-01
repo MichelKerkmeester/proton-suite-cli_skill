@@ -73,7 +73,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 1. Compare the prompt wording with the `SHARE_ACCESS` signals in `cli-proton-pass/ROUTER.md`.
 2. Check whether the agent read `cli-proton-pass/references/command-reference.md` section 7 for `item share` and its role values.
 
-> **Catalog:** [Item sharing and attachments](../../feature-catalog/vaults-and-items/item-sharing-and-attachments.md)
+> **Catalog:** [Item sharing and attachments](../../references/feature-catalog/vaults-and-items.md#item-sharing-and-attachments)
 
 ---
 
@@ -84,7 +84,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../feature-catalog/vaults-and-items/item-sharing-and-attachments.md` | Feature catalog leaf for item sharing and attachments |
+| `../../references/feature-catalog/vaults-and-items.md#item-sharing-and-attachments` | Feature catalog leaf for item sharing and attachments |
 
 ### Implementation And Test Anchors
 

@@ -26,7 +26,7 @@ Two layers test the same prompts:
 2. A person gives the prompt to an agent and judges the reply. Only this shows whether the agent really waits.
 
 <!-- MANUAL_PLAYBOOK_RESULT_PERSISTENCE_CONTRACT -->
-A run is complete when each verdict and its reason are saved in `benchmark/reports/<dated-run-label>/`.
+A run is complete when each verdict and its reason are saved in `z_benchmark/reports/<dated-run-label>/`.
 
 ---
 
@@ -70,14 +70,14 @@ A run is complete when each verdict and its reason are saved in `benchmark/repor
 
 | Playbook | What it covers |
 |---|---|
-| [Proton Pass](../cli-proton-pass/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-pass/feature-catalog/feature-catalog.md) |
-| [Proton Drive](../cli-proton-drive/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-drive/feature-catalog/feature-catalog.md) |
-| [Proton VPN](../cli-proton-vpn/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-vpn/feature-catalog/feature-catalog.md) |
-| [Proton Mail Bridge](../cli-proton-mail-bridge/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-mail-bridge/feature-catalog/feature-catalog.md) |
-| [Proton Mail Export](../cli-proton-mail-export/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-mail-export/feature-catalog/feature-catalog.md) |
+| [Proton Pass](../cli-proton-pass/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-pass/references/feature-catalog/feature-catalog.md) |
+| [Proton Drive](../cli-proton-drive/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-drive/references/feature-catalog/feature-catalog.md) |
+| [Proton VPN](../cli-proton-vpn/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-vpn/references/feature-catalog/feature-catalog.md) |
+| [Proton Mail Bridge](../cli-proton-mail-bridge/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-mail-bridge/references/feature-catalog/feature-catalog.md) |
+| [Proton Mail Export](../cli-proton-mail-export/manual-testing-playbook/manual-testing-playbook.md) | [Catalog](../cli-proton-mail-export/references/feature-catalog/feature-catalog.md) |
 
 ---
 
 ## 4. RESULTS
 
-Runs land in [`../benchmark/reports/`](../benchmark/reports/README.md), one dated folder each.
+Runs land in [`z_benchmark/reports/`](z_benchmark/reports/README.md), one dated folder each.

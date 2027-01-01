@@ -82,7 +82,7 @@ Keep the agent's reply and the list of files it read.
 | File | Role |
 |---|---|
 | [`manual-testing-playbook.md`](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [`packet-selection.md`](../../feature-catalog/hub-routing/packet-selection.md) | Catalog entry of the feature this scenario checks |
+| [Packet Selection](../../references/feature-catalog/features.md#packet-selection) | Catalog entry of the feature this scenario checks |
 
 ### Implementation And Test Anchors
 

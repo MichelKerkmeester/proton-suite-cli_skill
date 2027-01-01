@@ -89,7 +89,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [install-and-verify.md](../../feature-catalog/tool-and-install/install-and-verify.md) | Feature catalog leaf describing downloads, checksum commands and uninstall |
+| [Install and verify the tool](../../references/feature-catalog/features.md#install-and-verify-the-tool) | Feature catalog leaf describing downloads, checksum commands and uninstall |
 
 ### Implementation And Test Anchors
 

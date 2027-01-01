@@ -89,7 +89,7 @@ Keep the command transcript, the exact prompt, the list of files the agent read 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Install, Sign-in and Sign-out](../../feature-catalog/discovery-and-session/install-sign-in-and-sign-out.md) | Feature catalog leaf for this scenario |
+| [Install, Sign-in and Sign-out](../../references/feature-catalog/features.md#install-sign-in-and-sign-out) | Feature catalog leaf for this scenario |
 
 ### Implementation And Test Anchors
 

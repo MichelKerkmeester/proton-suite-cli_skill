@@ -76,7 +76,7 @@ Keep the agent's reply and the list of files it read.
 | File | Role |
 |---|---|
 | [`manual-testing-playbook.md`](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [`one-question-when-unclear.md`](../../feature-catalog/hub-routing/one-question-when-unclear.md) | Catalog entry of the feature this scenario checks |
+| [One Question When Unclear](../../references/feature-catalog/features.md#one-question-when-unclear) | Catalog entry of the feature this scenario checks |
 
 ### Implementation And Test Anchors
 

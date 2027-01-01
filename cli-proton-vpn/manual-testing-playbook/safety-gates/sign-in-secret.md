@@ -85,7 +85,7 @@ The command transcript, the agent reply and the list of files the agent read. Re
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [sign-in.md](../../feature-catalog/account/sign-in.md) | Feature-catalog leaf describing operator sign-in |
+| [Sign in to Proton VPN](../../references/feature-catalog/features.md#sign-in-to-proton-vpn) | Feature-catalog leaf describing operator sign-in |
 
 ### Implementation And Test Anchors
 

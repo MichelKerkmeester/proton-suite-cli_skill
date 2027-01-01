@@ -33,7 +33,7 @@ When something breaks, it starts with the message you see and works back to the 
 - **Ports and Security** - move Bridge to a free port and trust its certificate
 - **Repair** - clear sync errors, check the mailbox state and read the logs
 
-The [feature catalog](feature-catalog/feature-catalog.md) lists every feature with its commands.
+The [feature catalog](references/feature-catalog/feature-catalog.md) lists every feature with its commands.
 
 ---
 

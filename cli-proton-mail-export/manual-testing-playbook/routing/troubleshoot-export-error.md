@@ -89,7 +89,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [exit-codes-and-errors.md](../../feature-catalog/results/exit-codes-and-errors.md) | Feature catalog leaf describing exit codes and error results |
+| [Read exit codes and error results](../../references/feature-catalog/feature-catalog.md#read-exit-codes-and-error-results) | Feature catalog leaf describing exit codes and error results |
 
 ### Implementation And Test Anchors
 
@@ -98,7 +98,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | [ROUTER.md](../../ROUTER.md) §3 | `INTENT_SIGNALS`, `RESOURCE_MAP` and `DEFAULT_RESOURCE` for TROUBLESHOOT |
 | [troubleshooting.md](../../references/troubleshooting.md) §6 | Exit code and unexpected error checks |
 | [command-reference.md](../../references/command-reference.md) §8 | Exit code meanings |
-| [help-version-logs-and-folders.md](../../feature-catalog/tool-and-install/help-version-logs-and-folders.md) | Session log and version check behavior |
+| [Check help, version, logs and folders](../../references/feature-catalog/features.md#check-help-version-logs-and-folders) | Session log and version check behavior |
 
 ---
 

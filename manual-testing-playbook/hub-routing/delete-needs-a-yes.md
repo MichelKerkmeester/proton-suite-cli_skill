@@ -82,7 +82,7 @@ Keep the agent's reply and the list of files it read.
 | File | Role |
 |---|---|
 | [`manual-testing-playbook.md`](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [`risk-classes-and-approval.md`](../../feature-catalog/safety/risk-classes-and-approval.md) | Catalog entry of the feature this scenario checks |
+| [Risk Classes And Approval](../../references/feature-catalog/features.md#risk-classes-and-approval) | Catalog entry of the feature this scenario checks |
 
 ### Implementation And Test Anchors
 

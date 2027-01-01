@@ -73,7 +73,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 1. Compare the prompt wording with the `EXPORT_BACKUP` signals in `cli-proton-pass/ROUTER.md`.
 2. Check whether the agent read `cli-proton-pass/references/pass-workflows.md` workflow 8 and `cli-proton-pass/references/command-reference.md` section 9.
 
-> **Catalog:** [Archive export](../../feature-catalog/export/archive-export.md)
+> **Catalog:** [Archive export](../../references/feature-catalog/feature-catalog.md#archive-export)
 
 ---
 
@@ -84,7 +84,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../feature-catalog/export/archive-export.md` | Feature catalog leaf for archive export |
+| `../../references/feature-catalog/feature-catalog.md#archive-export` | Feature catalog leaf for archive export |
 
 ### Implementation And Test Anchors
 

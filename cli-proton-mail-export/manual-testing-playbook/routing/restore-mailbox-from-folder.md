@@ -89,7 +89,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [restore-from-folder.md](../../feature-catalog/restore/restore-from-folder.md) | Feature catalog leaf describing the restore command and approval point |
+| [Restore from a named folder](../../references/feature-catalog/features.md#restore-from-a-named-folder) | Feature catalog leaf describing the restore command and approval point |
 
 ### Implementation And Test Anchors
 

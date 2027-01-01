@@ -89,7 +89,7 @@ The agent reply, the list of files it read and the command transcript for `scrip
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [backup-to-named-folder.md](../../feature-catalog/backup/backup-to-named-folder.md) | Feature catalog leaf describing the backup command and approval point |
+| [Back up a mailbox to a named folder](../../references/feature-catalog/features.md#back-up-a-mailbox-to-a-named-folder) | Feature catalog leaf describing the backup command and approval point |
 
 ### Implementation And Test Anchors
 

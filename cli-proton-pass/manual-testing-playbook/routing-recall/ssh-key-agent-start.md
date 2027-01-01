@@ -73,7 +73,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 1. Compare the prompt wording with the `SSH_KEYS` signals in `cli-proton-pass/ROUTER.md`.
 2. Check whether the agent read `cli-proton-pass/references/pass-workflows.md` workflow 7 and `cli-proton-pass/references/command-reference.md` section 16.
 
-> **Catalog:** [SSH keys and agent](../../feature-catalog/ssh-keys/ssh-keys-and-agent.md)
+> **Catalog:** [SSH keys and agent](../../references/feature-catalog/feature-catalog.md#ssh-keys-and-agent)
 
 ---
 
@@ -84,7 +84,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../feature-catalog/ssh-keys/ssh-keys-and-agent.md` | Feature catalog leaf for SSH keys and agent |
+| `../../references/feature-catalog/feature-catalog.md#ssh-keys-and-agent` | Feature catalog leaf for SSH keys and agent |
 
 ### Implementation And Test Anchors
 

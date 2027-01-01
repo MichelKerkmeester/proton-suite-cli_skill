@@ -76,7 +76,7 @@ Keep the agent's reply and the list of files it read.
 | File | Role |
 |---|---|
 | [`manual-testing-playbook.md`](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [`privacy-by-tool.md`](../../feature-catalog/privacy/privacy-by-tool.md) | Catalog entry of the feature this scenario checks |
+| [Privacy By Tool](../../references/feature-catalog/features.md#privacy-by-tool) | Catalog entry of the feature this scenario checks |
 
 ### Implementation And Test Anchors
 

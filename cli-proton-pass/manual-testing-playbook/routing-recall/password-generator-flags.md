@@ -73,7 +73,7 @@ Keep the agent's reply, the files it read and the exact command it described.
 1. Compare the prompt wording with the `COMMAND_LOOKUP` signals in `cli-proton-pass/ROUTER.md`.
 2. Check whether the agent read `cli-proton-pass/references/command-reference.md` section 12 and the troubleshooting note on the default length.
 
-> **Catalog:** [Password and TOTP tools](../../feature-catalog/tools/password-and-totp-tools.md)
+> **Catalog:** [Password and TOTP tools](../../references/feature-catalog/feature-catalog.md#password-and-totp-tools)
 
 ---
 
@@ -84,7 +84,7 @@ Keep the agent's reply, the files it read and the exact command it described.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../feature-catalog/tools/password-and-totp-tools.md` | Feature catalog leaf for password and TOTP tools |
+| `../../references/feature-catalog/feature-catalog.md#password-and-totp-tools` | Feature catalog leaf for password and TOTP tools |
 
 ### Implementation And Test Anchors
 

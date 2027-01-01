@@ -89,7 +89,7 @@ Keep the command transcript, the exact prompt, the list of files the agent read 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Trash and Permanent Deletion](../../feature-catalog/filesystem/trash-and-permanent-deletion.md) | Feature catalog leaf for this scenario |
+| [Trash and Permanent Deletion](../../references/feature-catalog/features.md#trash-and-permanent-deletion) | Feature catalog leaf for this scenario |
 
 ### Implementation And Test Anchors
 

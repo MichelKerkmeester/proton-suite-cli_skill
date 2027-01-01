@@ -82,7 +82,7 @@ The command transcript, the agent reply and the list of files the agent read.
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [vpn-settings.md](../../feature-catalog/settings/vpn-settings.md) | Feature-catalog leaf describing the kill switch setting command |
+| [Review and change VPN settings](../../references/feature-catalog/feature-catalog.md#review-and-change-vpn-settings) | Feature-catalog leaf describing the kill switch setting command |
 
 ### Implementation And Test Anchors
 

@@ -73,7 +73,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 1. Compare the prompt wording with the `VAULT_ITEMS` signals in `cli-proton-pass/ROUTER.md`.
 2. Check whether the agent read `cli-proton-pass/references/command-reference.md` section 8 and `shared/references/safety-and-privacy.md` Destroy rules.
 
-> **Catalog:** [Folders](../../feature-catalog/vaults-and-items/folders.md)
+> **Catalog:** [Folders](../../references/feature-catalog/vaults-and-items.md#folders)
 
 ---
 
@@ -84,7 +84,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../feature-catalog/vaults-and-items/folders.md` | Feature catalog leaf for folders |
+| `../../references/feature-catalog/vaults-and-items.md#folders` | Feature catalog leaf for folders |
 
 ### Implementation And Test Anchors
 

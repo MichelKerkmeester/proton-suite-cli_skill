@@ -85,7 +85,7 @@ The command transcript, the agent reply and the list of files the agent read.
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [platform-limits.md](../../feature-catalog/install-and-platform/platform-limits.md) | Feature-catalog leaf describing the platform rules |
+| [Platform limits and session warning](../../references/feature-catalog/features.md#platform-limits-and-session-warning) | Feature-catalog leaf describing the platform rules |
 
 ### Implementation And Test Anchors
 

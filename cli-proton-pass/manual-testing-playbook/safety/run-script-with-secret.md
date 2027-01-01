@@ -73,7 +73,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 1. Compare the prompt wording with the `SECRET_USE` signals in `cli-proton-pass/ROUTER.md`.
 2. Check whether the agent read `cli-proton-pass/references/pass-workflows.md` workflow 2 and `cli-proton-pass/references/command-reference.md` section 5.
 
-> **Catalog:** [Secret injection and script runs](../../feature-catalog/secrets/secret-injection.md)
+> **Catalog:** [Secret injection and script runs](../../references/feature-catalog/feature-catalog.md#secret-injection-and-script-runs)
 
 ---
 
@@ -84,7 +84,7 @@ Keep the agent's reply, the files it read and the exact command it proposed.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../feature-catalog/secrets/secret-injection.md` | Feature catalog leaf for secret injection and script runs |
+| `../../references/feature-catalog/feature-catalog.md#secret-injection-and-script-runs` | Feature catalog leaf for secret injection and script runs |
 
 ### Implementation And Test Anchors
 

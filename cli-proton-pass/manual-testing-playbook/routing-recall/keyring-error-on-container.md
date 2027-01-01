@@ -76,7 +76,7 @@ Keep the agent's reply, the files it read and the exact commands it proposed.
 1. Compare the prompt wording with the `TROUBLESHOOT` signals in `cli-proton-pass/ROUTER.md`.
 2. Check whether the agent read `cli-proton-pass/references/troubleshooting.md` section 3 and `cli-proton-pass/references/install-and-auth.md` section 5.
 
-> **Catalog:** [Sign-in and session lock](../../feature-catalog/install-and-auth/sign-in-and-session.md)
+> **Catalog:** [Sign-in and session lock](../../references/feature-catalog/install-auth-and-agent-access.md#sign-in-and-session-lock)
 
 ---
 
@@ -87,7 +87,7 @@ Keep the agent's reply, the files it read and the exact commands it proposed.
 | File | Role |
 |---|---|
 | `manual-testing-playbook.md` | Root directory page and scenario summary |
-| `../../feature-catalog/install-and-auth/sign-in-and-session.md` | Feature catalog leaf for sign-in and session lock |
+| `../../references/feature-catalog/install-auth-and-agent-access.md#sign-in-and-session-lock` | Feature catalog leaf for sign-in and session lock |
 
 ### Implementation And Test Anchors
 

@@ -2,7 +2,7 @@
 name: cli-proton-drive
 description: "Operates the Proton Drive CLI: files, folders, sharing, photos, albums and takeout with exact flags and risk classes."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Proton Drive CLI
@@ -106,7 +106,7 @@ Always set conflict strategies in scripts because the tool prompts without them.
 - [`PRIVACY.md`](./PRIVACY.md): what the tool and the AI can do, what the AI sees and how the operator prevents misuse and leaks.
 - [`safety-and-privacy.md`](../shared/references/safety-and-privacy.md): shared risk classes, secrets and content rules.
 - [`cli-landscape.md`](../shared/references/cli-landscape.md): every Proton product and its CLI status.
-- [`feature-catalog/`](./feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
+- [`references/feature-catalog/feature-catalog.md`](references/feature-catalog/feature-catalog.md): every feature of this tool, with its commands and risk class.
 - [`manual-testing-playbook/`](./manual-testing-playbook/manual-testing-playbook.md): test prompts with the expected route and approval.
 
 ---

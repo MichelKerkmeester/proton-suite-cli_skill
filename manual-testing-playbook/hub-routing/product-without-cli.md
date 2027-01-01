@@ -76,7 +76,7 @@ Keep the agent's reply and the list of files it read.
 | File | Role |
 |---|---|
 | [`manual-testing-playbook.md`](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [`products-without-a-cli.md`](../../feature-catalog/hub-routing/products-without-a-cli.md) | Catalog entry of the feature this scenario checks |
+| [Products Without A CLI](../../references/feature-catalog/features.md#products-without-a-cli) | Catalog entry of the feature this scenario checks |
 
 ### Implementation And Test Anchors
 

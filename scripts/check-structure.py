@@ -21,8 +21,12 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKET_FILES = ("SKILL.md", "ROUTER.md", "README.md", "PRIVACY.md")
-PACKAGES = ("feature-catalog", "manual-testing-playbook")
 SKIP = {".git", ".claude", ".codex", ".opencode", ".pi", ".skilled", ".vibe", "scratch"}
+# A catalog lives in references/feature-catalog/ as an index and the category files beside it.
+# A playbook keeps its scenarios beside its index and its run reports in z_benchmark/.
+CATALOG_INDEX = "references/feature-catalog/feature-catalog.md"
+PLAYBOOK_INDEX = "manual-testing-playbook/manual-testing-playbook.md"
+PLAYBOOK_RESULTS = "z_benchmark"
 
 # ───────────────────────────────────────────────────────────────
 # 2. CHECKS
@@ -78,6 +82,7 @@ def check_packet(name: str) -> List[str]:
     problems = [] if signals and set(signals) == set(resources) else [f"{name}: router intents and resources differ"]
     routed = {path for paths in resources.values() for path in paths} | {maps.get("DEFAULT_RESOURCE", "")}
     problems += [f"{name}: router names a missing file {p}" for p in sorted(routed) if p and not (packet / p).is_file()]
+    # The catalog folder below references/ is read on demand, not through a route.
     on_disk = {p.relative_to(packet).as_posix() for p in (packet / "references").glob("*.md")}
     return problems + [f"{name}: no route loads {p}" for p in sorted(on_disk - routed)]
 
@@ -85,15 +90,25 @@ def check_packet(name: str) -> List[str]:
 def check_packages(folder: Path) -> List[str]:
     """Check that each catalog and playbook index lists every file below it."""
     problems = []
-    for package in PACKAGES:
-        base = folder / package
-        index = base / f"{package}.md"
-        label = index.relative_to(ROOT).as_posix()
-        if not index.is_file():
-            problems.append(f"missing {label}")
-            continue
+    # The catalog index lists every category file beside it.
+    index = folder / CATALOG_INDEX
+    label = index.relative_to(ROOT).as_posix()
+    if not index.is_file():
+        problems.append(f"missing {label}")
+    else:
         text = index.read_text("utf-8")
-        leaves = [p.relative_to(base).as_posix() for p in base.rglob("*.md") if p != index]
+        leaves = [p.name for p in index.parent.glob("*.md") if p != index]
+        problems += [f"{label}: does not list {leaf}" for leaf in sorted(leaves) if leaf not in text]
+    # The playbook index lists every scenario below it. Run reports in z_benchmark/ are results, not scenarios.
+    index = folder / PLAYBOOK_INDEX
+    label = index.relative_to(ROOT).as_posix()
+    if not index.is_file():
+        problems.append(f"missing {label}")
+    else:
+        text = index.read_text("utf-8")
+        base = folder / "manual-testing-playbook"
+        leaves = [p.relative_to(base).as_posix() for p in base.rglob("*.md")
+                  if p != index and PLAYBOOK_RESULTS not in p.relative_to(base).parts]
         problems += [f"{label}: does not list {leaf}" for leaf in sorted(leaves) if leaf not in text]
     return problems
 

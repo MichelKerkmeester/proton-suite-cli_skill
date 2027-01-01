@@ -89,7 +89,7 @@ Keep the command transcript, the exact prompt, the list of files the agent read 
 | File | Role |
 |---|---|
 | [manual-testing-playbook.md](../manual-testing-playbook.md) | Root directory page and scenario summary |
-| [Browse and Organize Files and Folders](../../feature-catalog/filesystem/browse-and-organize.md) | Feature catalog leaf for this scenario |
+| [Browse and Organize Files and Folders](../../references/feature-catalog/features.md#browse-and-organize-files-and-folders) | Feature catalog leaf for this scenario |
 
 ### Implementation And Test Anchors
 
